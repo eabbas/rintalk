@@ -89,10 +89,10 @@
                 <span class="text-[.8rem] text-[#93949f]" id="wordSentenceMean"></span>
             </div>
             <div class="flex gap-4 items-center">
-                <div class="min-w-15 max-w-15 box_shado2 bg-white rounded-2xl cursor-pointer" id="next">
+                <div class="min-w-15 max-w-15 box_shado2 bg-white rounded-2xl cursor-pointer hover:scale-120 transtion-all duration-300" id="next">
                     <img class="scale-135" src="{{asset('storage/hossein/on.png')}}" alt="">
                 </div>
-                <div class="min-w-15 max-w-15 box_shado2 bg-white rounded-2xl cursor-pointer">
+                <div class="min-w-15 max-w-15 box_shado2 bg-white rounded-2xl cursor-pointer hover:scale-120 transtion-all duration-300">
                     <img class="scale-132" src="{{asset('storage/hossein/off.png')}}" alt="" id="befor">
                 </div>
             </div>
@@ -105,57 +105,59 @@
         for($i=0;$i<count($words);$i++){
             if($words[$i]['step']>=$step){
                 $step=$words[$i]['step'];
+                $steps[]=$words[$i]['step'];
             }
 
             if($words[$i]['dataTime']<$today){
                 $beforeday[$words[$i]['step']]=$words[$i]['step'];
             }
         }
+
     @endphp
     <section class="w-11/12 flex items-center mt-7 gap-1 flex-row-reverse justify-center" id="box-leitnary">
-        <div class="borderbox flex flex-col items-center min-w-[50px] max-w-[50px] gap-1 box_shado4 rounded-2xl bg-white border-[#f6911e] cursor-pointer relative @if(1>$step) blur-[2px] @endif" onclick="boxWordes(1)" >
+        <div class="borderbox flex flex-col items-center min-w-[50px] max-w-[50px] gap-1 box_shado4 rounded-2xl bg-white border-[#f6911e] cursor-pointer relative @if(1>$step) blur-[2px] @endif hover:scale-110 transtion-all duration-300" onclick="boxWordes(1)" >
             <span class="text-lg text-center font-bold text-[#fb5302]">1</span>
             <img src="{{asset('storage/hossein/ad7612b6-6ce0-4d38-b694-45c56696b2cf (2).png')}}" alt="" >
             <span class="text-[#8f95a5] text-center text-[.85rem]">استاد</span>
-            <span class="text-center font-bold text-[#fb5302]">1</span>
+            <span class="text-center font-bold text-[#fb5302]">{{count($steps)}}</span>
             <div class="@if(in_array(1,$beforeday)) absolute @else hidden @endif w-2 h-2 rounded-full bg-red-600 -top-1.5 -left-1"></div>
         </div>
-        <div class="borderbox flex flex-col items-center min-w-[50px] max-w-[50px] gap-1 box_shado4 rounded-2xl bg-white border-[#f6911e] cursor-pointer relative @if(2>$step) blur-[2px] @endif" onclick="boxWordes(2)" @if(2>$step) @endif>
+        <div class="borderbox flex flex-col items-center min-w-[50px] max-w-[50px] gap-1 box_shado4 rounded-2xl bg-white border-[#f6911e] cursor-pointer relative @if(2>$step) blur-[2px] @endif hover:scale-110 transtion-all duration-300" onclick="boxWordes(2)" @if(2>$step) @endif>
             <span class="text-lg text-center font-bold text-[#fb5302]">2</span>
             <img src="{{asset('storage/hossein/b9676c60-fca2-480f-abb6-6d590b1efbe9 (2).png')}}" alt="">
             <span class="text-[#8f95a5] text-center text-[.85rem] text-nowrap">رشد</span>
             <span class="text-center font-bold text-[#fb5302]">2</span>
             <div class="@if(in_array(2,$beforeday)) absolute @else hidden @endif w-2 h-2 rounded-full bg-[#fb5302] -top-1.5 -left-1"></div>
         </div>
-        <div class="borderbox flex flex-col items-center min-w-[49px] max-w-[49px] gap-1 box_shado4 rounded-2xl bg-white border-[#f6911e] cursor-pointer relative @if(3>$step) blur-[2px] @endif" onclick="boxWordes(3)" >
+        <div class="borderbox flex flex-col items-center min-w-[49px] max-w-[49px] gap-1 box_shado4 rounded-2xl bg-white border-[#f6911e] cursor-pointer relative @if(3>$step) blur-[2px] @endif hover:scale-110 transtion-all duration-300" onclick="boxWordes(3)" >
             <span class="text-lg text-center font-bold text-[#5bd64e]">3</span>
             <img src="{{asset('storage/hossein/1eb5f1d8-a1c8-4000-93c4-f4926daf0820 (2).png')}}" alt="">
             <span class="text-[#8f95a5] text-center text-[.85rem]">رشد</span>
             <span class="text-center font-bold text-[#5bd64e]">4</span>
             <div class="@if(in_array(3,$beforeday)) absolute @else hidden @endif w-2 h-2 rounded-full bg-[#5bd64e] -top-1.5 -left-1"></div>
         </div>
-        <div class="borderbox flex flex-col items-center min-w-[49px] max-w-[49px] gap-1 box_shado4 rounded-2xl bg-white border-[#f6911e] cursor-pointer relative @if(4>$step) blur-[2px] @endif" onclick="boxWordes(4)">
+        <div class="borderbox flex flex-col items-center min-w-[49px] max-w-[49px] gap-1 box_shado4 rounded-2xl bg-white border-[#f6911e] cursor-pointer relative @if(4>$step) blur-[2px] @endif hover:scale-110 transtion-all duration-300" onclick="boxWordes(4)">
             <span class="text-lg text-center font-bold text-[#0296fe]">4</span>
             <img src="{{asset('storage/hossein/c2c34bcf-c5c2-4e0c-84de-a1885fb36775 (2).png')}}" alt="">
             <span class="text-[#8f95a5] text-center text-[.85rem]">تثبیت</span>
             <span class="text-center font-bold text-[#0296fe]">8</span>
             <div class="@if(in_array(4,$beforeday)) absolute @else hidden @endif w-2 h-2 rounded-full bg-[#0296fe] -top-1.5 -left-1"></div>
         </div>
-        <div class="borderbox flex flex-col items-center min-w-[48px] max-w-[48px] gap-1 box_shado4 rounded-2xl bg-white border-[#f6911e] cursor-pointer relative @if(5>$step) blur-[2px] @endif" onclick="boxWordes(5)">
+        <div class="borderbox flex flex-col items-center min-w-[48px] max-w-[48px] gap-1 box_shado4 rounded-2xl bg-white border-[#f6911e] cursor-pointer relative @if(5>$step) blur-[2px] @endif hover:scale-110 transtion-all duration-300" onclick="boxWordes(5)">
             <span class="text-lg text-center font-bold text-[#0296fe]">5</span>
             <img src="{{asset('storage/hossein/47b6f6fd-6783-4781-960d-3f856e5bfc27 (2).png')}}" alt="">
             <span class="text-[#8f95a5] text-center text-[.85rem]">تمرین</span>
             <span class="text-center font-bold text-[#0296fe]">16</span>
             <div class="@if(in_array(5,$beforeday)) absolute @else hidden @endif w-2 h-2 rounded-full bg-[#0296fe] -top-1.5 -left-1"></div>
         </div>
-        <div class="borderbox flex flex-col items-center min-w-[46px] max-w-[46px] gap-1 box_shado4 rounded-2xl bg-white border-[#f6911e] cursor-pointer relative @if(6>$step) blur-[2px] @endif" onclick="boxWordes(6)">
+        <div class="borderbox flex flex-col items-center min-w-[46px] max-w-[46px] gap-1 box_shado4 rounded-2xl bg-white border-[#f6911e] cursor-pointer relative @if(6>$step) blur-[2px] @endif hover:scale-110 transtion-all duration-300" onclick="boxWordes(6)">
             <span class="text-lg text-center font-bold text-[#5c27e4]">6</span>
             <img src="{{asset('storage/hossein/13555134-fd82-4e94-92eb-7dd04ce35271 (2).png')}}" alt="">
             <span class="text-[#8f95a5] text-center text-[.9rem]">اشنا </span>
             <span class="text-center font-bold text-[#5c27e4]">32</span>
             <div class="@if(in_array(6,$beforeday)) absolute @else hidden @endif w-2 h-2 rounded-full bg-[#5c27e4] -top-1.5 -left-1"></div>
         </div>
-        <div class="borderbox flex flex-col items-center min-w-[49px] max-w-[49px] gap-1 box_shado4 rounded-2xl bg-white border-[#f6911e] cursor-pointer relative @if(7>$step) blur-[2px] @endif" onclick="boxWordes(7)">
+        <div class="borderbox flex flex-col items-center min-w-[49px] max-w-[49px] gap-1 box_shado4 rounded-2xl bg-white border-[#f6911e] cursor-pointer relative @if(7>$step) blur-[2px] @endif hover:scale-110 transtion-all duration-300" onclick="boxWordes(7)">
             <span class="text-lg text-center font-bold">7</span>
             <img src="{{asset('storage/hossein/64f5c2ec-a59a-4b68-8c70-fc4d3357362f (2).png')}}" alt="">
             <span class="text-[#8f95a5] text-center text-[.85rem]">جدید</span>

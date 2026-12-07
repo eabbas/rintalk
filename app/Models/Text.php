@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Text extends Model
 {
-protected $fillable=['text' , 'title'];
+protected $fillable=['text' , 'book' , 'season' , 'lesson' , 'paragraph'];
 
 public function sentences(){
 

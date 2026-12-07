@@ -6,18 +6,36 @@
     </div>
     <script src="{{ asset('assets/js/jquery.js') }}"></script>
     
-    <h1 class="text-2xl font-bold text-gray-800 text-center mb-5">افزودن متن</h1>
+    <h1 class="text-2xl font-bold text-gray-800 text-center mb-3">افزودن متن</h1>
     
     <form action="{{ route('Text.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
         <div class="min-h-screen flex items-start justify-center">
             <div class="bg-white rounded-2xl shadow-md p-3 w-full lg:w-3/4">
                 <div class="text-center mb-4">
-                    <div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-3 my-4">
+                    <div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-2 my-4">
                         <div class="w-full flex flex-col gap-3 items-start max-md:flex-col max-md:gap-1 lg:col-span-2">
-                            <label class="w-30 text-sm mb-1 mt-2.5 flex justify-start">عنوان</label>
+                            <label class="w-30 text-sm mb-1 mt-2.5 flex justify-start">کتاب</label>
                             <div class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex">
-                                <input class="p-2 w-full" type="text" name="title" placeholder="عنوان متن">
+                                <input class="p-2 w-full" type="text" name="book" placeholder="کتاب">
+                            </div>
+                        </div>
+                        <div class="w-full flex flex-col gap-3 items-start max-md:flex-col max-md:gap-1 lg:col-span-2">
+                            <label class="w-30 text-sm mb-1 mt-2.5 flex justify-start">فصل</label>
+                            <div class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex">
+                                <input class="p-2 w-full" type="text" name="season" placeholder="فصل">
+                            </div>
+                        </div>
+                        <div class="w-full flex flex-col gap-3 items-start max-md:flex-col max-md:gap-1 lg:col-span-2">
+                            <label class="w-30 text-sm mb-1 mt-2.5 flex justify-start">درس</label>
+                            <div class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex">
+                                <input class="p-2 w-full" type="text" name="lesson" placeholder="درس">
+                            </div>
+                        </div>
+                        <div class="w-full flex flex-col gap-3 items-start max-md:flex-col max-md:gap-1 lg:col-span-2">
+                            <label class="w-30 text-sm mb-1 mt-2.5 flex justify-start">پاراگراف</label>
+                            <div class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex">
+                                <input class="p-2 w-full" type="text" name="paragraph" placeholder="پاراگراف">
                             </div>
                         </div>
                         <div class="w-full flex flex-col gap-3 items-start max-md:flex-col max-md:gap-1 lg:col-span-2">

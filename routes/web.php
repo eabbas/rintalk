@@ -97,6 +97,10 @@ Route::group([
     Route::get('/setSentenceMeaning/{Text}', 'setSentenceMeaning')->name('setSentenceMeaning');
     Route::get('/index' , 'index')->name('texts');
     Route::get('/delete/{id}', 'delete')->name('delete');
+    Route::get('/edit/{id}', 'edit')->name('edit');
+    Route::post('/update' , 'update')->name('update');
+    Route::get('/listword/{id}' , 'listword')->name('listword');
+    Route::get('/listsentence/{id}' , 'listsentence')->name('listsentence');
     Route::post('/connectWords' , 'connectWords')->name('connectWords');
     Route::post('/separateWords' , 'separateWords')->name('separateWords');
 
