@@ -73,26 +73,6 @@
         background-image: linear-gradient(160deg , #342d64 , #342d64) ;
     }
 </style>
-
-    <section class="w-full">
-        <a href="{{route('course.listcourseuser')}}" class="w-full mx-auto h-14 flex justify-between items-center px-2 boxgradeanet ">
-            <div class="rounded-full p-[1px] flex justify-center items-center">
-                <div class="rounded-full p-1.5 flex justify-center items-center overflow-hidden">
-                    <span class="text-2xl">🎓</span>
-                </div>
-            </div>
-            <span class="text-white"> لیست دوره ها  </span>
-            <div class="px-2 py-1.5 bg-[#003e8c] rounded-xl flex gap-1 justify-center items-center">
-                <div class="text-[12px] text-white md:text-[1.2rem] lg:text-[1.6rem] font-bold"> دوره ها</div>
-                <div class="rounded-full  bg-[#121e32] flex justify-center items-center">
-                    <svg viewBox="0 -50 448 512" class="size-3 md:size-4 lg:size-6 rotate-90" fill="white">
-                        <!--! Font Awesome Pro 6.5.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. -->
-                        <path d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z"></path>
-                    </svg>
-                </div>
-            </div>
-        </a>
-    </section>
     <section class="w-full flex justify-center relative mt-4 mb-1">
         <div class=" w-11/12 pt-1 rounded-lg flex items-center gap-5 justify-between">
             @foreach($story as $story)
@@ -112,6 +92,25 @@
         <div class="w-11/12 ">
             <img class="w-full min-h-44 max-h-44 lg:min-h-100 lg:max-h-100 object-cover rounded-xl" src="{{asset('assets/image/hero.webp')}}" alt="">
         </div>
+    </section>
+    <section class="w-full mt-3">
+        <a href="{{route('course.listcourseuser')}}" class="w-full mx-auto h-14 flex justify-between items-center px-2 boxgradeanet ">
+            <div class="rounded-full p-[1px] flex justify-center items-center">
+                <div class="rounded-full p-1.5 flex justify-center items-center overflow-hidden">
+                    <span class="text-2xl">🎓</span>
+                </div>
+            </div>
+            <span class="text-white"> لیست دوره ها  </span>
+            <div class="px-2 py-1.5 bg-[#003e8c] rounded-xl flex gap-1 justify-center items-center">
+                <div class="text-[12px] text-white md:text-[1.2rem] lg:text-[1.6rem] font-bold"> دوره ها</div>
+                <div class="rounded-full  bg-[#121e32] flex justify-center items-center">
+                    <svg viewBox="0 -50 448 512" class="size-3 md:size-4 lg:size-6 rotate-90" fill="white">
+                        <!--! Font Awesome Pro 6.5.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. -->
+                        <path d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z"></path>
+                    </svg>
+                </div>
+            </div>
+        </a>
     </section>
 {{--</div>--}}
 <div class="fixed top-0 w-full h-dvh flex justify-center items-center opacity-0 invisible transition-all duration-300 z-2" id="popupstory">
@@ -416,7 +415,7 @@
             </div>
         </div>
     </section>
-    <section class="flex items-center justify-center mt-4">
+    <!-- <section class="flex items-center justify-center mt-4">
         <div class="w-11/12 flex items-center justify-between px-5 p-2 boxgradeanet1 rounded-xl">
             <div class="w-14/20 h-full flex flex-col items-cener ">
                 <span class="text-lg text-white font-bold"> هم بحثیت منتظره</span>
@@ -427,7 +426,7 @@
                 <div class="py-2 px-5 text-lg font-bold text-white text-nowrap">بزن بریم!</div>
             </div>
         </div>
-    </section>
+    </section> -->
     <section class="flex flex-col gap-2 mt-5">
         <div class="w-11/12 mx-auto flex flex-col items-center justify-center rounded-[4.5rem] playboxshadow px-4 xl:px-6 p-2 xl:p-4">
             <div class="w-full flex items-center justify-between gap-5">
