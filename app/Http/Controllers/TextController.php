@@ -14,7 +14,7 @@ class TextController extends Controller
     }
 
     public function store(Request $request){
-    $textId = Text::insertGetId(['text' => $request->text , 'title' => $request->title]);
+    $textId = Text::insertGetId(['text' => $request->text , 'book' => $request->title , 'season'=> $request->season , 'lesson'=>$request->lesson, 'paragraph'=>$request->paragraph]);
 
     $text = str_replace( ["\n" , "\t" , "\r"] , " " ,$request->text);
 
@@ -49,7 +49,18 @@ class TextController extends Controller
     
     return to_route('Text.texts');
 }
-    
+    public function edit(Text $id){
+        return view('admin.Text.edit', ['text'=>$id]);
+    }
+    public function update(Request $request){
+        $text=Text::find($request->id);
+        $text->book=$request->book;
+        $text->season=$request->season;
+        $text->lesson=$request->lesson;
+        $text->paragraph=$request->paragraph;
+        $text->save();
+        return to_route('Text.texts');
+    }
     public function single($id){
            $SeperateSentence=Text::find($id);
             $text = explode('.', trim($SeperateSentence->text));
@@ -270,8 +281,15 @@ class TextController extends Controller
         $word->save();
         return response()->json($nextexplodeword);
     }
+    public function listword($id){
+        $texts=Text::find($id)->load('sentences');
+        foreach($texts->sentences as $text){
+            $text->words;
+        }
+        // dd($texts);
+        return view('admin.Text.listwords' , ['text'=>$texts]);
+    }
 }
-
 
 
 

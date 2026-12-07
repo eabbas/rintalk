@@ -13,7 +13,10 @@ return new class extends Migration
     {
         Schema::create('texts', function (Blueprint $table) {
             $table->id();
-            $table->string('title');
+            $table->string('book')->nullable();
+            $table->string('season')->nullable();
+            $table->string('lesson')->nullable();
+            $table->string('paragraph ')->nullable();
             $table->string('text');
             $table->timestamps();
         });

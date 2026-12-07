@@ -74,7 +74,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="min-w-16 max-w-16 h-16 flex items-center justify-center">
+                    <div class="min-w-25 max-w-25 h-25 flex items-center justify-center">
                         <img class="w-full h-full rounded-2xl object-cover" src="{{asset('storage/'.$course->image)}}" alt="">
                     </div>
                 </div>
