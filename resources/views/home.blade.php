@@ -93,7 +93,7 @@
             <img class="w-full min-h-44 max-h-44 lg:min-h-100 lg:max-h-100 object-cover rounded-xl" src="{{asset('assets/image/hero.webp')}}" alt="">
         </div>
     </section>
-    <section class="w-full mt-3">
+    <!-- <section class="w-full mt-3">
         <a href="{{route('course.listcourseuser')}}" class="w-full mx-auto h-14 flex justify-between items-center px-2 boxgradeanet ">
             <div class="rounded-full p-[1px] flex justify-center items-center">
                 <div class="rounded-full p-1.5 flex justify-center items-center overflow-hidden">
@@ -105,13 +105,12 @@
                 <div class="text-[12px] text-white md:text-[1.2rem] lg:text-[1.6rem] font-bold"> دوره ها</div>
                 <div class="rounded-full  bg-[#121e32] flex justify-center items-center">
                     <svg viewBox="0 -50 448 512" class="size-3 md:size-4 lg:size-6 rotate-90" fill="white">
-                        <!--! Font Awesome Pro 6.5.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. -->
                         <path d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z"></path>
                     </svg>
                 </div>
             </div>
         </a>
-    </section>
+    </section> -->
 {{--</div>--}}
 <div class="fixed top-0 w-full h-dvh flex justify-center items-center opacity-0 invisible transition-all duration-300 z-2" id="popupstory">
         <div class="w-full h-full bg-black/30 cursor-pointer" onclick="story('clos')"></div>

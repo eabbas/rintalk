@@ -1,0 +1,58 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\transaction;
+use App\Models\user_courses;
+use App\Models\phone_code;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
+use App\Models\role_user;
+
+
+class TransactionController extends Controller{
+    public function store(Request $request){
+        $code=phone_code::where('phoneNumber' , $request->mobile)->first();
+        if($request->password){
+            $user=User::where('phoneNumber' , $request->mobile)->first();
+            if(isset($user)){
+                return redirect()->back()->with('message','این شماره قبلا ثبت شده');
+            }
+            if($code->code!=$request->verification_code){
+                return redirect()->back()->with('message','کد وارد شده درست نیست');
+            }
+            $password = Hash::make($request->password);
+            $user_id = User::insertGetId([
+                'phoneNumber' => $request->mobile,
+                'password' => $password,
+            ]);
+            role_user::create(['role_id' => 2, 'user_id' => $user_id]);
+            Auth::loginUsingId($user_id);
+        }else{
+            $user=User::where('phoneNumber' , $request->mobile)->first();
+            if(!isset($user)){
+                return redirect()->back()->with('message','لطفا ثبت نام کنید');
+            }
+            if($code->code!=$request->phone_code){
+                return redirect()->back()->with('message','کد وارد شده درست نیست');
+            }
+            Auth::login($user);
+        }
+        
+        if ($request['image']) {
+            $img_path = $request->image->store('transaction', 'public');
+        } else {
+            $img_path = null;
+        }
+        transaction::create([
+            'user_id'=>Auth::id(),
+            'course_id'=>$request->course_id=='generalcourse'?0:$request->course_id,
+            'isApproved'=>0,
+            'image'=>$img_path
+        ]);
+        user_courses::create(['user_id'=>Auth::id(), 'course_id'=>0]);
+        return to_route('course.listcourseuser');
+    }
+}

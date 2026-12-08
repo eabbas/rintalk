@@ -31,6 +31,8 @@ use App\Http\Controllers\TextController;
 //leitnary
 use App\Http\Controllers\LeitnaryController;
 use App\Http\Controllers\StoryController;
+//Transaction
+use App\Http\Controllers\TransactionController;
 
 
 Route::get('/', [UserController::class, 'home'])->name('home');
@@ -151,6 +153,7 @@ Route::group([
     Route::get('/listcourseuser' , 'listcourseuser')->name('listcourseuser')->withoutMiddleware([UserMiddleware::class]);
     Route::get('/insertUser/{course}' , 'insertUser')->name('insertUser');
     Route::get('/registrationCourse/{course_id}' , 'registrationCourse')->name('registrationCourse')->withoutMiddleware([UserMiddleware::class])->middleware(sendMiddleware::class);
+    Route::get('/singleGeneraleCourse', 'singleGeneralCourse')->name('singleGeneralCourse')->withoutMiddleware([UserMiddleware::class]);
 
 });
 
@@ -389,4 +392,12 @@ Route::group([
     Route::get('/edit/{id}' , 'edit')->name('edit');
     Route::post('/update' , 'update')->name('update');
     Route::get('/delete/{id}' , 'delete')->name('delete');
+});
+
+Route::group([
+    'prefix'=>'transcation',
+    'controller'=> TransactionController::class,
+    'as'=>'transaction.'
+], function(){
+    Route::post('store' , 'store')->name('store');
 });

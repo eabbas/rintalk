@@ -28,6 +28,34 @@
     <div class="w-full bg-white p-3">
         <div class="w-full flex flex-row justify-between mt-3">
             <div class="flex bg-white rounded-md box-shadow px-3 py-1">
+            </div>
+            <div class="font-bold">دوره جامع</div>
+        </div>
+            <a href="{{route('course.singleGeneralCourse')}}" class="w-full flex gap-3">
+                <div class="w-full bg-white box-shadow rounded-lg mt-3 flex flex-row-reverse items-center gap-2 relative p-2">
+                    <div class="w-3/24 h-full flex items-center justify-center">
+                        <div class="w-5 h-5 rounded-full flex items-center justify-center box-shadow">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="fill-[#fe5d07] size-3 rotate-y-180" viewBox="0 0 320 512">
+                                <path d="M273 239c9.4 9.4 9.4 24.6 0 33.9L113 433c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l143-143L79 113c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L273 239z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="w-9/12 h-full">
+                        <div class="flex flex-col py-1">
+                            <span class="font-bold text-[14px]">{{ $generalcourse->title }}</span>
+                            <span class="text-[10px] text-[#848aa4] font-bold">{{ $generalcourse->description }}</span>
+                        </div>
+                    </div>
+                    <div class="min-w-25 max-w-25 h-25 flex items-center justify-center">
+                        <img class="w-full h-full rounded-2xl object-cover" src="{{asset('storage/'.$generalcourse->img)}}" alt="">
+                    </div>
+                </div>
+            </a>
+    </div>
+
+    <div class="w-full bg-white p-3 mt-5 mb-25">
+        <div class="w-full flex flex-row justify-between mt-3">
+            <div class="flex bg-white rounded-md box-shadow px-3 py-1">
                 <svg xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"
                     fill="none" class="size-4">
