@@ -339,9 +339,9 @@
                     },
                     success: function(response){
                         el.innerHTML = 'ارسال کد'
-                        console.log('response')
-                        console.log(response)
-                        console.log(el)
+                        // console.log('response')
+                        // console.log(response)
+                        // console.log(el)
                         if(!response){
                             openMessage('شما قبلا با این شماره ثبت نام کرده اید')
                             setTimeout(function(){

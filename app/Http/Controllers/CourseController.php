@@ -268,8 +268,9 @@ class CourseController extends Controller
 
     public function listcourseuser()
     {
+        $generalcourse=generalcourse::first();
         $courses = course::select('*', DB::raw("IFNULL(image , 'home/file_0000000068a071f4b4abc9e3fcc298aa.png') image"))->get();
-        return view('admin.course.listcourseuser', ['courses' => $courses]);
+        return view('admin.course.listcourseuser', ['courses' => $courses , 'generalcourse'=>$generalcourse]);
     }
     public function insertUser($course){
         $user_id=Auth::id();
@@ -281,5 +282,9 @@ class CourseController extends Controller
         $id=Auth::user()->id;
         user_courses::create(['user_id'=>$id , "course_id"=>$course_id]);
         return  redirect("/course/single/$course_id");
+    }
+    public function singleGeneralCourse(){
+        $generalcourse=generalcourse::first();
+        return view('admin.course.singleGeneralcourse' , ['generalcourse'=>$generalcourse]);
     }
 }
