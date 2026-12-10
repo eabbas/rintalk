@@ -308,8 +308,8 @@
 <div
     class="relative mx-auto w-full">
     <!-- تصویر پس‌زمینه فقط شامل عکس هدفون، کتاب و بیگ‌بن است. -->
-    <img src="{{asset('assets/image/rintak_baner_bg.webp')}}" alt="هدفون، کتاب آموزش زبان انگلیسی و برج بیگ بن لندن"
-        class="min-w-full max-h-38  min-h-20" />
+    <img src="{{asset('assets/image/rintak_baner_bg2.webp')}}" alt="هدفون، کتاب آموزش زبان انگلیسی و برج بیگ بن لندن"
+        class="min-w-full h-51" />
 
     <!-- موج‌ها و سطوح رنگی پس‌زمینه -->
     <!-- <div
@@ -323,7 +323,7 @@
     </div> -->
 
     <!-- محتوای سمت چپ؛ تمام متن‌ها و اجزا HTML هستند. -->
-    <section class="w-57/100 h-full absolute top-0 left-0 text-[#17166f] flex flex-col gap-2 items-center pt-3">
+    <section class="w-57/100 h-full absolute top-0 left-0 text-[#17166f] flex flex-col gap-3 items-center justify-center pt-3">
         <div
             class="px-4 py-1 items-center justify-center rounded-full bg-gradient-to-r from-[#ff9800] to-[#ff7900] text-sm font-medium leading-none text-white">
             دوره جامع
@@ -336,18 +336,18 @@
         </svg> -->
 
         <h1
-            class="w-full whitespace-nowrap text-center text-[33px] leading-8 font-bold tracking-tight text-[#17166f]">
+            class="w-full whitespace-nowrap text-center text-[33px] leading-8 font-extrabold tracking-tight text-[#17166f]">
             زبان انگلیسی</h1>
 
         <div
-            class="px-2.5 py-0.5 flex items-center justify-center rounded-full bg-[#e8e7ff]/95 text-center text-[10px] font-bold text-[#17166f]">
+            class="px-2.5 py-0.5 flex items-center justify-center rounded-full bg-[#e8e7ff]/95 text-center text-[11px] font-bold text-[#17166f]">
             یادگیری زبان، به شیوه‌ای متفاوت!
         </div>
         <!-- <div class="absolute left-[28%] top-[60%] h-[1.2%] w-[38%] -rotate-1 rounded-full bg-amber-300/80"></div> -->
         <!-- <div class="absolute left-[34%] top-[62%] h-[.8%] w-[30%] rotate-2 rounded-full bg-amber-300/70"></div> -->
 
         <a href="#"
-            class="px-2.5 py-1.5 flex items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#3e159c] to-[#32108b] text-sm font-medium leading-none text-white shadow-lg">
+            class="px-3 py-1.5 mt-2 flex items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#3e159c] to-[#32108b] text-sm font-bold leading-none text-white shadow-lg">
             <span>شروع کنید</span>
             <svg viewBox="0 0 24 24" class="size-3" fill="none" stroke="currentColor" stroke-width="4"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
