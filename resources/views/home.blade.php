@@ -306,10 +306,10 @@
 
 
 <div
-    class="relative mx-auto w-full">
+    class="relative mx-auto w-11/12">
     <!-- تصویر پس‌زمینه فقط شامل عکس هدفون، کتاب و بیگ‌بن است. -->
     <img src="{{asset('assets/image/rintak_baner_bg2.webp')}}" alt="هدفون، کتاب آموزش زبان انگلیسی و برج بیگ بن لندن"
-        class="min-w-full h-51" />
+        class="min-w-full h-51 rounded-xl"/>
 
     <!-- موج‌ها و سطوح رنگی پس‌زمینه -->
     <!-- <div
