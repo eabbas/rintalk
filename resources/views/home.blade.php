@@ -336,7 +336,7 @@
         </svg> -->
 
         <h1
-            class="w-full whitespace-nowrap text-center text-[33px] leading-8 font-extrabold tracking-tight text-[#17166f]">
+            class="w-full whitespace-nowrap text-center text-[33px] leading-8 font-bold tracking-tight text-[#17166f]">
             زبان انگلیسی</h1>
 
         <div
