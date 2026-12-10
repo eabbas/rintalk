@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('book')->nullable();
             $table->string('season')->nullable();
             $table->string('lesson')->nullable();
-            $table->string('paragraph ')->nullable();
+            $table->string('paragraph')->nullable();
             $table->string('text');
             $table->timestamps();
         });
