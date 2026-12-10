@@ -309,7 +309,7 @@
     class="relative mx-auto w-full">
     <!-- تصویر پس‌زمینه فقط شامل عکس هدفون، کتاب و بیگ‌بن است. -->
     <img src="{{asset('assets/image/rintak_baner_bg.webp')}}" alt="هدفون، کتاب آموزش زبان انگلیسی و برج بیگ بن لندن"
-        class="min-w-full max-h-55  min-h-45" />
+        class="min-w-full max-h-38  min-h-20" />
 
     <!-- موج‌ها و سطوح رنگی پس‌زمینه -->
     <!-- <div
@@ -323,7 +323,7 @@
     </div> -->
 
     <!-- محتوای سمت چپ؛ تمام متن‌ها و اجزا HTML هستند. -->
-    <section class="w-57/100 h-full absolute top-0 left-0 text-[#17166f] flex flex-col gap-1.5 items-center pt-3">
+    <section class="w-57/100 h-full absolute top-0 left-0 text-[#17166f] flex flex-col gap-2 items-center pt-3">
         <div
             class="px-4 py-1 items-center justify-center rounded-full bg-gradient-to-r from-[#ff9800] to-[#ff7900] text-sm font-medium leading-none text-white">
             دوره جامع
@@ -347,7 +347,7 @@
         <!-- <div class="absolute left-[34%] top-[62%] h-[.8%] w-[30%] rotate-2 rounded-full bg-amber-300/70"></div> -->
 
         <a href="#"
-            class="px-2.5 py-1.5 flex items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#3e159c] to-[#32108b] text-[11px] font-medium leading-none text-white shadow-lg">
+            class="px-2.5 py-1.5 flex items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#3e159c] to-[#32108b] text-sm font-medium leading-none text-white shadow-lg">
             <span>شروع کنید</span>
             <svg viewBox="0 0 24 24" class="size-3" fill="none" stroke="currentColor" stroke-width="4"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -355,7 +355,7 @@
             </svg>
         </a>
 
-        <div id="features" class="w-90/100 flex justify-between items-center gap-1 text-[#17166f] mb-5 text-[6px] mt-1">
+        <!-- <div id="features" class="w-90/100 flex justify-between items-center gap-1 text-[#17166f] mb-5 text-[6px] mt-1">
             <div class="flex flex-col items-center justify-start gap-1 text-center">
                
                 <svg viewBox="0 0 48 48" class="size-3 text-[#32149a]" fill="none" stroke="currentColor"
@@ -397,36 +397,8 @@
                     <path d="m15 24 6 6 12-13" />
                 </svg>
                 <span class="whitespace-nowrap font-bold leading-none">گواهینامه معتبر</span>
-            </div>
-            <!-- <div class="flex flex-col items-center justify-start gap-[7%] border-l border-[#786be8] text-center">
-                <svg viewBox="0 0 48 48" class="h-[54%] w-[19%] text-[#32149a]" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M8 26v-5a16 16 0 0 1 32 0v5" />
-                    <rect x="5" y="23" width="8" height="14" rx="4" />
-                    <rect x="35" y="23" width="8" height="14" rx="4" />
-                    <path d="M39 37c-2 5-7 7-14 7h-3" />
-                    <rect x="18" y="41" width="7" height="4" rx="2" />
-                </svg>
-                <span class="whitespace-nowrap font-bold leading-none">پشتیبانی و مشاوره</span>
-            </div>
-            <div class="flex flex-col items-center justify-start gap-[7%] border-l border-[#786be8] text-center">
-                <svg viewBox="0 0 48 48" class="h-[54%] w-[19%] text-[#32149a]" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M6 41h37" />
-                    <path d="M10 35V25h8v10M22 35V17h8v18M34 35V9h8v26" />
-                    <path d="m8 17 12-7 9 3 11-9M34 4h6v6" />
-                </svg>
-                <span class="whitespace-nowrap font-bold leading-none">پیشرفت مرحله‌ای</span>
-            </div>
-            <div class="flex flex-col items-center justify-start gap-[7%] text-center">
-                <svg viewBox="0 0 48 48" class="h-[54%] w-[19%] text-[#32149a]" fill="none" stroke="currentColor"
-                    stroke-width="2" aria-hidden="true">
-                    <circle cx="24" cy="24" r="19" />
-                    <path d="m20 15 13 9-13 9V15Z" stroke-linejoin="round" />
-                </svg>
-                <span class="whitespace-nowrap font-bold leading-none">آموزش تعاملی</span>
-            </div> -->
-        </div>
+            
+        </div> -->
     </section>
 </div>
 
