@@ -399,5 +399,10 @@ Route::group([
     'controller'=> TransactionController::class,
     'as'=>'transaction.'
 ], function(){
-    Route::post('store' , 'store')->name('store');
+    Route::post('/store' , 'store')->name('store');
+    Route::get('/list' , 'index')->name('list');
+    Route::post('/receipt' , 'receipt')->name('receipt');
+    Route::get('/rejectReceipt/{id}' , 'rejectReceipt')->name('rejectReceipt');
+    Route::get('/approveReceipt/{id}' , 'approveReceipt')->name('approveReceipt');
+    Route::post('/user' , 'user')->name('user');
 });

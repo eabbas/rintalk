@@ -10,35 +10,41 @@ use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 use App\Models\role_user;
+use App\Models\course;
+use App\Models\generalcourse;
+
+
 
 
 class TransactionController extends Controller{
     public function store(Request $request){
-        $code=phone_code::where('phoneNumber' , $request->mobile)->first();
-        if($request->password){
-            $user=User::where('phoneNumber' , $request->mobile)->first();
-            if(isset($user)){
-                return redirect()->back()->with('message','این شماره قبلا ثبت شده');
+        if(!Auth::check()){
+            $code=phone_code::where('phoneNumber' , $request->mobile)->first();
+            if($request->password){
+                $user=User::where('phoneNumber' , $request->mobile)->first();
+                if(isset($user)){
+                    return redirect()->back()->with('message','این شماره قبلا ثبت شده');
+                }
+                if($code->code!=$request->verification_code){
+                    return redirect()->back()->with('message','کد وارد شده درست نیست');
+                }
+                $password = Hash::make($request->password);
+                $user_id = User::insertGetId([
+                    'phoneNumber' => $request->mobile,
+                    'password' => $password,
+                ]);
+                role_user::create(['role_id' => 2, 'user_id' => $user_id]);
+                Auth::loginUsingId($user_id);
+            }else{
+                $user=User::where('phoneNumber' , $request->mobile)->first();
+                if(!isset($user)){
+                    return redirect()->back()->with('message','لطفا ثبت نام کنید');
+                }
+                if($code->code!=$request->phone_code){
+                    return redirect()->back()->with('message','کد وارد شده درست نیست');
+                }
+                Auth::login($user);
             }
-            if($code->code!=$request->verification_code){
-                return redirect()->back()->with('message','کد وارد شده درست نیست');
-            }
-            $password = Hash::make($request->password);
-            $user_id = User::insertGetId([
-                'phoneNumber' => $request->mobile,
-                'password' => $password,
-            ]);
-            role_user::create(['role_id' => 2, 'user_id' => $user_id]);
-            Auth::loginUsingId($user_id);
-        }else{
-            $user=User::where('phoneNumber' , $request->mobile)->first();
-            if(!isset($user)){
-                return redirect()->back()->with('message','لطفا ثبت نام کنید');
-            }
-            if($code->code!=$request->phone_code){
-                return redirect()->back()->with('message','کد وارد شده درست نیست');
-            }
-            Auth::login($user);
         }
         
         if ($request['image']) {
@@ -52,7 +58,48 @@ class TransactionController extends Controller{
             'isApproved'=>0,
             'image'=>$img_path
         ]);
-        user_courses::create(['user_id'=>Auth::id(), 'course_id'=>0]);
-        return to_route('course.listcourseuser');
+        return to_route('course.singleGeneralCourse');
+    }
+    public function index(){
+        $transaction=transaction::all()->load('user')->load('course');
+        foreach ($transaction as $deal) {
+            switch ($deal->isApproved) {
+                case -1:
+                    $deal->state = 'رد شده';
+                    $deal->color = '#E85D5D';
+                    break;
+                case 0:
+                    $deal->state = 'در انتظار';
+                    $deal->color = '#F5A623';
+                    break;
+                case 1:
+                    $deal->state = 'تایید شده';
+                    $deal->color = '#18A878';
+                    break;
+            }
+        }
+        // dd($transaction);
+        $course=course::all();
+        $generalcourse=generalcourse::first();
+        return view('admin.transaction.index' , ['transaction'=>$transaction , 'course'=>$course , 'generalcourse'=>$generalcourse]);
+    }
+    public function receipt(Request $request){
+        $transaction=transaction::find($request->id);
+        return response()->json($transaction);
+    }
+    public function approveReceipt(transaction $id){
+        user_courses::create(['user_id'=>$id->user_id, 'course_id'=>0]);
+        $id->isApproved=1;
+        $id->save();
+        return to_route('transaction.list');
+    }
+    public function rejectReceipt(transaction $id){
+        $id->isApproved=-1;
+        $id->save();
+        return to_route('transaction.list');
+    }
+    public function user(Request $request){
+        $user=User::find($request->id);
+        return response()->json($user);
     }
 }

@@ -11,4 +11,10 @@ class transaction extends Model{
         'isApproved',
         'image'
     ];
+    public function user(){
+        return $this->belongsTo(User::class);
+    }
+    public function course(){
+        return $this->belongsTo(course::class);
+    }
 }

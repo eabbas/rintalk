@@ -147,6 +147,24 @@
 
                     </ul>
                 </div>
+                <div class="dropdown-item">
+                    <div class="dropdown-trigger flex items-center justify-between px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 transition-all cursor-pointer">
+                        <div class="flex items-center gap-3">
+                            <span class="w-5 text-center">📚</span>
+                            <span>تراکنش ها</span>
+                        </div>
+                        <span class="chevron text-gray-400 text-sm">▼</span>
+                    </div>
+                    <ul class="dropdown-menu hidden mr-6 mt-1 space-y-1">
+                        <li><a href="{{route('transaction.list')}}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">لیست تراکنش ها</a></li>
+
+                        <!-- <li><a href="$" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">مدیریت نظرات</a></li> -->
+                        {{-- <li><a href="#" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">آزمون آیلتس</a></li> --}}
+                        {{-- <li><a href="#" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">مکالمه روزمره</a></li> --}}
+                        <!-- <li><a href="{{ route('lesson.create') }}" class="block px-4 py-2 text-sm hover:bg-gray-50 rounded-lg">ایجاد درس</a></li> -->
+
+                    </ul>
+                </div>
                 @endcan
 
                 <!-- ========== منوی فصل‌ها با دراپ‌داون ========== -->
