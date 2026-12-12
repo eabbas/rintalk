@@ -37,7 +37,7 @@
 اینجا گوش میدی، تمرین میکنی، ارتباط برقرار میکنی و در نتیجه انگلیسی رو وارد جریان زندگیت میکنی و روزانه
 ازش استفاده میکنی
 حالا فایل صوتی زیر رو گوش بده و بعدش شروع کن. شما برای بررسی ارسال خواهد شد.
-                        </pre>
+                </pre>
             </div>
 
             <!-- فایل صوتی -->
@@ -59,109 +59,111 @@
             </div>
 
             <!-- فرم ثبت نام -->
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 md:p-7">
 
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center">
-                        <span class="text-xl">📝</span>
-                    </div>
-                    <div>
-                        <h2 class="font-bold text-gray-800 text-lg">فرم ثبت‌نام</h2>
-                        <p class="text-xs text-gray-400 mt-1">اطلاعات خود را وارد کنید.</p>
-                    </div>
-                </div>
+            @if(empty($transaction))
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 md:p-7">
 
-                <form action="{{ route('transaction.store') }}" method="POST" enctype="multipart/form-data" class="space-y-5">
-                    <!-- شماره موبایل -->
-                    @csrf
-                    <input type="hidden" name="course_id" value="generalcourse">
-                    <div class="relative w-full flex flex-col gap-3">
-                        <div class="absolute w-full h-full bg-white/50 top-0 @if(!Auth::check()) hidden @endif block"></div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center">
+                            <span class="text-xl">📝</span>
+                        </div>
                         <div>
-                            <label class="block text-sm font-semibold text-gray-700 mb-2">
-                                شماره موبایل
-                            </label>
+                            <h2 class="font-bold text-gray-800 text-lg">فرم ثبت‌نام</h2>
+                            <p class="text-xs text-gray-400 mt-1">اطلاعات خود را وارد کنید.</p>
+                        </div>
+                    </div>
 
-                            <div class="flex flex-col sm:flex-row gap-3">
-                                <input type="tel" @if(Auth::check()) disabled @endif name="mobile" id="phoneNumber"
-                                    placeholder="مثلاً 09123456789" required dir="ltr"
-                                    class="flex-1 w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition focus:border-[#603bb1] focus:ring-2 focus:ring-purple-100" />
+                    <form action="{{ route('transaction.store') }}" method="POST" enctype="multipart/form-data" class="space-y-5">
+                        <!-- شماره موبایل -->
+                        @csrf
+                        <input type="hidden" name="course_id" value="generalcourse">
+                        <div class="relative w-full flex flex-col gap-3">
+                            <div class="absolute w-full h-full bg-white/50 top-0 @if(!Auth::check()) hidden @endif block"></div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                    شماره موبایل
+                                </label>
 
-                                <button type="button" @if(Auth::check()) disabled @endif onclick="sendCode(this)" id="countDown"
-                                    class="bg-[#603bb1] hover:bg-[#4b298f] text-white font-semibold text-sm px-6 py-3 rounded-xl transition duration-200 shadow-md shadow-purple-100 whitespace-nowrap">
-                                    ارسال کد 
-                                </button>
+                                <div class="flex flex-col sm:flex-row gap-3">
+                                    <input type="tel" @if(Auth::check()) disabled @endif name="mobile" id="phoneNumber"
+                                        placeholder="مثلاً 09123456789" required dir="ltr"
+                                        class="flex-1 w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition focus:border-[#603bb1] focus:ring-2 focus:ring-purple-100" />
+
+                                    <button type="button" @if(Auth::check()) disabled @endif onclick="sendCode(this)" id="countDown"
+                                        class="bg-[#603bb1] hover:bg-[#4b298f] text-white font-semibold text-sm px-6 py-3 rounded-xl transition duration-200 shadow-md shadow-purple-100 whitespace-nowrap">
+                                        ارسال کد 
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- کد تایید -->
+                            <div class="hidden" id="password">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                    رمز عبور  
+                                </label>
+
+                                <input type="password" name="password" placeholder="پس ورد خود را وارد کنید"
+                                    dir="ltr" id="code"
+                                    class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-end outline-none transition focus:border-[#603bb1] focus:ring-2 focus:ring-purple-100" />
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                    کد ارسال شده
+                                </label>
+
+                                <input type="text" name="verification_code" placeholder="کد تأیید پیامک شده را وارد کنید"
+                                    @if(Auth::check()) disabled @endif required dir="ltr" id="code"
+                                    class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-end outline-none transition focus:border-[#603bb1] focus:ring-2 focus:ring-purple-100" />
+                            </div>
+                        <div class="w-full flex items-center justify-center gap-5">
+                            <div class="flex flex-col gap-1 cursor-pointer" onclick="loginform('login')">
+                                <span>ورود</span>
+                                <div class="w-full h-[2px] bg-[#603bb1] rounded-xl" id="login"></div>
+                            </div>
+                            <div class="flex flex-col gap-1 cursor-pointer" onclick="loginform('signup')">
+                                <span>ثبت نام</span>
+                                <div class="w-full h-[2px] bg-[#603bb1] rounded-xl hidden" id="signup"></div>
                             </div>
                         </div>
-
-                        <!-- کد تایید -->
-                        <div class="hidden" id="password">
-                            <label class="block text-sm font-semibold text-gray-700 mb-2">
-                                رمز عبور  
-                            </label>
-
-                            <input type="password" name="password" placeholder="پس ورد خود را وارد کنید"
-                                dir="ltr" id="code"
-                                class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-end outline-none transition focus:border-[#603bb1] focus:ring-2 focus:ring-purple-100" />
                         </div>
+
+                        <!-- آپلود فیش -->
                         <div>
                             <label class="block text-sm font-semibold text-gray-700 mb-2">
-                                کد ارسال شده
+                                بارگذاری فیش واریزی
                             </label>
 
-                            <input type="text" name="verification_code" placeholder="کد تأیید پیامک شده را وارد کنید"
-                                @if(Auth::check()) disabled @endif required dir="ltr" id="code"
-                                class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-end outline-none transition focus:border-[#603bb1] focus:ring-2 focus:ring-purple-100" />
+                            <label
+                                class="flex flex-col items-center justify-center w-full min-h-40 border-2 border-dashed border-purple-200 rounded-2xl bg-purple-50/40 hover:bg-purple-50 hover:border-[#603bb1] transition cursor-pointer p-6">
+
+                                <span class="text-3xl mb-3">📤</span>
+
+                                <span class="text-sm font-semibold text-gray-700">
+                                    برای انتخاب فیش واریزی کلیک کنید
+                                </span>
+
+                                <span class="text-xs text-gray-400 mt-2">
+                                    فرمت‌های مجاز: JPG، PNG و PDF
+                                </span>
+
+                                <input type="file" name="image" accept=".jpg,.jpeg,.png,.pdf" required
+                                    class="hidden" />
+                            </label>
                         </div>
-                    </div>
 
-                    <div class="w-full flex items-center justify-center gap-5">
-                        <div class="flex flex-col gap-1 cursor-pointer" onclick="loginform('login')">
-                            <span>ورود</span>
-                            <div class="w-full h-[2px] bg-[#603bb1] rounded-xl" id="login"></div>
-                        </div>
-                        <div class="flex flex-col gap-1 cursor-pointer" onclick="loginform('signup')">
-                            <span>ثبت نام</span>
-                            <div class="w-full h-[2px] bg-[#603bb1] rounded-xl hidden" id="signup"></div>
-                        </div>
-                    </div>
-                    <!-- آپلود فیش -->
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-700 mb-2">
-                            بارگذاری فیش واریزی
-                        </label>
+                        <!-- دکمه ثبت -->
+                        <button type="submit"
+                            class="w-full bg-[#603bb1] hover:bg-[#4b298f] text-white font-bold rounded-xl py-4 transition duration-200 shadow-lg shadow-purple-100">
+                            ثبت درخواست عضویت
+                        </button>
 
-                        <label
-                            class="flex flex-col items-center justify-center w-full min-h-40 border-2 border-dashed border-purple-200 rounded-2xl bg-purple-50/40 hover:bg-purple-50 hover:border-[#603bb1] transition cursor-pointer p-6">
+                        <p class="text-center text-xs text-gray-400">
+                            پس از ارسال درخواست، اطلاعات شما بررسی خواهد شد.
+                        </p>
 
-                            <span class="text-3xl mb-3">📤</span>
-
-                            <span class="text-sm font-semibold text-gray-700">
-                                برای انتخاب فیش واریزی کلیک کنید
-                            </span>
-
-                            <span class="text-xs text-gray-400 mt-2">
-                                فرمت‌های مجاز: JPG، PNG و PDF
-                            </span>
-
-                            <input type="file" name="image" accept=".jpg,.jpeg,.png,.pdf" required
-                                class="hidden" />
-                        </label>
-                    </div>
-
-                    <!-- دکمه ثبت -->
-                    <button type="submit"
-                        class="w-full bg-[#603bb1] hover:bg-[#4b298f] text-white font-bold rounded-xl py-4 transition duration-200 shadow-lg shadow-purple-100">
-                        ثبت درخواست عضویت
-                    </button>
-
-                    <p class="text-center text-xs text-gray-400">
-                        پس از ارسال درخواست، اطلاعات شما بررسی خواهد شد.
-                    </p>
-
-                </form>
-            </div>
-
+                    </form>
+                </div>
+            @endif
         </div>
     </div>
     <script>

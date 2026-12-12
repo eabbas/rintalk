@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use App\Models\generalcourse;
+use App\Models\transaction;
 use DB;
 
 class CourseController extends Controller
@@ -285,6 +286,11 @@ class CourseController extends Controller
     }
     public function singleGeneralCourse(){
         $generalcourse=generalcourse::first();
-        return view('admin.course.singleGeneralcourse' , ['generalcourse'=>$generalcourse]);
+        $transaction='';
+        if(Auth::check()){
+            $transaction=transaction::where('user_id' , Auth::id())->get();
+        }
+        // dd($transaction);
+        return view('admin.course.singleGeneralcourse' , ['generalcourse'=>$generalcourse , 'transaction'=>$transaction]);
     }
 }
