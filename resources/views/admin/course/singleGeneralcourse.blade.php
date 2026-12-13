@@ -94,7 +94,7 @@
                                         placeholder="مثلاً 09123456789" required dir="ltr"
                                         class="flex-1 w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition focus:border-[#603bb1] focus:ring-2 focus:ring-purple-100" />
 
-                                    <button type="button" @if(Auth::check()) disabled @endif onclick="sendCode(this)" id="countDown"
+                                    <button type="button" @if(Auth::check()) disabled @endif onclick="sendActivationCode(this)" id="countDown"
                                         class="bg-[#603bb1] hover:bg-[#4b298f] text-white font-semibold text-sm px-6 py-3 rounded-xl transition duration-200 shadow-md shadow-purple-100 whitespace-nowrap">
                                         ارسال کد 
                                     </button>
@@ -181,7 +181,7 @@
         let phoneNumber = document.getElementById('phoneNumber')
         let code = document.getElementById('code')
         let countDown = document.getElementById('countDown')
-        function sendCode(el){
+        function sendActivationCode(el){
             el.innerHTML = "<div class='size-8 mx-auto border-2 border-white border-t-[#eb3153]/0 rounded-full animate-spin'></div>"
             if(phoneNumber.value == ''){
                 openMessage('پر کردن همه فیلد ها الزامی است')
@@ -202,6 +202,43 @@
                         if(!response){
                             el.innerHTML = 'ارسال کد'
                             openMessage('کاربر قبلا با این شماره ثبت نام نکرده است')
+                            setTimeout(function(){
+                                closeMessage()
+                            }, 2000)
+                        } else {
+                            counter()
+                        }
+                    },
+                    error: function(){
+                        openMessage('خطا در دریافت داده!')
+                        setTimeout(function(){
+                            closeMessage()
+                        }, 2000)
+                    }
+                })
+            }
+        }
+        function sendCode(el){
+            el.innerHTML = "<div class='size-8 mx-auto border-2 border-white border-t-[#eb3153]/0 rounded-full animate-spin'></div>"
+            if(phoneNumber.value == ''){
+                openMessage('پر کردن همه فیلد ها الزامی است')
+                setTimeout(function(){
+                    closeMessage()
+                }, 2000)
+                el.innerHTML = 'ارسال کد'
+            } else {
+                
+                $.ajax({
+                    url: link+"api/sendCode",
+                    type: "POST",
+                    dataType: "json",
+                    data: {
+                        'phoneNumber': phoneNumber.value
+                    },
+                    success: function(response){
+                        if(!response){
+                            el.innerHTML = 'ارسال کد'
+                            openMessage('کاربر قبلا با این شماره ثبت نام کرده است')
                             setTimeout(function(){
                                 closeMessage()
                             }, 2000)
@@ -301,11 +338,13 @@
         let password=document.getElementById('password')
         function loginform(log){
             if(log=='login'){
+                document.getElementById('countDown').setAttribute('onclick' , 'sendActivationCode(this)')
                 password.classList.add('hidden')
                 login.classList.remove('hidden')
                 signup.classList.add('hidden')
             }
             if(log=='signup'){
+                document.getElementById('countDown').setAttribute('onclick' , 'sendCode(this)')
                 password.classList.remove('hidden')
                 login.classList.add('hidden')
                 signup.classList.remove('hidden')
