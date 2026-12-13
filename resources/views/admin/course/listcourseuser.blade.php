@@ -26,9 +26,7 @@
     </section>
 
     <div class="w-full bg-white p-3">
-        <div class="w-full flex flex-row justify-between mt-3">
-            <div class="flex bg-white rounded-md box-shadow px-3 py-1">
-            </div>
+        <div class="w-full flex flex-row justify-end mt-3">
             <div class="font-bold">دوره جامع</div>
         </div>
             <a href="{{route('course.singleGeneralCourse')}}" class="w-full flex gap-3">
@@ -54,28 +52,7 @@
     </div>
 
     <div class="w-full bg-white p-3 mt-5 mb-25">
-        <div class="w-full flex flex-row justify-between mt-3">
-            <div class="flex bg-white rounded-md box-shadow px-3 py-1">
-                <svg xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none" class="size-4">
-                    <path d="M4 7H20"
-                        stroke="#1D2433"
-                        stroke-width="2"
-                        stroke-linecap="round"/>
-                    <path d="M4 17H20"
-                        stroke="#1D2433"
-                        stroke-width="2"
-                        stroke-linecap="round"/>
-                    <circle cx="9" cy="7" r="2"
-                            stroke="#1D2433"
-                            stroke-width="2"/>
-                    <circle cx="15" cy="17" r="2"
-                            stroke="#1D2433"
-                            stroke-width="2"/>
-                </svg>
-                <span class="text-[12px] font-bold">فیلتر</span>
-            </div>
+        <div class="w-full flex flex-row justify-end mt-3">
             <div class="font-bold">لیست دوره ها</div>
         </div>
         @foreach ($courses as $course)

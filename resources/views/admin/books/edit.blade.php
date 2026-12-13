@@ -82,12 +82,9 @@
                     <label class="form-label">سطح <span class="text-red-500">*</span></label>
                     <select name="level_id" class="form-select">
                         <option value="">انتخاب سطح</option>
-                        <option value="1">A1</option>
-                        <option value="2">A2</option>
-                        <option value="3">B1</option>
-                        <option value="4">B2</option>
-                        <option value="5">C1</option>
-                        <option value="6">C2</option>
+                        @foreach ($levels as $level)
+                            <option @if($level->id==$book->id) selected @endif value="{{$level->id}}">{{$level->title}}</option>
+                        @endforeach
                     </select>
                 </div>
 
@@ -95,19 +92,16 @@
                 <div class="col-span-1">
                     <label class="form-label">وضعیت<span class="text-red-500">*</span></label>
                     <select name="status_id" class="form-select">
-                        <option value="">انتخاب وضعیت</option>
-                        <option value="1">پیش‌نویس</option>
-                        <option value="2">منتشر شده</option>
-                        <option value="3">در حال برگزاری</option>
-                        <option value="4">تکمیل شده</option>
-                        <option value="5">آرشیو شده</option>
+                        @foreach ($statuses as $status)
+                            <option @if($status->id==$book->id) selected @endif value="{{$status->id}}">{{$status->title}}</option>
+                        @endforeach
                     </select>
                 </div>
 
                <!-- تصویر -->
                <div class="col-span-1">
-                    <label class="form-label">تصویر<span class="text-red-500">*</span></label>
-                    <input type="file"  name="image" class="form-input" required>
+                    <label class="form-label">تصویر</label>
+                    <input type="file"  name="image" class="form-input" >
                 </div>
             </div>
 
@@ -151,8 +145,8 @@
 
                 <!-- فایل -->
                <div class="col-span-1">
-                    <label class="form-label">فایل کتاب<span class="text-red-500">*</span></label>
-                    <input type="file"  name="file_path" class="form-input" required>
+                    <label class="form-label">فایل کتاب</label>
+                    <input type="file"  name="file_path" class="form-input">
                 </div>
                 <!-- قیمت پس از تخفیف (فقط نمایشی) -->
                 {{-- <div>
@@ -173,7 +167,6 @@
             </div>
             <!-- دکمه ارسال و انصراف -->
             <div class="flex justify-end gap-3 pt-4 border-t border-gray-100">
-                <button type="reset" class="px-6 py-2.5 rounded-xl border border-gray-300 text-gray-700 hover:bg-gray-50 transition-all">لغو</button>
                 <button type="submit" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-md transition-all flex items-center gap-2">
                     <span></span> ویرایش  
                 </button>
