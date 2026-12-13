@@ -286,6 +286,7 @@ class CourseController extends Controller
     }
     public function singleGeneralCourse(){
         $generalcourse=generalcourse::first();
+        $transaction=null;
         if(Auth::check()){
             $course=user_courses::where('user_id' , Auth::id())->where('isGeneralcourse' , 1)->get();
             $transaction=transaction::where('user_id', Auth::id())->where('isGeneralcourse' , 1)->get();
