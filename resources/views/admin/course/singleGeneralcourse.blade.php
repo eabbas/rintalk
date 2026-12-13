@@ -31,36 +31,33 @@
             </div>
 
             <!-- توضیحات دوره -->
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 md:p-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 md:p-6 flex flex-col gap-5">
                 <div class="flex items-center gap-3 mb-4">
                     <div class="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center text-[#603bb1]">
                         <span class="text-xl">📚</span>
                     </div>
                     <h2 class="font-bold text-gray-800 text-lg">توضیحات ثبت‌نام</h2>
                 </div>
-
-                <pre class="text-gray-600 text-sm leading-8">
-سلام، خوشحالیم که تصمیم گرفتی زبان یاد بگیری
-ما اینجا روش‌های مرسوم رو کنار گذاشتیم و به شیوه متفاوتی میخوایم شما رو به نتیجه برسونیم
-اینجا خبری از گرامر خشک و فقط حفظ لغت نیست
-اینجا گوش میدی، تمرین میکنی، ارتباط برقرار میکنی و در نتیجه انگلیسی رو وارد جریان زندگیت میکنی و روزانه
-ازش استفاده میکنی
-حالا فایل صوتی زیر رو گوش بده و بعدش شروع کن. شما برای بررسی ارسال خواهد شد.
-                </pre>
-            </div>
-
-            <!-- فایل صوتی -->
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 md:p-6">
-                <div class="flex items-center gap-3 mb-4">
-                    <div class="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center">
-                        <span class="text-xl">🎧</span>
-                    </div>
-                    <div>
-                        <h2 class="font-bold text-gray-800">توضیحات صوتی دوره</h2>
-                        <p class="text-xs text-gray-400 mt-1">برای شنیدن توضیحات، پخش‌کننده را اجرا کنید.</p>
-                    </div>
+                <div class="text-gray-600 text-sm leading-8 flex flex-col">
+                    <span>
+                        سلام، خوشحالیم که تصمیم گرفتی زبان یاد بگیری
+                    </span>
+                    <span>
+                        ما اینجا روش‌های مرسوم رو کنار گذاشتیم و به شیوه متفاوتی میخوایم شما رو به نتیجه برسونیم
+                    </span>
+                    <span>
+                        اینجا خبری از گرامر خشک و فقط حفظ لغت نیست
+                    </span>
+                    <span>
+                        اینجا گوش میدی، تمرین میکنی، ارتباط برقرار میکنی و در نتیجه انگلیسی رو وارد جریان زندگیت میکنی و روزانه
+                    </span>
+                    <span>
+                        ازش استفاده میکنی
+                    </span>
+                    <span>
+                        حالا فایل صوتی زیر رو گوش بده و بعدش شروع کن. شما برای بررسی ارسال خواهد شد.
+                    </span>
                 </div>
-
                 <audio controls class="w-full h-12">
                     <source src="{{asset('assets/image/voisce/Mobile Ringtones 01 [SevilMusic].mp3')}}" type="audio/mpeg">
                     مرورگر شما از پخش صوت پشتیبانی نمی‌کند.
