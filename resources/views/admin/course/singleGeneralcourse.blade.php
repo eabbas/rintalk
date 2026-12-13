@@ -31,7 +31,7 @@
             </div>
 
             <!-- توضیحات دوره -->
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 md:p-6 flex flex-col gap-5">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 md:p-6 flex flex-col">
                 <div class="flex items-center gap-3 mb-4">
                     <div class="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center text-[#603bb1]">
                         <span class="text-xl">📚</span>
@@ -58,7 +58,7 @@
                         حالا فایل صوتی زیر رو گوش بده و بعدش شروع کن. شما برای بررسی ارسال خواهد شد.
                     </span>
                 </div>
-                <audio controls class="w-full h-12">
+                <audio controls class="w-full h-12 mt-3">
                     <source src="{{asset('assets/image/voisce/Mobile Ringtones 01 [SevilMusic].mp3')}}" type="audio/mpeg">
                     مرورگر شما از پخش صوت پشتیبانی نمی‌کند.
                 </audio>
