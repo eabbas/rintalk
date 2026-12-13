@@ -3,7 +3,16 @@
 @section('content')
 <div class="fixed -top-3 invisible opacity-0 right-1/2 translate-x-1/2 w-2/3 z-999999 transition-all duration-500 ease-in-out" id="message"></div>
 @if(session('message'))
-<div class="absolute -top-3 right-1/2 left-1/2 translate-x-1/2 z-999999 transition-all w-90 duration-500 ease-in-out bg-red-500/50 rounded-2xl text-center p-5">{{ session('message') }}</div>
+<div class="fixed top-10 right-1/2 translate-x-1/2 w-2/3 z-999999 transition-all duration-500 ease-in-out">
+    <div class="bg-white rounded-md flex items-center justify-center shadow-md">
+        <div class="p-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-4 fill-gray-800 cursor-pointer" onclick="closeMessage()" viewBox="0 0 384 512">
+                <path d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+            </svg>
+        </div>
+        <span class="text-sm text-red-500 py-3 pl-3 pr-0 inline-block">{{ session('message') }}</span>
+    </div>
+</div>
 @endif
 
     <div dir="rtl" class="w-full min-h-screen bg-[#f3f3f3] p-5 md:p-8 font-[Vazirmatn] mb-25">
@@ -186,19 +195,16 @@
             } else {
                 
                 $.ajax({
-                    url: link+"api/sendCode",
+                    url: link+"api/sendActivationCode",
                     type: "POST",
                     dataType: "json",
                     data: {
                         'phoneNumber': phoneNumber.value
                     },
                     success: function(response){
-                        el.innerHTML = 'ارسال کد'
-                        // console.log('response')
-                        // console.log(response)
-                        // console.log(el)
                         if(!response){
-                            openMessage('شما قبلا با این شماره ثبت نام کرده اید')
+                            el.innerHTML = 'ارسال کد'
+                            openMessage('کاربر قبلا با این شماره ثبت نام نکرده است')
                             setTimeout(function(){
                                 closeMessage()
                             }, 2000)
@@ -207,7 +213,7 @@
                         }
                     },
                     error: function(){
-                        openMessage('خطا در دریافت اطلاعات')
+                        openMessage('خطا در دریافت داده!')
                         setTimeout(function(){
                             closeMessage()
                         }, 2000)
