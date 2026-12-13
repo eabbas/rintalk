@@ -48,4 +48,8 @@ class CourseStepsController extends Controller{
         $id->delete();
         return to_route('coursestep.list');
     }
+    public function clintList(){
+        $courseStep=courseSteps::all();
+        return view('admin.course.clintLIst' , ['courseSetep'=>$courseStep]);
+    }
 }

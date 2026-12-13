@@ -16,6 +16,7 @@ return new class extends Migration
             $table->integer('user_id');
             $table->integer('course_id');
             $table->integer('isApproved');
+            $table->integer('isGeneralcourse')->nullable();
             $table->string('image');
             $table->timestamps();
         });

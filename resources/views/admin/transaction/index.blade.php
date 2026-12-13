@@ -118,7 +118,7 @@
 
                         <td class="lg:p-4 p-3 lg:text-base text-sm">
                             <div class="flex items-center gap-3">
-                            @if($trans->course_id==0)
+                            @if($trans->isGeneralcourse==1)
                                 <span class="font-medium text-gray-700">
                                     {{-- نام دوره --}}
                                     {{ $generalcourse->title }}

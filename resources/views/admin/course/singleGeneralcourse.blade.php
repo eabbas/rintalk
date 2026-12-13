@@ -59,8 +59,7 @@
             </div>
 
             <!-- فرم ثبت نام -->
-
-            @if(empty($transaction))
+            @if(count($transaction)==0)
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 md:p-7">
 
                     <div class="flex items-center gap-3 mb-6">
@@ -76,7 +75,7 @@
                     <form action="{{ route('transaction.store') }}" method="POST" enctype="multipart/form-data" class="space-y-5">
                         <!-- شماره موبایل -->
                         @csrf
-                        <input type="hidden" name="course_id" value="generalcourse">
+                        <input type="hidden" name="course_id" value="{{$generalcourse->id}}">
                         <div class="relative w-full flex flex-col gap-3">
                             <div class="absolute w-full h-full bg-white/50 top-0 @if(!Auth::check()) hidden @endif block"></div>
                             <div>
@@ -163,6 +162,10 @@
 
                     </form>
                 </div>
+            @else
+            <div class="w-full flex justify-center">
+                <div class="w-3/10 h-40 rounded-2xl text-center">منتظر تایید فیش واریز باشید</div>
+            </div>
             @endif
         </div>
     </div>

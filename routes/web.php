@@ -392,6 +392,7 @@ Route::group([
     Route::get('/edit/{id}' , 'edit')->name('edit');
     Route::post('/update' , 'update')->name('update');
     Route::get('/delete/{id}' , 'delete')->name('delete');
+    Route::get('clintList' , 'clintList')->name('clintList');
 });
 
 Route::group([

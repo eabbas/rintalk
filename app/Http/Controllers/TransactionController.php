@@ -54,8 +54,9 @@ class TransactionController extends Controller{
         }
         transaction::create([
             'user_id'=>Auth::id(),
-            'course_id'=>$request->course_id=='generalcourse'?0:$request->course_id,
+            'course_id'=>$request->course_id,
             'isApproved'=>0,
+            'isGeneralcourse'=>1,
             'image'=>$img_path
         ]);
         return to_route('course.singleGeneralCourse');
@@ -81,6 +82,7 @@ class TransactionController extends Controller{
         // dd($transaction);
         $course=course::all();
         $generalcourse=generalcourse::first();
+        // dd($transaction);
         return view('admin.transaction.index' , ['transaction'=>$transaction , 'course'=>$course , 'generalcourse'=>$generalcourse]);
     }
     public function receipt(Request $request){
@@ -88,7 +90,8 @@ class TransactionController extends Controller{
         return response()->json($transaction);
     }
     public function approveReceipt(transaction $id){
-        user_courses::create(['user_id'=>$id->user_id, 'course_id'=>0]);
+        // dd($id->isGeneralcourse);
+        user_courses::create(['user_id'=>$id->user_id, 'course_id'=>0 , 'isGeneralcourse'=>$id->isGeneralcourse]);
         $id->isApproved=1;
         $id->save();
         return to_route('transaction.list');
