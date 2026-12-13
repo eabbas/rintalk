@@ -15,7 +15,7 @@
 </div>
 @endif
 
-    <div dir="rtl" class="w-full min-h-screen bg-[#f3f3f3] p-5 md:p-8 font-[Vazirmatn] mb-25">
+    <div dir="rtl" class="w-full min-h-screen bg-[#f3f3f3] md:p-8 font-[Vazirmatn] mb-25">
 
         <div class="max-w-4xl mx-auto space-y-6">
 
