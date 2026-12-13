@@ -41,37 +41,11 @@
 <body>
 
     <header dir="rtl" class="py-3">
-        <div class="w-11/12 m-auto flex items-center justify-between">
+        <div class="w-11/12 m-auto flex items-center lg:justify-end justify-between">
             <div class="flex flex-col gap-1.5 lg:hidden" onclick="menu('open')">
                 <div class="w-8 h-[2px] bg-black"></div>
                 <div class="w-8 h-[2px] bg-black"></div>
                 <div class="w-8 h-[2px] bg-black"></div>
-            </div>
-            <div class="w-4/12 lg:flex items-center justify-between hidden">
-                <a href="{{route('home')}}" class="flex flex-col items-center group gap-1 cursor-pointer">
-                    <span class="group-hover:text-[#ff9a1e] transtion-all duration-300 font-bold">خانه</span>
-                    <div class="w-0 group-hover:w-16/12 bg-[#ff9a1e] h-[2px] transtion-all duration-300"></div>
-                </a>
-                <div class="flex flex-col items-center group gap-1 cursor-pointer">
-                    <span class="group-hover:text-[#ff9a1e] transtion-all duration-300 font-bold"> تعیین سطح </span>
-                    <div class="w-0 group-hover:w-16/12 bg-[#ff9a1e] h-[2px] transtion-all duration-300"></div>
-                </div>
-                <div class="flex flex-col items-center group gap-1 cursor-pointer">
-                    <span class="group-hover:text-[#ff9a1e] transtion-all duration-300 font-bold">هم بحثی</span>
-                    <div class="w-0 group-hover:w-16/12 bg-[#ff9a1e] h-[2px] transtion-all duration-300"></div>
-                </div>
-                <div class="flex flex-col items-center group gap-1 cursor-pointer">
-                    <span class="group-hover:text-[#ff9a1e] transtion-all duration-300 font-bold">دوره</span>
-                    <div class="w-0 group-hover:w-16/12 bg-[#ff9a1e] h-[2px] transtion-all duration-300"></div>
-                </div>
-                <div class="flex flex-col items-center group gap-1 cursor-pointer">
-                    <span class="group-hover:text-[#ff9a1e] transtion-all duration-300 font-bold"> درباره ما</span>
-                    <div class="w-0 group-hover:w-16/12 bg-[#ff9a1e] h-[2px] transtion-all duration-300"></div>
-                </div>
-                <div class="flex flex-col items-center group gap-1 cursor-pointer">
-                    <span class="group-hover:text-[#ff9a1e] transtion-all duration-300 font-bold">تماس با ما</span>
-                    <div class="w-0 group-hover:w-16/12 bg-[#ff9a1e] h-[2px] transtion-all duration-300"></div>
-                </div>
             </div>
             <div class="flex items-center justify-end gap-2 lg:gap-5">
 
@@ -80,24 +54,7 @@
                         <span class="text-white text-nowrap text-xs group-hover:text-[#ff9a1e] transtion-all duration-300">ورود / ثبت نام </span>
                     </a>
                 @endif
-                @if(Auth::check())
-                    <div class="">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="lg:size-4 size-3.5">
-                            <path d="M368 208A160 160 0 1 0 48 208a160 160 0 1 0 320 0zM337.1 371.1C301.7 399.2 256.8 416 208 416C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208c0 48.8-16.8 93.7-44.9 129.1L505 471c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0L337.1 371.1z"/>
-                        </svg>
-                    </div>
-                    <button class="relative text-gray-600 hover:text-indigo-600 transition">
-                        <i class="fas fa-envelope text-xl"></i>
-                        <svg class="size-5 fill-gray-700" viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg"><path d="M1792 710v794q0 66-47 113t-113 47h-1472q-66 0-113-47t-47-113v-794q44 49 101 87 362 246 497 345 57 42 92.5 65.5t94.5 48 110 24.5h2q51 0 110-24.5t94.5-48 92.5-65.5q170-123 498-345 57-39 100-87zm0-294q0 79-49 151t-122 123q-376 261-468 325-10 7-42.5 30.5t-54 38-52 32.5-57.5 27-50 9h-2q-23 0-50-9t-57.5-27-52-32.5-54-38-42.5-30.5q-91-64-262-182.5t-205-142.5q-62-42-117-115.5t-55-136.5q0-78 41.5-130t118.5-52h1472q65 0 112.5 47t47.5 113z"></path></svg>
-                        <span class="absolute -top-1 -right-2 bg-rose-500 text-white text-[9px] font-bold rounded-full px-1.5 py-0">۴</span>
-                    </button>
-                    
-                    <button class="relative text-gray-600 hover:text-indigo-600 transition">
-                        <i class="fas fa-bell text-xl"></i>
-                         <svg class="size-6 fill-gray-700" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="mdi-bell" width="24" height="24" viewBox="0 0 24 24"><path d="M21,19V20H3V19L5,17V11C5,7.9 7.03,5.17 10,4.29C10,4.19 10,4.1 10,4A2,2 0 0,1 12,2A2,2 0 0,1 14,4C14,4.1 14,4.19 14,4.29C16.97,5.17 19,7.9 19,11V17L21,19M14,21A2,2 0 0,1 12,23A2,2 0 0,1 10,21"></path></svg>
-                        <span class="absolute -top-1 -right-2 bg-amber-500 text-white text-[9px] font-bold rounded-full px-1.5 py-0">۲</span>
-                    </button>
-                    
+                @if(Auth::check())                 
                     <div class="relative profile-menu-container">
                         <div class="flex items-center gap-2 border-r border-gray-200 pr-2 cursor-pointer" id="profileButton">
                             <svg class="w-10 h-10 rounded-full shadow-md border-2 border-white fill-[#653daf]" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="mdi-account-circle" width="24" height="24" viewBox="0 0 24 24">
@@ -168,7 +125,7 @@
             <div class="fixed top-0 right-0 w-full h-dvh bg-black/50 blur-[10px] opacity-0 invisible transtion-all duration-300 z-1 lg:hidden" id="blackpage" onclick="menu('close')"></div>
                         
 
-            <div id="sidebar" class="fixed top-0 h-dvh w-3/4 bg-white translate-x-full transtion-all duration-300 z-3 overflow-auto lg:hidden">
+            <div id="sidebar" class="fixed top-0 h-dvh w-3/4 bg-white translate-x-full transtion-all duration-300 z-3 overflow-auto lg:hidden ">
 
                 <!-- پروفایل کاربر -->
                 <div class="px-5 py-5 flex items-center gap-3 border-b border-gray-50">
@@ -184,22 +141,11 @@
                         @else
                         <p class="font-semibold text-gray-800">کاربر عادی</p>
                         @endif
-                        <p class="text-xs text-gray-500">⭐⭐⭐ سطح فوق پیشرفته (C2)</p>
+                        <p class="text-xs text-gray-500">سطح فوق پیشرفته (C2)</p>
                     </div>
                 </div>
                 <!-- منوی اصلی با دراپ‌داون -->
                 <nav class="flex-1 px-4 py-6 space-y-1.5">
-                    <div class="flex flex-col gap-2">
-                        <div>
-                            <a href="{{route('home')}}" class="px-4 py-2 hover:text-[#ff9a1e] cursor-pointer transition-all duration-300">خانه</a>
-                        </div>
-                        <div>
-                            <a href=""  class="px-4 py-2 hover:text-[#ff9a1e] cursor-pointer transition-all duration-300">تعیین سطح</a>
-                        </div>
-                        <div>
-                            <a href="{{route('course.listcourseuser')}}" class="px-4 py-2 hover:text-[#ff9a1e] cursor-pointer transition-all duration-300">هم بحثی</a>
-                        </div>
-                    </div>
                     @if(!Auth::check())
                     @else
                     <div class="dropdown-item">
@@ -211,6 +157,7 @@
                             <span class="chevron text-gray-400 text-sm">▼</span>
                         </div>
                         <ul class="dropdown-menu hidden mr-6 mt-1 space-y-1">
+                            <li><a href="{{route('generalcourse.create')}}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">ایجاد دروه جامع</a></li>
                             <li><a href="{{route('course.courses')}}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">لیست همه دوره ها</a></li>
                             @can('panelCan' , ['admin'])
                             <li><a href="{{route('course.create')}}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">ایجاد دروه</a></li>
@@ -291,6 +238,7 @@
                         </div>
                         <ul class="dropdown-menu hidden mr-6 mt-1 space-y-1">
                             <li><a href="{{ route('Student.signup') }}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg"> فرم ثبت نام</a></li>
+                            <li><a href="{{ route('Student.studentIndex') }}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">لیست دانش آموزان</a></li>
                         </ul>
                     </div>
 

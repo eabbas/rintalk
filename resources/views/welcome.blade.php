@@ -43,21 +43,6 @@
 
         <!-- ======================== سایدبار با منوی دراپ‌داون ======================== -->
         <aside id="sidebar" class="fixed inset-y-0 right-0 z-50 w-72 bg-white shadow-2xl lg:shadow-xl transform translate-x-full lg:translate-x-0 sidebar-transition flex flex-col lg:relative lg:right-auto lg:z-0 border-l border-gray-100 overflow-y-auto">
-
-            <!-- هدر لوگو -->
-            <!-- <div class="flex items-center justify-between px-6 pt-6 pb-4 border-b border-gray-100">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-400 flex items-center justify-center shadow-md">
-                        <span class="text-white text-lg font-bold">🌐</span>
-                    </div>
-                    <h1 class="text-xl font-bold bg-gradient-to-r from-indigo-500 to-indigo-400 bg-clip-text text-transparent">RinTalk</h1>
-                </div>
-                <button id="closeSidebarBtn" class="text-gray-400 hover:text-gray-600 transition-all lg:hidden">
-                    <span class="text-2xl">✕</span>
-                </button>
-            </div> -->
-
-            <!-- پروفایل کاربر -->
             <div class="px-5 py-5 flex items-center gap-3 border-b border-gray-50">
                 <div class="relative">
                     <svg class="size-15 rounded-full shadow-md border-2 border-white fill-[#653daf]" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="mdi-account-circle" width="24" height="24" viewBox="0 0 24 24">
@@ -74,53 +59,8 @@
                     <p class="text-xs text-gray-500">سطح فوق پیشرفته (C2)</p>
                 </div>
             </div>
-            <!-- منوی اصلی با دراپ‌داون -->
             <nav class="flex-1 px-4 py-6 space-y-1.5">
-                <!-- لینک داشبورد (بدون دراپ‌داون) -->
-                <!-- <a href="{{route('user.profile')}}" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary-50 text-primary-700 font-medium transition-all">
-                    <span class="w-5 text-center">👧🏻</span>
-                    <span>پروفایل</span>
-                </a>
-                <a href="{{route('user.dashboard')}}" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary-50 text-primary-700 font-medium transition-all">
-                    <span class="w-5 text-center">📤</span>
-                    <span>داشبورد</span>
-                </a> -->
-                <!-- @if(!Auth::check())
-                <a href="{{route('signup')}}" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary-50 text-primary-700 font-medium transition-all">
-                    <span class="w-5 text-center">🔓</span>
-                    <span>ورود</span>
-                </a>
-                <a href="{{route('signup')}}" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary-50 text-primary-700 font-medium transition-all">
-                    <span class="w-5 text-center">📝</span>
-                    <span>ثبت نام</span>
-                </a>
-                @endif -->
-                <!-- <a href="{{route('user.logout')}}" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary-50 text-primary-700 font-medium transition-all">
-                    <span class="w-5 text-center">🕳</span>
-                    <span>خروج از حساب کاربری</span>
-                </a> -->
-                <!-- ========== منوی دوره‌ها با دراپ‌داون ========== -->
                 @if(!Auth::check())
-                    <div class="flex items-center gap-3 ">
-                        <div class="flex items-center gap-2.5">
-                            <a href="{{route('login')}}" class="group relative px-4 py-2 rounded-full text-sm font-bold transition-all duration-200  bg-[#081830] hover:border-purple-400 text-[#081830] hover:text-[#f89820] shadow-sm hover:shadow-md overflow-hidden cursor-pointer">
-                                <span class="relative z-10 flex items-center">
-                                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
-                                    </svg>
-                                    <span class="relative right-2 px-6 py-2 rounded-full text-sm font-bold bg-white">ورود</span>
-                                </span>
-                            </a>
-
-                            <a href="{{route('signup')}}" class="flex flex-row items-center bg-[#081830] px-4 py-2 rounded-full text-sm font-bold transition-all duration-200 hover:border-purple-400 text-[#081830] hover:text-[#f89820]
-                                    ] shadow-sm hover:shadow-md overflow-hidden cursor-pointer">
-                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
-                                </svg>
-                                <span class="relative right-2 px-6 py-2 rounded-full text-sm font-bold bg-white">ثبت نام</span>
-                            </a>
-                        </div>
-                    </div>
                 @endif
                 @can('panelCan' , ['admin'])
                 <div class="dropdown-item">
@@ -218,8 +158,6 @@
                         <li><a href="{{ route('category.list') }}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">لیست دسته بندی ها</a></li>
                     </ul>
                 </div>
-                @endcan
-
                 <div class="dropdown-item">
                     <div class="dropdown-trigger flex items-center justify-between px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 transition-all cursor-pointer">
                         <div class="flex items-center gap-3">
@@ -230,8 +168,11 @@
                     </div>
                     <ul class="dropdown-menu hidden mr-6 mt-1 space-y-1">
                         <li><a href="{{ route('Student.signup') }}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg"> فرم ثبت نام</a></li>
+                        <li><a href="{{ route('Student.studentIndex') }}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">لیست دانش آموزان</a></li>
                     </ul>
                 </div>
+                @endcan
+
 
                 <div class="dropdown-item">
                     <div class="dropdown-trigger flex items-center justify-between px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 transition-all cursor-pointer">

@@ -50,22 +50,26 @@ class BooksController extends Controller
     }
 
     public function edit(Books $book){
+        $levels = level::all();
+        $statuses = status::all();
         $book = Books::find($book->id);
-        return view('admin.books.edit' , ['book'=>$book]);
+        return view('admin.books.edit' , ['book'=>$book , 'levels'=>$levels , 'statuses'=>$statuses]);
     }
 
     public function update(Request $request){
+        $book = Books::find($request->book_id);
         if (isset($request->file_path)) {
         $name = $request->file_path->getClientOriginalName();
         $fullName = Str::uuid() . '_' . $name;
         $file_path = $request->file('file_path')->storeAs('files', $fullName, 'public');
+        $book->file_path =  $file_path;
         }
         if (isset($request->image)) {
         $name =  $request->image->getClientOriginalName();
         $fullName = Str::uuid() . '_' . $name;
         $image = $request->file('image')->storeAs('files', $fullName, 'public');
-    }
-        $book = Books::find($request->book_id);
+        $book->image =  $image;
+        }
         $book->title = $request->title;
         $book->description = $request->description;
         $book->summary = $request->summary;
@@ -75,8 +79,6 @@ class BooksController extends Controller
         $book->status_id = $request->status_id;
         $book->active = $request->active;
         $book->show_in_home = $request->show_in_home;
-        $book->file_path =  $file_path;
-        $book->image =  $image;
         $book->save();
         return to_route('books.index');
     }

@@ -6,7 +6,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> فرم ایجاد  مرحله | RinTalk</title>
+    <title> فرم ویرایش  مرحله | RinTalk</title>
     <script src="{{ asset('assets/js/tailwind.js') }}"></script>
     <link rel="stylesheet" href="{{ url('assets/css/style.css') }}" type="text/css">
     <script>
@@ -89,7 +89,7 @@
             </div>
             <div class="flex justify-end gap-3 pt-4 border-t border-gray-100">
                 <button type="submit" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-md transition-all flex items-center gap-2">
-                    <span>✓</span> ایجاد مرحله
+                    <span>✓</span> ویرایش مرحله
                 </button>
             </div>
         </form>
