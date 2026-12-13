@@ -40,7 +40,7 @@ class TransactionController extends Controller{
                 if(!isset($user)){
                     return redirect()->back()->with('message','لطفا ثبت نام کنید');
                 }
-                if($code->code!=$request->phone_code){
+                if($code->code!=$request->verification_code){
                     return redirect()->back()->with('message','کد وارد شده درست نیست');
                 }
                 Auth::login($user);
