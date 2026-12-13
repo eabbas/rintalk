@@ -9,6 +9,7 @@ class transaction extends Model{
         'user_id',
         'course_id',
         'isApproved',
+        'isGeneralcourse',
         'image'
     ];
     public function user(){

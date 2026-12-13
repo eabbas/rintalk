@@ -286,11 +286,13 @@ class CourseController extends Controller
     }
     public function singleGeneralCourse(){
         $generalcourse=generalcourse::first();
-        $transaction='';
         if(Auth::check()){
-            $transaction=transaction::where('user_id' , Auth::id())->get();
+            $course=user_courses::where('user_id' , Auth::id())->where('isGeneralcourse' , 1)->get();
+            $transaction=transaction::where('user_id', Auth::id())->where('isGeneralcourse' , 1)->get();
+            if(count($course)!=0){
+                return to_route('coursestep.clintList');
+            }
         }
-        // dd($transaction);
         return view('admin.course.singleGeneralcourse' , ['generalcourse'=>$generalcourse , 'transaction'=>$transaction]);
     }
 }
