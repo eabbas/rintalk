@@ -4,8 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\CourseMedia;
-use App\Models\Course;
-use App\Models\course as ModelsCourse;
+use App\Models\course;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 class CourseMediaController extends Controller
@@ -13,7 +12,7 @@ class CourseMediaController extends Controller
     
     public function create(course $course)
   {
-        $courses = Course::all();
+        $courses = course::all();
         return view('admin.courseMedia.create',['courses'=>$courses , 'course'=>$course]);
   }
 
@@ -53,12 +52,12 @@ class CourseMediaController extends Controller
     }
     public function edit(courseMedia $courseMedia)
     {
-        $courses = Course::all();
+        $courses = course::all();
         return view('admin.courseMedia.edit', ['courseMedia' => $courseMedia , 'courses'=>$courses]);
     }
     public function update(Request $request)
     {
-        $courseMedia = courseMedia::find($request->id);
+        $courseMedia = CourseMedia::find($request->id);
         $courseMedia->order = $request->order;
         $courseMedia->duration = $request->duration;
         $courseMedia->preview = $request->preview;
@@ -73,7 +72,7 @@ class CourseMediaController extends Controller
         $courseMedia->save();
         return to_route('courseMedia.index');
     }
-    public function delete(courseMedia $courseMedia)
+    public function delete(CourseMedia $courseMedia)
     {
         if($courseMedia->file_path){
             Storage::disk('public')->delete($courseMedia->file_path);
