@@ -407,3 +407,10 @@ Route::group([
     Route::get('/approveReceipt/{id}' , 'approveReceipt')->name('approveReceipt');
     Route::post('/user' , 'user')->name('user');
 });
+
+
+
+
+Route::get('/roudmap' , function(){
+    return view('roudmapTest');
+});
