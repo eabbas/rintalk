@@ -82,7 +82,7 @@ class TransactionController extends Controller{
         // dd($transaction);
         $course=course::all();
         $generalcourse=generalcourse::first();
-        // dd($transaction);
+//         dd($transaction);
         return view('admin.transaction.index' , ['transaction'=>$transaction , 'course'=>$course , 'generalcourse'=>$generalcourse]);
     }
     public function receipt(Request $request){

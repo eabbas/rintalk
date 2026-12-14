@@ -138,17 +138,17 @@
             </div>
 
             <!-- Title row -->
-             <div class="w-full flex justify-end items-center mb-1">
-                 <span
-                       class="inline-flex items-center gap-2 rounded-full bg-[#E2E2FB] px-3 py-[6px] text-[14px] font-semibold text-[#3d4676]  backdrop-blur-md md:px-5 md:py-2 md:text-[15px]">
-                       <svg class="h-[18px] w-[18px] text-[#283068] md:h-6 md:w-6" viewBox="0 0 24 24" fill="currentColor"
-                           aria-hidden="true">
-                           <path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3z" />
-                           <path d="M5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.8-7-3.8z" />
-                       </svg>
-                       دوره جامع زبان انگلیسی
-                   </span>
-             </div>
+{{--             <div class="w-full flex justify-end items-center mb-1">--}}
+{{--                 <span--}}
+{{--                       class="inline-flex items-center gap-2 rounded-full bg-[#E2E2FB] px-3 py-[6px] text-[14px] font-semibold text-[#3d4676]  backdrop-blur-md md:px-5 md:py-2 md:text-[15px]">--}}
+{{--                       <svg class="h-[18px] w-[18px] text-[#283068] md:h-6 md:w-6" viewBox="0 0 24 24" fill="currentColor"--}}
+{{--                           aria-hidden="true">--}}
+{{--                           <path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3z" />--}}
+{{--                           <path d="M5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.8-7-3.8z" />--}}
+{{--                       </svg>--}}
+{{--                       دوره جامع زبان انگلیسی--}}
+{{--                   </span>--}}
+{{--             </div>--}}
             <div class="w-70/100 flex items-center gap-3">
                 <div
                     class="grid size-10 shrink-0 place-items-center rounded-xl bg-[#fff1e0] text-[#f58a1f] shadow-[inset_0_0_0_1px_rgba(245,138,31,.08)] md:h-[64px] md:w-[64px] md:rounded-3xl">
@@ -168,7 +168,8 @@
                 <div class=" flex-1 pt-[2px] md:pt-1">
                     <h2 id="today-title"
                         class="whitespace-nowrap text-[15px] font-bold text-[#1d2757] md:text-[26px]">فعالیت‌های
-                        امروز</h2>
+                        امروز / <span class="font-medium">دوره جامع زبان انگلیسی</span>
+                    </h2>
                     <div class="mt-2 h-[7px] w-full overflow-hidden rounded-full bg-[#e6e8f0] md:mt-4 md:h-[10px]"
                         role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="32" id="taskBarWrap">
                         <div id="taskBar"
@@ -255,15 +256,15 @@
                     </svg>
                     <span id="taskRemainText">۲ فعالیت باقی مانده</span>
                 </span>
-                <span
-                    class="inline-flex items-center gap-1.5 text-[10px] text-[#4d5580] md:gap-2 md:text-[16px] font-bold">
-                    حدود ۳۰ دقیقه
-                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="9" />
-                        <path d="M12 7v5l3 2" />
-                    </svg>
-                </span>
+{{--                <span--}}
+{{--                    class="inline-flex items-center gap-1.5 text-[10px] text-[#4d5580] md:gap-2 md:text-[16px] font-bold">--}}
+{{--                    حدود ۳۰ دقیقه--}}
+{{--                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"--}}
+{{--                        stroke-width="2" stroke-linecap="round" aria-hidden="true">--}}
+{{--                        <circle cx="12" cy="12" r="9" />--}}
+{{--                        <path d="M12 7v5l3 2" />--}}
+{{--                    </svg>--}}
+{{--                </span>--}}
             </div>
         </section>
 
