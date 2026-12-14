@@ -3,7 +3,7 @@
 @section('content')
 
 <!-- Course Steps Content -->
-<section class="w-full min-h-screen bg-[#f5f6fa] p-4 md:p-6 lg:p-8" dir="rtl">
+<section class="w-full min-h-screen bg-[#f5f6fa] p-4 md:p-6 lg:p-8 mb-15" dir="rtl">
 
     <div class="max-w-7xl mx-auto">
 
@@ -12,67 +12,16 @@
 
             <div>
                 <h1 class="text-xl md:text-2xl font-bold text-gray-800">
-                    مراحل دوره
+                    محتوای دوره
                 </h1>
                 <p class="text-sm text-gray-500 mt-2">
-                    مراحل آموزشی دوره را دنبال کنید و یادگیری خود را ادامه دهید.
+                    بخاطر پویایی آموزش محتوا در فواصل زمانی متفاوت آپدیت می شود.
                 </p>
-            </div>
-
-            <div class="flex items-center gap-2 bg-white px-4 py-3 rounded-xl border border-gray-100">
-                <div class="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center text-xl">
-                    🎓
-                </div>
-                <div>
-                    <p class="text-xs text-gray-400">دوره انتخاب شده</p>
-                    <p class="text-sm font-bold text-gray-700">دوره آموزش تخصصی</p>
-                </div>
             </div>
 
         </div>
 
         <!-- Progress Card -->
-        <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm mb-7">
-
-            <div class="flex justify-between items-center mb-4">
-                <div>
-                    <h3 class="font-bold text-gray-800 text-sm">
-                        میزان پیشرفت شما
-                    </h3>
-                    <p class="text-xs text-gray-400 mt-1">
-                        به مسیر یادگیری خود ادامه دهید
-                    </p>
-                </div>
-
-                <span class="text-purple-700 font-bold text-lg">۲۵٪</span>
-            </div>
-
-            <div class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden">
-                <div class="w-1/4 h-full bg-purple-600 rounded-full"></div>
-            </div>
-
-            <div class="flex justify-between mt-3 text-xs text-gray-400">
-                <span>۱ مرحله تکمیل شده</span>
-                <span>۴ مرحله</span>
-            </div>
-
-        </div>
-
-        <!-- Section Title -->
-        <div class="flex items-center justify-between mb-5">
-            <div>
-                <h2 class="font-bold text-gray-800">
-                    لیست مراحل آموزشی
-                </h2>
-                <p class="text-xs text-gray-400 mt-1">
-                    برای ادامه آموزش، مرحله موردنظر را انتخاب کنید.
-                </p>
-            </div>
-
-            <span class="bg-purple-50 text-purple-700 text-xs px-3 py-2 rounded-lg">
-                ۴ مرحله
-            </span>
-        </div>
 
         <!-- Steps Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">

@@ -108,7 +108,6 @@
                         <td class="lg:p-4 p-3 lg:text-base text-sm text-gray-400">
                             {{ $i }}
                         </td>
-
                         <td class="lg:p-4 p-3 lg:text-base text-sm">
                             <button onclick="openUserModal({{$trans->user->id}})"
                                 class="font-bold text-gray-800 hover:text-[#b88b38] transition">
