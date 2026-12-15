@@ -56,8 +56,7 @@
     <div class="max-w-5xl mx-auto">
         <!-- هدر فرم -->
         <div class="mb-8 text-center">
-            <h1 class="text-3xl font-bold text-gray-800">🎓 ایجاد دوره جدید</h1>
-            <p class="text-gray-500 mt-2">اطلاعات دوره را با دقت وارد کنید</p>
+            <h1 class="text-3xl font-bold text-gray-800">🎓 ایجاد مزحله جدید</h1>
         </div>
 
         <!-- فرم اصلی -->

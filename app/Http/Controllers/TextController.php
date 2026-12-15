@@ -14,7 +14,7 @@ class TextController extends Controller
     }
 
     public function store(Request $request){
-    $textId = Text::insertGetId(['text' => $request->text , 'book' => $request->title , 'season'=> $request->season , 'lesson'=>$request->lesson, 'paragraph'=>$request->paragraph]);
+    $textId = Text::insertGetId(['text' => $request->text , 'book' => $request->book , 'season'=> $request->season , 'lesson'=>$request->lesson, 'paragraph'=>$request->paragraph]);
 
     $text = str_replace( ["\n" , "\t" , "\r"] , " " ,$request->text);
 

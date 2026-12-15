@@ -10,7 +10,7 @@ protected $fillable=['text' , 'book' , 'season' , 'lesson' , 'paragraph'];
 
 public function sentences(){
 
-    return $this->hasMany(sentence::class , 'text_id');
+    return $this->hasMany(Sentence::class , 'text_id');
     
     }
 }
