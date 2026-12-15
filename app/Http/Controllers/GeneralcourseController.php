@@ -25,9 +25,9 @@ class GeneralcourseController extends Controller{
             'description' => $request->description,
             'price' => $request->price,
             'discount' => $request->discount,
-            'status'=>$request->stauts?1:0,
+            'status'=>$request->status?1:0,
             'img'=>$imagePath
-        ], ['id'] , ['title','description','price','discount','img']);
+        ], ['id'] , ['title','description','price','status','discount','img']);
         return to_route('course.courses');
     }
     public function delete($id){

@@ -56,8 +56,7 @@
     <div class="max-w-5xl mx-auto">
         <!-- هدر فرم -->
         <div class="mb-8 text-center">
-            <h1 class="text-3xl font-bold text-gray-800">🎓 ایجاد دوره جدید</h1>
-            <p class="text-gray-500 mt-2">اطلاعات دوره را با دقت وارد کنید</p>
+            <h1 class="text-3xl font-bold text-gray-800">🎓 ایجاد دوره چامع</h1>
         </div>
 
         <!-- فرم اصلی -->
@@ -81,7 +80,7 @@
             <!-- توضیحات کامل -->
             <div>
                 <label class="form-label">توضیحات دوره</label>
-                <textarea name="description" rows="4" class="form-textarea w-full" placeholder="توضیحات کامل دوره را بنویسید..." @if(isset($course)) value="{{$course->description}}" @endif></textarea>
+                <textarea name="description" rows="4" class="form-textarea w-full" placeholder="توضیحات کامل دوره را بنویسید..."> @if(isset($course)) {{$course->description}} @endif</textarea>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 ">

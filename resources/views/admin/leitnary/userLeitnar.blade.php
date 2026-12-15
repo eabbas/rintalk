@@ -246,7 +246,7 @@
                                 wordAdjectiv.innerText="گرامر"
                                 wordMean.innerText=data.words[key].wordMeaning
                                 wordSentence.innerText=data.words[key].sentence
-                                wordSentenceMean.innerText="معنی جمله"
+                                wordSentenceMean.innerText=data.words[key].sentenceMeaning
                                 before='no'
                                 
                             }
@@ -271,7 +271,7 @@
                                 wordAdjectiv.innerText="گرامر"
                                 wordMean.innerText=data.words[key].wordMeaning
                                 wordSentence.innerText=data.words[key].sentence
-                                wordSentenceMean.innerText="معنی جمله"
+                                wordSentenceMean.innerText=data.words[key].sentenceMeaning
                             }
                         }
                     }
