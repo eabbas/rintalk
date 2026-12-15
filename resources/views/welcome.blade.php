@@ -54,9 +54,8 @@
                     @if($user && ($user->name || $user->family))
                     <p class="font-semibold text-gray-800">{{ trim(($user->name ?? '') . ' ' . ($user->family ?? '')) }}</p>
                     @else
-                    <p class="font-semibold text-gray-800">کاربر عادی</p>
+                    <p class="font-semibold text-gray-800">زبان آموز</p>
                     @endif
-                    <p class="text-xs text-gray-500">سطح فوق پیشرفته (C2)</p>
                 </div>
             </div>
             <nav class="flex-1 px-4 py-6 space-y-1.5">
