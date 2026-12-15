@@ -86,11 +86,11 @@
 
     <div class="w-full flex flex-col justify-start items-center md:flex-row-reverse">
     
-        <div class="flex justify-center max-sm:h-30 max-md:h-35 md:h-dvh bg-[#653daf] relative overflow-hidden w-full lg:w-1/2">
+        <div class="flex justify-center max-sm:h-30 max-md:h-35 md:h-dvh bg-[#342d64] relative overflow-hidden w-full lg:w-1/2">
            
             <div class="absolute inset-0 opacity-10">
                 <div class="absolute top-10 left-10 w-40 h-40 bg-white rounded-full blur-3xl"></div>
-                <div class="absolute bottom-10 right-10 w-60 h-60 bg-purple-300 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-10 right-10 w-60 h-60 bg-[#5a4fa0] rounded-full blur-3xl"></div>
             </div>
             
             <div class="flex flex-col my-12 items-center justify-center relative z-10 w-full">
@@ -163,7 +163,7 @@
                                       <span class="text-red-500 text-sm absolute bg-white right-3 -bottom-6">{{ $message }}</span>  
                                     @enderror
                                 </div>
-                                <button type="button" id="countDown" class="w-1/4 text-sm rounded-xl bg-[#653daf] text-white cursor-pointer" onclick="sendCode(this)">ارسال کد</button>
+                                <button type="button" id="countDown" class="w-1/4 text-sm rounded-xl bg-[#342d64] text-white cursor-pointer" onclick="sendCode(this)">ارسال کد</button>
                             </div>
                         </div>
                         
@@ -173,7 +173,7 @@
                                 <!-- <input type="checkbox" class="w-4 h-4 rounded border-gray-300 text-purple-500 focus:ring-purple-300">
                                 <span class="text-sm text-gray-600">مرا به خاطر بسپار</span> -->
                             </label>
-                            <button type="button" class="text-sm text[#653daf] transition-colors font-medium cursor-pointer" onclick="loginWithPassKey(this)">ورود با رمز عبور</button>
+                            <button type="button" class="text-sm text[#342d64] transition-colors font-medium cursor-pointer" onclick="loginWithPassKey(this)">ورود با رمز عبور</button>
                         </div>
                         
                         <!-- دکمه ورود -->
