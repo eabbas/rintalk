@@ -292,11 +292,9 @@
                             <button type="button" data-open="1" aria-controls="modal-1"
                                 class="block rounded-2xl bg-white/75 px-3 py-1.5 text-right shadow-[0_8px_22px_rgba(80,90,180,.13)] ring-1 ring-white/80 backdrop-blur-md transition duration-300 hover:scale-105 hover:bg-white/95 active:scale-95 md:rounded-3xl md:px-5 md:py-2.5">
                                 <span
-                                    class="block whitespace-nowrap text-[13px] font-bold leading-tight text-[#1d2757] md:text-[19px]">مرحله
-                                    ۱</span>
+                                    class="block whitespace-nowrap text-[13px] font-bold leading-tight text-[#1d2757] md:text-[19px]">{{$courseStep[0]->title}}</span>
                                 <span
-                                    class="block whitespace-nowrap text-[11px] font-medium text-[#5b6485] md:text-[15px]">شروع
-                                    مکالمه</span>
+                                    class="block whitespace-nowrap text-[11px] font-medium text-[#5b6485] md:text-[15px]">{{$courseStep[0]->description}}</span>
                             </button>
                         </div>
                     </div>
@@ -314,11 +312,9 @@
                             <button type="button" data-open="2" aria-controls="modal-2"
                                 class="block rounded-2xl bg-white/75 px-3 py-1.5 text-right shadow-[0_8px_22px_rgba(80,90,180,.13)] ring-1 ring-white/80 backdrop-blur-md transition duration-300 hover:scale-105 hover:bg-white/95 active:scale-95 md:rounded-3xl md:px-5 md:py-2.5">
                                 <span
-                                    class="block whitespace-nowrap text-[13px] font-bold leading-tight text-[#1d2757] md:text-[19px]">مرحله
-                                    ۲</span>
+                                    class="block whitespace-nowrap text-[13px] font-bold leading-tight text-[#1d2757] md:text-[19px]">{{$courseStep[1]->title}}</span>
                                 <span
-                                    class="block whitespace-nowrap text-[11px] font-medium text-[#5b6485] md:text-[15px]">معرفی
-                                    خود</span>
+                                    class="block whitespace-nowrap text-[11px] font-medium text-[#5b6485] md:text-[15px]">{{$courseStep[1]->description}}</span>
                             </button>
                         </div>
                     </div>
@@ -339,11 +335,9 @@
                             <button type="button" data-open="3" aria-controls="modal-3"
                                 class="block rounded-[18px] bg-[linear-gradient(160deg,#2f7bff,#1558ec)] px-3.5 py-2.5 text-center text-white shadow-[0_14px_30px_rgba(31,107,255,.45)] ring-1 ring-white/40 transition duration-300 hover:scale-105 active:scale-95 md:rounded-3xl md:px-5 md:py-4">
                                 <span
-                                    class="block whitespace-nowrap text-[15px] font-black leading-tight md:text-[22px]">مرحله
-                                    ۳</span>
+                                    class="block whitespace-nowrap text-[15px] font-black leading-tight md:text-[22px]">{{$courseStep[2]->title}}</span>
                                 <span
-                                    class="mt-0.5 block whitespace-nowrap text-[11px] font-medium text-white/90 md:text-[15px]">ارتباط
-                                    با دیگران</span>
+                                    class="mt-0.5 block whitespace-nowrap text-[11px] font-medium text-white/90 md:text-[15px]">{{$courseStep[2]->description}}</span>
                                 <span
                                     class="mt-1.5 block whitespace-nowrap rounded-full bg-white/20 px-2.5 py-[3px] text-[10px] font-semibold md:text-[13px]">در
                                     حال یادگیری</span>
@@ -364,11 +358,9 @@
                             <button type="button" data-open="4" aria-controls="modal-4"
                                 class="block rounded-2xl bg-white/75 px-3 py-1.5 text-right shadow-[0_8px_22px_rgba(80,90,180,.13)] ring-1 ring-white/80 backdrop-blur-md transition duration-300 hover:scale-105 hover:bg-white/95 active:scale-95 md:rounded-3xl md:px-5 md:py-2.5">
                                 <span
-                                    class="block whitespace-nowrap text-[13px] font-bold leading-tight text-[#1d2757] md:text-[19px]">مرحله
-                                    ۴</span>
+                                    class="block whitespace-nowrap text-[13px] font-bold leading-tight text-[#1d2757] md:text-[19px]">{{$courseStep[3]->title}}</span>
                                 <span
-                                    class="block whitespace-nowrap text-[11px] font-medium text-[#5b6485] md:text-[15px]">زندگی
-                                    روزمره</span>
+                                    class="block whitespace-nowrap text-[11px] font-medium text-[#5b6485] md:text-[15px]">{{$courseStep[3]->description}}</span>
                             </button>
                         </div>
                     </div>
@@ -386,11 +378,9 @@
                             <button type="button" data-open="5" aria-controls="modal-5"
                                 class="block rounded-2xl bg-white/75 px-3 py-1.5 text-right shadow-[0_8px_22px_rgba(80,90,180,.13)] ring-1 ring-white/80 backdrop-blur-md transition duration-300 hover:scale-105 hover:bg-white/95 active:scale-95 md:rounded-3xl md:px-5 md:py-2.5">
                                 <span
-                                    class="block whitespace-nowrap text-[13px] font-bold leading-tight text-[#1d2757] md:text-[19px]">مرحله
-                                    ۵</span>
+                                    class="block whitespace-nowrap text-[13px] font-bold leading-tight text-[#1d2757] md:text-[19px]">{{$courseStep[4]->title}}</span>
                                 <span
-                                    class="block whitespace-nowrap text-[11px] font-medium text-[#5b6485] md:text-[15px]">توصیف
-                                    تجربیات</span>
+                                    class="block whitespace-nowrap text-[11px] font-medium text-[#5b6485] md:text-[15px]">{{$courseStep[4]->description}}</span>
                             </button>
                         </div>
                     </div>
@@ -409,11 +399,9 @@
                             <button type="button" data-open="6" aria-controls="modal-6"
                                 class="block rounded-2xl bg-white/75 px-3 py-1.5 text-right shadow-[0_8px_22px_rgba(80,90,180,.13)] ring-1 ring-white/80 backdrop-blur-md transition duration-300 hover:scale-105 hover:bg-white/95 active:scale-95 md:rounded-3xl md:px-5 md:py-2.5">
                                 <span
-                                    class="block whitespace-nowrap text-[13px] font-bold leading-tight text-[#1d2757] md:text-[19px]">مرحله
-                                    ۶</span>
+                                    class="block whitespace-nowrap text-[13px] font-bold leading-tight text-[#1d2757] md:text-[19px]">{{$courseStep[5]->title}}</span>
                                 <span
-                                    class="block whitespace-nowrap text-[11px] font-medium text-[#5b6485] md:text-[15px]">بیان
-                                    نظر و احساس</span>
+                                    class="block whitespace-nowrap text-[11px] font-medium text-[#5b6485] md:text-[15px]">{{$courseStep[5]->description}}</span>
                             </button>
                         </div>
                     </div>

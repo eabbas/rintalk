@@ -10,6 +10,7 @@ class courseSteps extends Model{
         'img',
         'description',
         'step',
+        'status',
         'course_id'
     ];
 }

@@ -153,7 +153,7 @@ Route::group([
     Route::get('/listcourseuser' , 'listcourseuser')->name('listcourseuser')->withoutMiddleware([UserMiddleware::class]);
     Route::get('/insertUser/{course}' , 'insertUser')->name('insertUser');
     Route::get('/registrationCourse/{course_id}' , 'registrationCourse')->name('registrationCourse')->withoutMiddleware([UserMiddleware::class])->middleware(sendMiddleware::class);
-    Route::get('/singleGeneraleCourse', 'singleGeneralCourse')->name('singleGeneralCourse')->withoutMiddleware([UserMiddleware::class]);
+    Route::get('/singleGeneralCourse', 'singleGeneralCourse')->name('singleGeneralCourse')->withoutMiddleware([UserMiddleware::class]);
 
 });
 

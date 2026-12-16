@@ -8,10 +8,11 @@
   <div class="w-full bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm">
     
     <!-- هدر جدول (فقط در دسکتاپ نمایش داده می‌شود) -->
-    <div class="hidden md:grid grid-cols-5 gap-4 px-6 py-4 bg-gray-50 border-b border-gray-200 text-xs font-medium text-gray-500 text-center">
+    <div class="hidden md:grid grid-cols-6 gap-4 px-6 py-4 bg-gray-50 border-b border-gray-200 text-xs font-medium text-gray-500 text-center">
       <div>عکس</div>
       <div>عنوان</div>
       <div>مرحله</div>
+      <div>وضعیت</div>
       <div>توضیح</div>
       <div>عملیات</div>
     </div>
@@ -20,7 +21,7 @@
     <div class="divide-y divide-gray-100">
       
       <!-- ردیف نمونه 1 -->
-        <div class="group grid grid-cols-1 md:grid-cols-5 gap-4 px-6 py-5 hover:bg-gray-50 transition-colors duration-150 items-center">
+        <div class="group grid grid-cols-1 md:grid-cols-6 gap-4 px-6 py-5 hover:bg-gray-50 transition-colors duration-150 items-center">
         
             <!-- فیلد عکس -->
          @foreach($coursesteps as $step)
@@ -40,6 +41,11 @@
             <div class="flex justify-between md:justify-center items-center text-center">
             <span class="md:hidden text-sm font-medium text-gray-500">مرحله:</span>
             <span class="bg-blue-100 text-blue-800 text-xs font-medium px-3 py-1 rounded-full">{{$step->step}}</span>
+            </div>
+
+            <div class="flex justify-between md:justify-center items-center text-center">
+            <span class="md:hidden text-sm font-medium text-gray-500">مرحله:</span>
+            <span class="bg-blue-100 text-blue-800 text-xs font-medium px-3 py-1 rounded-full">@if($step->status==1) فعال @else غیر فعال @endif</span>
             </div>
 
             <!-- فیلد توضیح -->
