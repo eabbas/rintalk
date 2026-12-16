@@ -73,11 +73,15 @@
                 
                 <div class="col-span-1">
                     <label class="form-label">تصویر مرحله</label>
-                    <input type="file" name="image" class="form-input" placeholder="تصویر مرحله" required>
+                    <input type="file" name="image" class="form-input" placeholder="تصویر مرحله">
                 </div>
                 <div class="col-span-1">
                     <label class="form-label">مرحله:</label>
                     <input type="number" name="step" class="form-input" placeholder="1,2,3" required value="{{$courseSteps->step}}">
+                </div>
+                <div class="flex items-center gap-3">
+                    <label class="">وضعیت:</label>
+                    <input type="checkbox" name="status" class="" value="1" @if($courseSteps->status==1) checked @endif>
                 </div>
 
             </div>

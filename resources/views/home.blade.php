@@ -346,7 +346,7 @@
         <!-- <div class="absolute left-[28%] top-[60%] h-[1.2%] w-[38%] -rotate-1 rounded-full bg-amber-300/80"></div> -->
         <!-- <div class="absolute left-[34%] top-[62%] h-[.8%] w-[30%] rotate-2 rounded-full bg-amber-300/70"></div> -->
 
-        <a href="#"
+        <a href="{{route('course.singleGeneralCourse')}}"
             class="px-3 py-1.5 mt-2 flex items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#3e159c] to-[#32108b] text-sm font-bold leading-none text-white shadow-lg">
             <span>شروع کنید</span>
             <svg viewBox="0 0 24 24" class="size-3" fill="none" stroke="currentColor" stroke-width="4"

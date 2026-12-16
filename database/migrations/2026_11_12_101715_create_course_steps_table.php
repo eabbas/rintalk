@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('img');
             $table->string('description')->nullable();
             $table->integer('step');
+            $table->integer('status');
             $table->integer('course_id');
             $table->timestamps();
         });

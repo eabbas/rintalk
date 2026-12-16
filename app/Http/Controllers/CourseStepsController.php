@@ -18,6 +18,7 @@ class CourseStepsController extends Controller{
             'title'=>$request->title,
             'description'=>$request->description,
             'step'=>$request->step,
+            'status'=>$request->status?1:0,
             'img'=>$imgpath,
             'course_id'=>$request->id
         ]);
@@ -41,6 +42,7 @@ class CourseStepsController extends Controller{
         $step->title=$request->title;
         $step->description=$request->description;
         $step->step=$request->step;
+        $step->status=$request->status?1:0;
         $step->save();
         return to_route('coursestep.list');
     }
@@ -50,6 +52,6 @@ class CourseStepsController extends Controller{
     }
     public function clintList(){
         $courseStep=courseSteps::all();
-        return view('admin.course.clintLIst' , ['courseSetep'=>$courseStep]);
+        return view('admin.generalcourse.clintLIst' , ['courseStep'=>$courseStep]);
     }
 }

@@ -78,6 +78,10 @@
                     <label class="form-label">مرحله:</label>
                     <input type="number" name="step" class="form-input" placeholder="1,2,3" required>
                 </div>
+                <div class="flex items-center gap-3">
+                    <label class="">وضعیت:</label>
+                    <input type="checkbox" name="status" class="" value="1">
+                </div>
 
             </div>
 
