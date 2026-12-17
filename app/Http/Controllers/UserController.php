@@ -19,8 +19,9 @@ class UserController extends Controller
 {
     public function home()
     {
-        $story = story::all();
-        return view('home', ['story' => $story]);
+        // $story = story::all();
+        // return view('home', ['story' => $story]);
+        return view('roadmap');
     }
 
     public function create()
