@@ -118,25 +118,25 @@
                         
                         <!-- فیلد شماره تلفن -->
                         {{-- <div class="relative w-full group">
-                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-purple-500 transition-colors">
+                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#564b9b] transition-colors">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
                                 </svg>
                             </span>
                             <input type="text"
-                                class="w-full pr-10 pl-4 py-3 rounded-xl border-2 border-gray-200 focus:border-purple-500 focus:ring-0 focus:outline-none transition-all duration-300 hover:border-purple-200 bg-gray-50/50"
+                                class="w-full pr-10 pl-4 py-3 rounded-xl border-2 border-gray-200 focus:border-[#564b9b] focus:ring-0 focus:outline-none transition-all duration-300 hover:border-purple-200 bg-gray-50/50"
                                 name="phoneNumber" 
                                 placeholder="شماره تلفن"
                                 dir="ltr">
                         </div> --}}
                             <div class="relative w-full group @error('phoneNumber') mb-5 @enderror">
-                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-purple-500 transition-colors">
+                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#564b9b] transition-colors">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
                                 </svg>
                             </span>
                             <input type="number"
-                                class="w-full pr-10 pl-4 py-3 rounded-xl border-2 @error('phoneNumber') border-red-500 @enderror border-gray-200 focus:border-purple-500 focus:ring-0 focus:outline-none transition-all duration-300 hover:border-purple-200 bg-gray-50/50"
+                                class="w-full pr-10 pl-4 py-3 rounded-xl border-2 @error('phoneNumber') border-red-500 @enderror border-gray-200 focus:border-[#564b9b] focus:ring-0 focus:outline-none transition-all duration-300 hover:border-purple-200 bg-gray-50/50"
                                 name="phoneNumber" 
                                 id="phoneNumber"
                                 placeholder="شماره تلفن" value="{{ old('phoneNumber') }}" required>
@@ -149,13 +149,13 @@
                         <div class="w-full" id="loginWay">
                             <div class="relative w-full group @error('code') mb-5 @enderror flex gap-3">
                                 <div class="w-3/4">
-                                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-purple-500 transition-colors">
+                                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#564b9b] transition-colors">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
                                         </svg>
                                     </span>
                                     <input type="number"
-                                        class="w-full pr-10 pl-4 py-3 rounded-xl border-2 @error('code') border-red-500 @enderror border-gray-200 focus:border-purple-500 focus:ring-0 focus:outline-none transition-all duration-300 hover:border-purple-200 bg-gray-50/50"
+                                        class="w-full pr-10 pl-4 py-3 rounded-xl border-2 @error('code') border-red-500 @enderror border-gray-200 focus:border-[#564b9b] focus:ring-0 focus:outline-none transition-all duration-300 hover:border-purple-200 bg-gray-50/50"
                                         name="code" 
                                         id="code"
                                         placeholder="کد ارسال شده">
@@ -170,7 +170,7 @@
                         <!-- گزینه‌های اضافی -->
                         <div class="w-full flex items-center justify-between mt-2">
                             <label class="flex items-center gap-2 cursor-pointer">
-                                <!-- <input type="checkbox" class="w-4 h-4 rounded border-gray-300 text-purple-500 focus:ring-purple-300">
+                                <!-- <input type="checkbox" class="w-4 h-4 rounded border-gray-300 text-[#564b9b] focus:ring-purple-300">
                                 <span class="text-sm text-gray-600">مرا به خاطر بسپار</span> -->
                             </label>
                             <button type="button" class="text-sm text[#342d64] transition-colors font-medium cursor-pointer" onclick="loginWithPassKey(this)">ورود با رمز عبور</button>
@@ -179,7 +179,7 @@
                         <!-- دکمه ورود -->
                         <button type="submit"
                             id="submitBtn"
-                            class="btn-purple w-full text-center text-white p-3.5 rounded-xl font-medium text-lg mt-4 cursor-pointer shadow-lg shadow-purple-200" onclick="loginToAccount(event, 'code')">
+                            class="bg-[#342d64] w-full text-center hover:bg-[#564b9b] text-white p-3.5 rounded-xl font-medium text-lg mt-4 cursor-pointer shadow-lg shadow-[#564b9b]" onclick="loginToAccount(event, 'code')">
                             ورود به حساب
                         </button>
                         
@@ -187,7 +187,7 @@
                         <div class="w-full text-center mt-4">
                             <span class="text-gray-600">
                                 حساب کاربری ندارید؟
-                                <a href="{{ route('signup') }}" class="text-purple-500 font-semibold hover:text-purple-600 transition-colors mr-1">
+                                <a href="{{ route('signup') }}" class="text-[#342d64] font-semibold hover:text-[#564b9b] transition-colors mr-1">
                                     ثبت نام کنید!
                                 </a>
                             </span>
@@ -203,7 +203,7 @@
     
     <!-- فوتر موبایل -->
    <footer class="md:hidden">
-        <div class="footer-purple w-full h-12 absolute bottom-0 flex flex-row gap-4 justify-center items-center text-white shadow-lg">
+        <div class="bg-[#443a83] w-full h-12 absolute bottom-0 flex flex-row gap-4 justify-center items-center text-white shadow-lg">
             <div class="flex items-center gap-2">
                 <span class="text-sm">آکادمی فائوس</span>
             </div>
@@ -219,8 +219,8 @@
     <!-- فوتر دسکتاپ (اختیاری) -->
     <div class="hidden md:block fixed bottom-4 right-4">
         <a href="tel:09147794595" class="flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-lg hover:shadow-xl transition-shadow border border-purple-100">
-            <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
-                <svg class="w-4 h-4 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="w-8 h-8 bg-[#443a83] rounded-full flex items-center justify-center">
+                <svg class="w-4 h-4 text-[#564b9b]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
                 </svg>
             </div>
@@ -241,7 +241,15 @@
             code = document.getElementById('code')
             e.preventDefault()
             if(phoneNumber.value == '' || (password && password.value == '') || (code && code.value == '')){
-                openMessage('پر کردن همه فیلد ها الزامی است')
+                if(phoneNumber.value == ''){
+                    openMessage('وارد کردن شماره تلفن الزامی میباشد')
+                }
+                if(password && password.value == ''){
+                    openMessage('وارد کردن پسورد الزامی میباشد')
+                }
+                if(code && code.value == ''){
+                    openMessage('وارد کردن کد الزامی میباشد')
+                }
                 setTimeout(function(){
                     closeMessage()
                 }, 2000)
@@ -314,18 +322,18 @@
             element.classList = 'relative w-full group flex gap-3'
             element.innerHTML = `
             <div class="w-3/4">
-                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-purple-500 transition-colors">
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#564b9b] transition-colors">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
                     </svg>
                 </span>
                 <input type="number"
-                    class="w-full pr-10 pl-4 py-3 rounded-xl border-2 border-gray-200 focus:border-purple-500 focus:ring-0 focus:outline-none transition-all duration-300 hover:border-purple-200 bg-gray-50/50"
+                    class="w-full pr-10 pl-4 py-3 rounded-xl border-2 border-gray-200 focus:border-[#564b9b] focus:ring-0 focus:outline-none transition-all duration-300 hover:border-purple-200 bg-gray-50/50"
                     name="code" 
                     id="code"
                     placeholder="کد ارسال شده">
             </div>
-            <button type="button" id="countDown" class="w-1/4 text-sm rounded-xl bg-purple-500 text-white cursor-pointer" onclick="sendCode(this)">ارسال کد</button>
+            <button type="button" id="countDown" class="w-1/4 text-sm rounded-xl bg-[#564b9b] text-white cursor-pointer" onclick="sendCode(this)">ارسال کد</button>
             `
             loginWay.appendChild(element)
         }
@@ -337,13 +345,13 @@
             let element = document.createElement('div')
             element.classList = 'relative w-full group'
             element.innerHTML = `
-            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-purple-500 transition-colors">
+            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#564b9b] transition-colors">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
                 </svg>
             </span>
             <input type="password"
-                class="w-full pr-10 pl-4 py-3 rounded-xl border-2 border-gray-200 focus:border-purple-500 focus:ring-0 focus:outline-none transition-all duration-300 hover:border-purple-200 bg-gray-50/50"
+                class="w-full pr-10 pl-4 py-3 rounded-xl border-2 border-gray-200 focus:border-[#564b9b] focus:ring-0 focus:outline-none transition-all duration-300 hover:border-purple-200 bg-gray-50/50"
                 name="password" 
                 id="password"
                 placeholder="کلمه عبور">
@@ -390,10 +398,10 @@
             let phoneNumber = document.getElementById('phoneNumber')
             countDown.classList.add('cursor-no-drop')
             countDown.classList.remove('cursor-pointer')
-            countDown.classList.remove('hover:bg-purple-500')
-            countDown.classList.add('hover:bg-purple-500/50')
-            countDown.classList.remove('bg-purple-500')
-            countDown.classList.add('bg-purple-500/50')
+            countDown.classList.remove('hover:bg-[#564b9b]')
+            countDown.classList.add('hover:bg-[#564b9b]/50')
+            countDown.classList.remove('bg-[#564b9b]')
+            countDown.classList.add('bg-[#564b9b]/50')
             countDown.setAttribute('disabled', true)
             countDown.setAttribute('dir', 'ltr')
             let count = 120
@@ -418,11 +426,11 @@
                         success: function(data) {
                             console.log(data)
                             countDown.classList.remove('cursor-no-drop')
-                            countDown.classList.add('bg-purple-500')
-                            countDown.classList.remove('bg-purple-500/50')
+                            countDown.classList.add('bg-[#564b9b]')
+                            countDown.classList.remove('bg-[#564b9b]/50')
                             countDown.classList.add('cursor-pointer')
-                            countDown.classList.add('hover:bg-purple-500')
-                            countDown.classList.remove('hover:bg-purple-500/50')
+                            countDown.classList.add('hover:bg-[#564b9b]')
+                            countDown.classList.remove('hover:bg-[#564b9b]/50')
                             countDown.removeAttribute('disabled')
                             countDown.removeAttribute('dir')
                             countDown.innerText = "ارسال مجدد"
