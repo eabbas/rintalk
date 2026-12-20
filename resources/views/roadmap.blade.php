@@ -422,12 +422,266 @@
 
     <!-- ===================== Stage popups (static) ===================== -->
     <!-- ===== پاپ‌آپ مرحله ۱ ===== -->
-    <div id="modal-1" data-modal role="dialog" aria-modal="true" aria-labelledby="mTitle-1" aria-hidden="true"
+
+
+<div id="modal-1" data-modal
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="mTitle-1"
+    aria-hidden="true"
+    class=" fixed inset-0 z-50 flex items-end justify-center  transition-[opacity,visibility] duration-300 md:items-center md:p-6">
+
+    <!-- Overlay -->
+    <div data-close
+        class="absolute inset-0 bg-[#1b2559]/45 backdrop-blur-[4px]">
+    </div>
+
+    <!-- Panel -->
+    <div data-panel
+        class="relative flex h-[94dvh] max-h-[94dvh] w-full max-w-[460px] translate-y-10 scale-[.98] flex-col overflow-hidden rounded-t-[30px] bg-white shadow-[0_-20px_60px_rgba(40,50,140,.25)] transition-all duration-300 ease-out md:h-[90vh] md:max-h-[850px] md:max-w-[560px] md:rounded-[36px]">
+
+        <!-- Header -->
+        <div class="flex shrink-0 items-center justify-between px-5 py-4">
+
+            <div>
+                <h2 id="mTitle-1"
+                    class="text-lg font-extrabold text-[#26316c]">
+                    مسیر یادگیری
+                </h2>
+
+                <p class="mt-1 text-[11px] text-gray-400">
+                    مسیر پیشرفت خودت رو دنبال کن
+                </p>
+            </div>
+
+            <button data-close type="button"
+                class="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-gray-600">
+                ✕
+            </button>
+
+        </div>
+
+        <!-- Legend -->
+        <div class="flex shrink-0 items-center justify-center gap-4 border-y border-gray-100 px-3 py-3 text-[10px]">
+
+            <span class="flex items-center gap-1.5 text-green-600">
+                <span class="h-2.5 w-2.5 rounded-full bg-green-500"></span>
+                تکمیل‌شده
+            </span>
+
+            <span class="flex items-center gap-1.5 text-blue-600">
+                <span class="h-2.5 w-2.5 rounded-full bg-blue-500"></span>
+                مرحله فعال
+            </span>
+
+            <span class="flex items-center gap-1.5 text-gray-400">
+                <span class="h-2.5 w-2.5 rounded-full bg-gray-400"></span>
+                قفل‌شده
+            </span>
+
+        </div>
+
+        <!-- Map -->
+        <div class="min-h-0 flex-1 overflow-y-auto bg-[#d8edff]">
+
+            <div class="relative mx-auto w-full max-w-[520px]">
+
+                <img
+                    src="{{ asset('assets/image/4d96d521-6f39-4af1-b261-a73d4b5a5631.webp') }}"
+                    alt="نقشه مراحل"
+                    class="block h-auto w-full select-none"
+                    draggable="false"
+                >
+
+                <!-- Stage 1 -->
+                <div class="absolute left-[70%] top-[89%] flex -translate-y-1/2 items-center">
+
+                    <span class="rounded-lg bg-green-500 px-2 py-1 text-[10px] font-bold text-white shadow-md">
+                        ۱ | شروع مسیر ✓
+                    </span>
+
+                </div>
+
+                <!-- Stage 2 -->
+                <div class="absolute right-[55%] top-[79%] flex -translate-y-1/2 justify-end">
+
+                    <span class="rounded-lg bg-green-500 px-2 py-1 text-[10px] font-bold text-white shadow-md">
+                        ۲ | آشنایی ✓
+                    </span>
+
+                </div>
+
+                <!-- Stage 3 -->
+                <div class="absolute left-[80%] top-[75%] flex -translate-y-1/2">
+
+                    <span class="rounded-lg bg-green-500 px-2 py-1 text-[10px] font-bold text-white shadow-md">
+                        ۳ | تمرین اول ✓
+                    </span>
+
+                </div>
+
+                <!-- Stage 4 -->
+                <div class="absolute left-[70%] top-[68%] flex -translate-y-1/2 justify-end">
+
+                    <span class="rounded-lg bg-green-500 px-2 py-1 text-[10px] font-bold text-white shadow-md">
+                        ۴ | یادگیری ✓
+                    </span>
+
+                </div>
+
+                <!-- Stage 5 -->
+                <div class="absolute right-[68%] top-[63%] flex -translate-y-1/2">
+
+                    <span class="rounded-lg bg-green-500 px-2 py-1 text-[10px] font-bold text-white shadow-md">
+                        ۵ | مرور ✓
+                    </span>
+
+                </div>
+
+                <!-- Stage 6 -->
+                <div class="absolute right-[20%] top-[53%] flex -translate-y-1/2 justify-end">
+                    <span class="rounded-lg border border-white bg-blue-600 px-2.5 py-1.5 text-[10px] font-bold text-white shadow-lg ring-2 ring-blue-300/40">
+                        ۶ | چالش جدید ●
+                    </span>
+                </div>
+
+                <!-- Stage 7 -->
+                <div class="absolute left-[3%] top-[48%] flex -translate-y-1/2">
+
+                    <span class="rounded-lg bg-white px-2 py-1 text-[10px] font-bold text-gray-500 shadow-md">
+                        ۷ | مهارت هفتم 🔒
+                    </span>
+
+                </div>
+
+                <!-- Stage 8 -->
+                <div class="absolute right-[10%] top-[42%] flex -translate-y-1/2 justify-end">
+
+                    <span class="rounded-lg bg-white px-2 py-1 text-[10px] font-bold text-gray-500 shadow-md">
+                        ۸ | مرحله هشتم 🔒
+                    </span>
+
+                </div>
+
+                <!-- Stage 9 -->
+                <div class="absolute left-[20%] top-[37%] flex -translate-y-1/2">
+
+                    <span class="rounded-lg bg-white px-2 py-1 text-[10px] font-bold text-gray-500 shadow-md">
+                        ۹ | مرحله نهم 🔒
+                    </span>
+
+                </div>
+
+                <!-- Stage 10 -->
+                <div class="absolute right-[16%] top-[31%] flex -translate-y-1/2 justify-end">
+
+                    <span class="rounded-lg bg-white px-2 py-1 text-[10px] font-bold text-gray-500 shadow-md">
+                        ۱۰ | مرحله دهم 🔒
+                    </span>
+
+                </div>
+
+                <!-- Stage 11 -->
+                <div class="absolute left-[15%] top-[27%] flex -translate-y-1/2">
+
+                    <span class="rounded-lg bg-white px-2 py-1 text-[10px] font-bold text-gray-500 shadow-md">
+                        ۱۱ | مرحله یازدهم 🔒
+                    </span>
+
+                </div>
+
+                <!-- Stage 12 -->
+                <div class="absolute right-[15%] top-[22%] flex -translate-y-1/2 justify-end">
+
+                    <span class="rounded-lg bg-white px-2 py-1 text-[10px] font-bold text-gray-500 shadow-md">
+                        ۱۲ | مرحله دوازدهم 🔒
+                    </span>
+
+                </div>
+
+                <!-- Stage 13 -->
+                <div class="absolute left-[7%] top-[15%] flex -translate-y-1/2">
+
+                    <span class="rounded-lg bg-white px-2 py-1 text-[10px] font-bold text-gray-500 shadow-md">
+                        ۱۳ | مرحله سیزدهم 🔒
+                    </span>
+
+                </div>
+
+                <!-- Stage 14 -->
+                <div class="absolute right-[14%] top-[12%] flex -translate-y-1/2 justify-end">
+
+                    <span class="rounded-lg bg-white px-2 py-1 text-[10px] font-bold text-gray-500 shadow-md">
+                        ۱۴ | مرحله چهاردهم 🔒
+                    </span>
+
+                </div>
+
+                <!-- Stage 15 -->
+                <div class="absolute left-[16%] top-[7%] flex -translate-y-1/2">
+
+                    <span class="rounded-lg bg-white px-2 py-1 text-[10px] font-bold text-gray-500 shadow-md">
+                        ۱۵ | مرحله پانزدهم 🔒
+                    </span>
+
+                </div>
+
+                <!-- Stage 16 -->
+                <div class="absolute right-[20%] top-[4%] flex -translate-y-1/2 justify-end">
+
+                    <span class="rounded-lg bg-white px-2 py-1 text-[10px] font-bold text-gray-500 shadow-md">
+                        ۱۶ | مرحله پایانی 🔒
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Bottom info -->
+        <div class="shrink-0 border-t border-gray-100 bg-white px-4 pb-5 pt-3">
+
+            <div class="flex items-center justify-between">
+
+                <div>
+                    <p class="text-[10px] text-gray-400">
+                        وضعیت پیشرفت
+                    </p>
+
+                    <p class="mt-1 text-sm font-bold text-[#26316c]">
+                        ۵ مرحله از ۱۶ مرحله تکمیل شده
+                    </p>
+                </div>
+
+                <div class="text-sm font-extrabold text-green-600">
+                    ۳۱٪
+                </div>
+
+            </div>
+
+            <div class="mt-3 h-2 overflow-hidden rounded-full bg-gray-100">
+
+                <div class="h-full w-[31.25%] rounded-full bg-green-500">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+
+    <!-- <div id="modal-1" data-modal role="dialog" aria-modal="true" aria-labelledby="mTitle-1" aria-hidden="true"
         class="invisible fixed inset-0 z-50 flex items-end justify-center opacity-0 transition-[opacity,visibility] duration-300 md:items-center md:p-8">
         <div data-close class="absolute inset-0 bg-[#1b2559]/40 backdrop-blur-[3px]"></div>
 
         <div data-panel
-            class="relative max-h-[88vh] w-full max-w-[460px] translate-y-10 scale-[.98] md:translate-y-6 overflow-y-auto rounded-t-[32px] bg-white p-5 pb-7 shadow-[0_-20px_60px_rgba(40,50,140,.25)] transition-all duration-300 ease-out md:max-w-[560px] md:rounded-[36px] md:p-8">
+            class="relative max-h-[55vh] min-h-[55vh] w-full max-w-[460px] translate-y-10 scale-[.98] md:translate-y-6 overflow-y-auto rounded-t-[32px] bg-white p-1 pb-20 shadow-[0_-20px_60px_rgba(40,50,140,.25)] transition-all duration-300 ease-out md:max-w-[560px] md:rounded-[36px] md:p-8">
+            <img class="scale-108 mt-2" src="{{asset('assets/image/adc0428f-dfcc-42b5-b4a8-1aaf1e1f9ed1.webp')}}" alt="">
+
             <div class="mx-auto mb-4 h-1.5 w-12 rounded-full bg-[#dfe2ef] md:hidden"></div>
 
             <button type="button" data-close aria-label="بستن"
@@ -515,7 +769,7 @@
                 class="mt-6 flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-[15px] font-bold transition duration-300 active:scale-[.97] md:py-4 md:text-[17px] bg-[#eef0fb] text-[#1d2757] hover:bg-[#e3e6f7]">مرور
                 مرحله</button>
         </div>
-    </div>
+    </div> -->
     <!-- ===== پاپ‌آپ مرحله ۲ ===== -->
     <div id="modal-2" data-modal role="dialog" aria-modal="true" aria-labelledby="mTitle-2" aria-hidden="true"
         class="invisible fixed inset-0 z-50 flex items-end justify-center opacity-0 transition-[opacity,visibility] duration-300 md:items-center md:p-8">
