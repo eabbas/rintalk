@@ -429,7 +429,7 @@
     aria-modal="true"
     aria-labelledby="mTitle-1"
     aria-hidden="true"
-    class=" fixed inset-0 z-50 flex items-end justify-center  transition-[opacity,visibility] duration-300 md:items-center md:p-6">
+    class="fixed inset-0 z-50 flex items-end justify-center invisible opacity-0 transition-[opacity,visibility] duration-300 md:items-center md:p-6">
 
     <!-- Overlay -->
     <div data-close
