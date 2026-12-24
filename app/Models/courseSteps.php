@@ -13,4 +13,7 @@ class courseSteps extends Model{
         'status',
         'course_id'
     ];
+    public function partStep(){
+        return $this->hasOne(partCourseStep::class , 'step_id');
+    }
 }

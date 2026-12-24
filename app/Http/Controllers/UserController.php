@@ -13,6 +13,8 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
+use App\Models\generalcourse;
+use App\Models\courseSteps;
 use IPPanel\Models\Response;
 
 class UserController extends Controller
@@ -21,7 +23,8 @@ class UserController extends Controller
     {
         // $story = story::all();
         // return view('home', ['story' => $story]);
-        return view('roadmap');
+        $gerneralcourse=courseSteps::all();
+        return view('roadmap' , ['generalcourse'=>$gerneralcourse]);
     }
 
     public function create()

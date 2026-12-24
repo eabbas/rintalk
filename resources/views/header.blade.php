@@ -13,12 +13,15 @@
     <title>@yield('title', 'رینتاک')</title>
     <style>
         @import url({{asset('assets/css/fontiran.css')}});
-        *{
-            font-family:IRANSansXFaNum;
+
+        * {
+            font-family: IRANSansXFaNum;
         }
+
         .profile-menu-container {
             position: relative;
         }
+
         #dropdownMenu {
             transform-origin: top right;
             animation: dropdownFade 0.2s ease-out;
@@ -40,318 +43,359 @@
 
 <body>
 
-    <header dir="rtl" class="py-3">
-        <div class="w-11/12 m-auto flex items-center lg:justify-end justify-between">
-            <div class="flex flex-col gap-1.5 lg:hidden" onclick="menu('open')">
-                <div class="w-8 h-[2px] bg-black"></div>
-                <div class="w-8 h-[2px] bg-black"></div>
-                <div class="w-8 h-[2px] bg-black"></div>
+    <div class="fixed top-0 right-0 w-full h-dvh bg-black/50 blur-[10px] opacity-0 invisible transtion-all duration-300 z-99999999 lg:hidden"
+        id="blackpage" onclick="menu('close')"></div>
+
+
+    <div id="sidebar" class="fixed top-0 h-dvh w-3/5 bg-white translate-x-300 transtion-all duration-300 z-999999999 overflow-auto lg:hidden ">
+
+        <!-- پروفایل کاربر -->
+        <div id="menuList" class="w-full shadow-2xl flex flex-col">
+
+            {{-- سربرگ --}}
+            <div class="flex items-center justify-between px-2 py-5 border-b border-slate-100">
+                <img src="{{ asset('assets/image/logo.webp') }}" alt="رینسو" class="w-[105px] h-11 object-contain"></img>
+
+                <button type="button" onclick="menu('close')" class="size-10 rounded-xl flex items-center justify-center
+                                bg-slate-50 hover:bg-orange-50
+                                transition-colors" aria-label="بستن منو">
+
+                    <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="#142033" stroke-width="1.8"
+                        stroke-linecap="round">
+                        <path d="m18 6-12 12M6 6l12 12" />
+                    </svg>
+
+                </button>
             </div>
-            <div class="flex items-center justify-end gap-2 lg:gap-5">
 
-                @if(!Auth::check())
-                    <a href="{{route('login')}}" class=" bg-[#342d64] flex p-3  rounded-3xl items-center justify-between lg:gap-3 group cursor-pointer">
-                        <span class="text-white text-nowrap text-xs group-hover:text-[#ff9a1e] transtion-all duration-300">ورود / ثبت نام </span>
-                    </a>
-                @endif
-                @if(Auth::check())                 
-                    <div class="relative profile-menu-container">
-                        <div class="flex items-center gap-2 border-r border-gray-200 pr-2 cursor-pointer" id="profileButton">
-                            <svg class="w-10 h-10 rounded-full shadow-md border-2 border-white fill-[#653daf]" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="mdi-account-circle" width="24" height="24" viewBox="0 0 24 24">
-                                <path d="M12,19.2C9.5,19.2 7.29,17.92 6,16C6.03,14 10,12.9 12,12.9C14,12.9 17.97,14 18,16C16.71,17.92 14.5,19.2 12,19.2M12,5A3,3 0 0,1 15,8A3,3 0 0,1 12,11A3,3 0 0,1 9,8A3,3 0 0,1 12,5M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12C22,6.47 17.5,2 12,2Z"></path>
-                            </svg>
-                            <div class="hidden lg:flex text-right gap-1">
-                            @if(Auth::user()->name && Auth::user()->family)
-                            <span>
-                            {{Auth::user()->name}} 
-                            </span>
-                            <span>
-                                {{Auth::user()->family}}
-                            </span>
-                            @else
-                            کاربرعادی
-                            @endif
-                            </div>
-                            <svg class="size-5 text-gray-400 hidden lg:block transition-transform duration-200" id="chevronIcon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="6 9 12 15 18 9"></polyline>
-                            </svg>
-                        </div>
 
-                        <div id="dropdownMenu" class="hidden absolute mt-2 w-56 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-50 
-                                        left-0 right-auto 
-                                        sm:left-auto sm:right-0">
+            {{-- محتوای منو --}}
+            <div class="flex-1 overflow-y-auto px-2 py-6">
 
-                            <a href="{{route('home')}}" class="flex items-center gap-3 px-4 py-2 text-gray-700 text-sm hover:bg-blue-50 transition-colors duration-150 cursor-pointer">
-                                <svg class="w-4 h-4 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                                </svg>
-                                <span>خانه</span>
-                            </a>
-                            <div class="border-t border-gray-100 my-1"></div>
 
-                            <a href="{{ route('user.dashboard') }}" class="flex items-center gap-3 px-4 py-2 text-gray-700 text-sm hover:bg-blue-50 transition-colors duration-150">
-                                <svg class="size-4 text-gray-500" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                                    <line x1="8" y1="21" x2="16" y2="21"></line>
-                                    <line x1="12" y1="17" x2="12" y2="21"></line>
-                                </svg>
-                                <span>داشبورد</span>
-                            </a>
-                            
-                            <div class="border-t border-gray-100 my-1"></div>
-                            
-                            <a href="{{ route('user.profile') }}" class="flex items-center gap-3 px-4 py-2 text-gray-700 text-sm hover:bg-blue-50 transition-colors duration-150">
-                                <svg class="w-4 h-4 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                                </svg>
-                                <span>پروفایل کاربری</span>
-                            </a>
-                            <div class="border-t border-gray-100 my-1"></div>
 
-                            <a href="{{ route('user.logout') }}" class="flex items-center gap-3 px-4 py-2 text-gray-700 text-sm hover:bg-blue-50 transition-colors duration-150">
-                                <svg class="w-4 h-4 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                                </svg>
-                                <span>خروج از حساب کاربری</span>
-                            </a>
-                        </div>
-                    </div>
+                <nav class="flex flex-col gap-2">
 
-                    
-                    </div>
-                @endif
-            </div>
-        </div>
-            <div class="fixed top-0 right-0 w-full h-dvh bg-black/50 blur-[10px] opacity-0 invisible transtion-all duration-300 z-99999999 lg:hidden" id="blackpage" onclick="menu('close')"></div>
-                        
+                    <a href="" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all {{ Route::is('home')? 'bg-orange-50 text-[#504591] font-bold': 'text-[#142033] hover:bg-slate-50' }}">
 
-            <div id="sidebar" class="fixed top-0 h-dvh w-3/5 bg-white translate-x-full transtion-all duration-300 z-999999999 overflow-auto lg:hidden ">
-
-                <!-- پروفایل کاربر -->
-                <div class="px-5 py-5 flex items-center gap-3 border-b border-gray-50">
-                    <div class="relative">
-                        <svg class="size-15 rounded-full shadow-md border-2 border-white fill-[#653daf]" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="mdi-account-circle" width="24" height="24" viewBox="0 0 24 24">
-                            <path d="M12,19.2C9.5,19.2 7.29,17.92 6,16C6.03,14 10,12.9 12,12.9C14,12.9 17.97,14 18,16C16.71,17.92 14.5,19.2 12,19.2M12,5A3,3 0 0,1 15,8A3,3 0 0,1 12,11A3,3 0 0,1 9,8A3,3 0 0,1 12,5M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12C22,6.47 17.5,2 12,2Z"></path>
+                        <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z" />
                         </svg>
-                    </div>
-                    <div>
-                        @php $user = Auth::user(); @endphp
-                        @if($user && ($user->name || $user->family))
-                        <p class="font-semibold text-gray-800 "><span>{{$user->name ?? ""}}</span><span>{{$user->family ?? ""}}</span></p>
-                        @else
-                        <p class="font-semibold text-gray-800">کاربر عادی</p>
+
+                        <span class="text-sm">خانه</span>
+
+                        @if(Route::is('home'))
+                            <span class="mr-auto size-2 rounded-full bg-[#504591]"></span>
                         @endif
-                        <p class="text-xs text-gray-500">سطح فوق پیشرفته (C2)</p>
-                    </div>
-                </div>
-                <!-- منوی اصلی با دراپ‌داون -->
-                <nav class="flex-1 px-4 py-6 space-y-1.5">
-                    @if(!Auth::check())
-                    @else
-                    <div class="dropdown-item">
-                        <div class="dropdown-trigger flex items-center justify-between px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 transition-all cursor-pointer">
-                            <div class="flex items-center gap-3">
-                                <span class="w-5 text-center">📚</span>
-                                <span>دوره‌ها</span>
-                            </div>
-                            <span class="chevron text-gray-400 text-sm">▼</span>
-                        </div>
-                        <ul class="dropdown-menu hidden mr-6 mt-1 space-y-1">
-                            <li><a href="{{route('generalcourse.create')}}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">ایجاد دوره جامع</a></li>
-                            <li><a href="{{route('course.courses')}}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">لیست همه دوره ها</a></li>
-                            @can('panelCan' , ['admin'])
-                            <li><a href="{{route('course.create')}}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">ایجاد دوره</a></li>
-                            <li><a href="{{route('books.create')}}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">افزودن کتاب</a></li>
-                            <li><a href="{{route('books.index')}}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">لیست کتاب ها</a></li>
-                            <li><a href="{{route('courseMedia.create')}}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">ایجادمدیا</a></li>
-                            <li><a href="{{route('courseMedia.index')}}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">لیست همه مدیا ها</a></li>
-                            @endcan
+                    </a>
 
-                            <!-- <li><a href="$" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">مدیریت نظرات</a></li> -->
-                            {{-- <li><a href="#" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">آزمون آیلتس</a></li> --}}
-                            {{-- <li><a href="#" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">مکالمه روزمره</a></li> --}}
-                            <!-- <li><a href="{{ route('lesson.create') }}" class="block px-4 py-2 text-sm hover:bg-gray-50 rounded-lg">ایجاد درس</a></li> -->
+                    @if(Auth::check())
 
-                        </ul>
-                    </div>
+                        <a href="" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all
+                                    {{ Route::is('user.profile')? 'bg-orange-50 text-[#FF9018] font-bold': 'text-[#142033] hover:bg-slate-50' }}">
 
-                    <!-- ========== منوی فصل‌ها با دراپ‌داون ========== -->
-                    @can('panelCan' , ['admin'])
-                    <div class="dropdown-item">
-                        <div class="dropdown-trigger flex items-center justify-between px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 transition-all cursor-pointer">
-                            <div class="flex items-center gap-3">
-                                <span class="w-5 text-center">🎯</span>
-                                <span>فصل‌ها</span>
-                            </div>
-                            <span class="chevron text-gray-400 text-sm">▼</span>
-                        </div>
-                        <ul class="dropdown-menu hidden mr-6 mt-1 space-y-1">
-                            <!-- <li><a href="{{ url('chapter/create') }}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg"> ایجاد فصل </a></li> -->
-                            <li><a href="{{ url('chapter/index') }}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg"> لیست فصل </a></li>
-                            <li><a href="{{ url('chapterComment/index') }}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg"> کامنت ها</a></li>
-                        </ul>
-                    </div>
-                    @endcan
-                    <!-- ========== منوی درس‌ها با دراپ‌داون ========== -->
-                    @can('panelCan' , ['admin'])
-                    <div class="dropdown-item">
-                        <div class="dropdown-trigger flex items-center justify-between px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 transition-all cursor-pointer">
-                            <div class="flex items-center gap-3">
-                                <span class="w-5 text-center">📖</span>
-                                <span>درس‌ها</span>
-                            </div>
-                            <span class="chevron text-gray-400 text-sm">▼</span>
-                        </div>
-                        <ul class="dropdown-menu hidden mr-6 mt-1 space-y-1">
-                            <li><a href="{{ route('lesson.create') }}" class="block px-4 py-2 text-sm hover:bg-gray-50 rounded-lg">ایجاد درس</a></li>
-                            <li><a href="{{ route('lesson.lessons') }}" class="block px-4 py-2 text-sm hover:bg-gray-50 rounded-lg">لیست دروس</a></li>
-                            <!-- <li><a href="{{ route('LessonAttachment.createLessonAttachment') }}" class="block px-4 py-2 text-sm font-bold hover:bg-gray-50 rounded-lg">ایجاد پیوست</a></li>
-                            <li><a href="{{ route('LessonAttachment.LessonAttachments') }}" class="block px-4 py-2 text-sm font-bold hover:bg-gray-50 rounded-lg">لیست پیوست</a></li>
-                            <li><a href="{{ route('LessonMedia.createLessonMedia') }}" class="block px-4 py-2 text-sm font-bold hover:bg-gray-50 rounded-lg">ایجاد مدیا</a></li>
-                            <li><a href="{{ route('LessonMedia.LessonMedias') }}" class="block px-4 py-2 text-sm font-bold hover:bg-gray-50 rounded-lg">لیست مدیا</a></li> -->
-                        </ul>
-                    </div>
-                    @endcan
-                    @can('panelCan' , ['admin'])
-                    <div class="dropdown-item">
-                        <div class="dropdown-trigger flex items-center justify-between px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 transition-all cursor-pointer">
-                            <div class="flex items-center gap-3">
-                                <span class="w-5 text-center">🏷️</span>
-                                <span>دسته‌بندی</span>
-                            </div>
-                            <span class="chevron text-gray-400 text-sm">▼</span>
-                        </div>
-                        <ul class="dropdown-menu hidden mr-6 mt-1 space-y-1">
-                            <li><a href="{{ route('category.create') }}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">ایجاد دسته بندی</a></li>
-                            <li><a href="{{ route('category.list') }}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">لیست دسته بندی ها</a></li>
-                        </ul>
-                    </div>
-                    @endcan
+                            <svg class="size-6 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+                                height="24" fill="none" viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-width="1.5"
+                                    d="M15 9h3m-3 3h3m-3 3h3m-6 1c-.306-.613-.933-1-1.618-1H7.618c-.685 0-1.312.387-1.618 1M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm7 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z" />
+                            </svg>
 
-                    <div class="dropdown-item">
-                        <div class="dropdown-trigger flex items-center justify-between px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 transition-all cursor-pointer">
-                            <div class="flex items-center gap-3">
-                                <span class="w-5 text-center">👤</span>
-                                <span>ثبت نام دانش آموز</span>
-                            </div>
-                            <span class="chevron text-gray-400 text-sm">▼</span>
-                        </div>
-                        <ul class="dropdown-menu hidden mr-6 mt-1 space-y-1">
-                            <li><a href="{{ route('Student.signup') }}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg"> فرم ثبت نام</a></li>
-                            <li><a href="{{ route('Student.studentIndex') }}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">لیست دانش آموزان</a></li>
-                        </ul>
-                    </div>
 
-                    @can('panelCan' , ['admin'])
-                    <div class="dropdown-item">
-                        <div class="dropdown-trigger flex items-center justify-between px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 transition-all cursor-pointer">
-                            <div class="flex items-center gap-3">
-                                <span class="w-5 text-center">📔</span>
-                                <span>متن کتاب</span>
-                            </div>
-                            <span class="chevron text-gray-400 text-sm">▼</span>
-                        </div>
-                        <ul class="dropdown-menu hidden mr-6 mt-1 space-y-1">
-                            <li><a href="{{route('Text.create')}}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">افزودن متن</a></li>
-                            <li><a href="{{route('Text.texts')}}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">لیست متن</a></li>
-                        </ul>
-                    </div>
-                    @endcan
-                    <div class="dropdown-item">
-                        <div class="dropdown-trigger flex items-center justify-between px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 transition-all cursor-pointer">
-                            <div class="flex items-center gap-3">
-                                <span class="w-5 text-center">📝</span>
-                                <span>لایتنر من</span>
-                            </div>
-                            <span class="chevron text-gray-400 text-sm">▼</span>
-                        </div>
-                        <ul class="dropdown-menu hidden mr-6 mt-1 space-y-1">
-                            <li><a href="{{route('leitnary.userLeitnary')}}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg"> لایتنر</a></li>
-                            <!-- <li><a href="{{route('Text.texts')}}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">لیست متن</a></li> -->
-                        </ul>
-                    </div>
-                    @can('panelCan' , ['admin'])
-                    <div class="dropdown-item">
-                        <div class="dropdown-trigger flex items-center justify-between px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 transition-all cursor-pointer">
-                            <div class="flex items-center gap-3">
-                                <span class="w-5 text-center">📫</span>
-                                <span>درخواست های من</span>
-                            </div>
-                            <span class="chevron text-gray-400 text-sm">▼</span>
-                        </div>
-                        <ul class="dropdown-menu hidden mr-6 mt-1 space-y-1">
-                            <li><a href="{{route('course.requestList')}}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg"> درخواست ها</a></li>
-                            <!-- <li><a href="{{route('Text.texts')}}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">لیست متن</a></li> -->
-                        </ul>
-                    </div>
-                    @endcan
-                    <!-- سایر لینک‌های ساده -->
-                    @can('panelCan' , ['admin'])
-                    <div class="dropdown-item">
-                        <div class="dropdown-trigger flex items-center justify-between px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 transition-all cursor-pointer">
-                            <div class="flex items-center gap-3">
-                                <span class="w-5 text-center">👨‍👩‍👧‍👧</span>
-                                <span>کاربران</span>
-                            </div>
-                            <span class="chevron text-gray-400 text-sm">▼</span>
-                        </div>
-                        <ul class="dropdown-menu hidden mr-6 mt-1 space-y-1">
-                            <li><a href="{{ route('user.list') }}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">لیست کاربران</a></li>
-                            <!-- در صورت نیاز به آیتم‌های بیشتر، اینجا اضافه کنید -->
-                            <li><a href="{{ route('user.create_user') }}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">ایجاد کاربر</a></li>
-                        </ul>
-                    </div>
-                    @endcan
-                    @can('panelCan' , ['admin'])
-                    <div class="dropdown-item">
-                        <div class="dropdown-trigger flex items-center justify-between px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 transition-all cursor-pointer">
-                            <div class="flex items-center gap-3">
-                                <svg version="1.1" class="can-badge can-alert has-solid size-5" viewBox="0 0 36 36" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" focusable="false" role="img">
-                                    <path class="clr-i-outline clr-i-outline-path-1" d="M18.1,11c-3.9,0-7,3.1-7,7s3.1,7,7,7c3.9,0,7-3.1,7-7S22,11,18.1,11z M18.1,23c-2.8,0-5-2.2-5-5s2.2-5,5-5c2.8,0,5,2.2,5,5S20.9,23,18.1,23z"></path>
-                                    <path class="clr-i-outline clr-i-outline-path-2" d="M32.8,14.7L30,13.8l-0.6-1.5l1.4-2.6c0.3-0.6,0.2-1.4-0.3-1.9l-2.4-2.4c-0.5-0.5-1.3-0.6-1.9-0.3l-2.6,1.4l-1.5-0.6l-0.9-2.8C21,2.5,20.4,2,19.7,2h-3.4c-0.7,0-1.3,0.5-1.4,1.2L14,6c-0.6,0.1-1.1,0.3-1.6,0.6L9.8,5.2C9.2,4.9,8.4,5,7.9,5.5L5.5,7.9C5,8.4,4.9,9.2,5.2,9.8l1.3,2.5c-0.2,0.5-0.4,1.1-0.6,1.6l-2.8,0.9C2.5,15,2,15.6,2,16.3v3.4c0,0.7,0.5,1.3,1.2,1.5L6,22.1l0.6,1.5l-1.4,2.6c-0.3,0.6-0.2,1.4,0.3,1.9l2.4,2.4c0.5,0.5,1.3,0.6,1.9,0.3l2.6-1.4l1.5,0.6l0.9,2.9c0.2,0.6,0.8,1.1,1.5,1.1h3.4c0.7,0,1.3-0.5,1.5-1.1l0.9-2.9l1.5-0.6l2.6,1.4c0.6,0.3,1.4,0.2,1.9-0.3l2.4-2.4c0.5-0.5,0.6-1.3,0.3-1.9l-1.4-2.6l0.6-1.5l2.9-0.9c0.6-0.2,1.1-0.8,1.1-1.5v-3.4C34,15.6,33.5,14.9,32.8,14.7z M32,19.4l-3.6,1.1L28.3,21c-0.3,0.7-0.6,1.4-0.9,2.1l-0.3,0.5l1.8,3.3l-2,2l-3.3-1.8l-0.5,0.3c-0.7,0.4-1.4,0.7-2.1,0.9l-0.5,0.1L19.4,32h-2.8l-1.1-3.6L15,28.3c-0.7-0.3-1.4-0.6-2.1-0.9l-0.5-0.3l-3.3,1.8l-2-2l1.8-3.3l-0.3-0.5c-0.4-0.7-0.7-1.4-0.9-2.1l-0.1-0.5L4,19.4v-2.8l3.4-1l0.2-0.5c0.2-0.8,0.5-1.5,0.9-2.2l0.3-0.5L7.1,9.1l2-2l3.2,1.8l0.5-0.3c0.7-0.4,1.4-0.7,2.2-0.9l0.5-0.2L16.6,4h2.8l1.1,3.5L21,7.7c0.7,0.2,1.4,0.5,2.1,0.9l0.5,0.3l3.3-1.8l2,2l-1.8,3.3l0.3,0.5c0.4,0.7,0.7,1.4,0.9,2.1l0.1,0.5l3.6,1.1V19.4z"></path>
-                                    <path class="clr-i-outline--badged clr-i-outline-path-1--badged" d="M11.1,18c0,3.9,3.1,7,7,7c3.9,0,7-3.1,7-7s-3.1-7-7-7C14.2,11,11.1,14.1,11.1,18z M23.1,18c0,2.8-2.2,5-5,5c-2.8,0-5-2.2-5-5s2.2-5,5-5C20.9,13,23.1,15.2,23.1,18z" style="display:none"></path>
-                                    <path class="clr-i-outline--badged clr-i-outline-path-2--badged" d="M32.8,14.7L30,13.8l-0.1-0.3c-0.8,0-1.6-0.2-2.4-0.4c0.3,0.6,0.6,1.3,0.8,1.9l0.1,0.5l3.6,1.1v2.8l-3.6,1.1L28.3,21c-0.3,0.7-0.6,1.4-0.9,2.1l-0.3,0.5l1.8,3.3l-2,2l-3.3-1.8l-0.5,0.3c-0.7,0.4-1.4,0.7-2.1,0.9l-0.5,0.1L19.4,32h-2.8l-1.1-3.6L15,28.3c-0.7-0.3-1.4-0.6-2.1-0.9l-0.5-0.3l-3.3,1.8l-2-2l1.8-3.3l-0.3-0.5c-0.4-0.7-0.7-1.4-0.9-2.1l-0.1-0.5L4,19.4v-2.8l3.4-1l0.2-0.5c0.2-0.8,0.5-1.5,0.9-2.2l0.3-0.5L7.1,9.1l2-2l3.2,1.8l0.5-0.3c0.7-0.4,1.4-0.7,2.2-0.9l0.5-0.2L16.6,4h2.8l1.1,3.5L21,7.7c0.7,0.2,1.3,0.5,1.9,0.8c-0.3-0.8-0.4-1.6-0.4-2.5l-0.4-0.2l-0.9-2.8C21,2.5,20.4,2,19.7,2h-3.4c-0.7,0-1.3,0.5-1.4,1.2L14,6c-0.6,0.1-1.1,0.3-1.6,0.6L9.8,5.2C9.2,4.9,8.4,5,7.9,5.5L5.5,7.9C5,8.4,4.9,9.2,5.2,9.8l1.3,2.5c-0.2,0.5-0.4,1.1-0.6,1.6l-2.8,0.9C2.5,15,2,15.6,2,16.3v3.4c0,0.7,0.5,1.3,1.2,1.5L6,22.1l0.6,1.5l-1.4,2.6c-0.3,0.6-0.2,1.4,0.3,1.9l2.4,2.4c0.5,0.5,1.3,0.6,1.9,0.3l2.6-1.4l1.5,0.6l0.9,2.9c0.2,0.6,0.8,1.1,1.5,1.1h3.4c0.7,0,1.3-0.5,1.5-1.1l0.9-2.9l1.5-0.6l2.6,1.4c0.6,0.3,1.4,0.2,1.9-0.3l2.4-2.4c0.5-0.5,0.6-1.3,0.3-1.9l-1.4-2.6l0.6-1.5l2.9-0.9c0.6-0.2,1.1-0.8,1.1-1.5v-3.4C34,15.6,33.5,14.9,32.8,14.7z" style="display:none"></path>
-                                    <path class="clr-i-outline--alerted clr-i-outline-path-1--alerted" d="M33.7,15.4h-5.3v0.1l3.6,1.1v2.8l-3.6,1.1L28.3,21c-0.3,0.7-0.6,1.4-0.9,2.1l-0.3,0.5l1.8,3.3l-2,2l-3.3-1.8l-0.5,0.3c-0.7,0.4-1.4,0.7-2.1,0.9l-0.5,0.1L19.4,32h-2.8l-1.1-3.6L15,28.3c-0.7-0.3-1.4-0.6-2.1-0.9l-0.5-0.3l-3.3,1.8l-2-2l1.8-3.3l-0.3-0.5c-0.4-0.7-0.7-1.4-0.9-2.1l-0.1-0.5L4,19.4v-2.8l3.4-1l0.2-0.5c0.2-0.8,0.5-1.5,0.9-2.2l0.3-0.5L7.1,9.1l2-2l3.2,1.8l0.5-0.3c0.7-0.4,1.4-0.7,2.2-0.9l0.5-0.2L16.6,4h2.8l1.1,3.4l1.4-2.3l-0.6-2C21,2.4,20.4,2,19.7,2h-3.4c-0.7,0-1.3,0.5-1.4,1.2L14,6c-0.6,0.1-1.1,0.3-1.6,0.6L9.8,5.2C9.2,4.9,8.4,5,7.9,5.5L5.5,7.9C5,8.4,4.9,9.2,5.2,9.8l1.3,2.5c-0.2,0.5-0.4,1.1-0.6,1.6l-2.8,0.9C2.5,15,2,15.6,2,16.3v3.4c0,0.7,0.5,1.3,1.2,1.5L6,22.1l0.6,1.5l-1.4,2.6c-0.3,0.6-0.2,1.4,0.3,1.9l2.4,2.4c0.5,0.5,1.3,0.6,1.9,0.3l2.6-1.4l1.5,0.6l0.9,2.9c0.2,0.6,0.8,1.1,1.5,1.1h3.4c0.7,0,1.3-0.5,1.5-1.1l0.9-2.9l1.5-0.6l2.6,1.4c0.6,0.3,1.4,0.2,1.9-0.3l2.4-2.4c0.5-0.5,0.6-1.3,0.3-1.9l-1.4-2.6l0.6-1.5l2.9-0.9c0.6-0.2,1.1-0.8,1.1-1.5v-3.4C34,16,33.9,15.7,33.7,15.4z" style="display:none"></path>
-                                    <path class="clr-i-outline--alerted clr-i-outline-path-2--alerted" d="M18.1,23c-2.8,0-5-2.2-5-5s2.2-5,5-5c0.2,0,0.5,0,0.7,0.1c-0.2-0.6-0.3-1.3-0.2-2h-0.5c-3.9,0-7,3.1-7,7c0,3.9,3.1,7,7,7c3.9,0,7-3.1,7-7c0-0.9-0.2-1.8-0.5-2.6h-2.2c0.5,0.8,0.7,1.6,0.7,2.5C23.1,20.8,20.9,23,18.1,23z" style="display:none"></path>
-                                    <path class="clr-i-outline--alerted clr-i-outline-path-3--alerted clr-i-alert" d="M26.9,1.1L21.1,11c-0.4,0.6-0.2,1.4,0.3,1.8c0.2,0.2,0.5,0.2,0.8,0.2h11.5c0.7,0,1.3-0.5,1.3-1.2c0-0.3-0.1-0.5-0.2-0.8l-5.7-9.9c-0.4-0.6-1.1-0.8-1.8-0.5C27.1,0.8,27,1,26.9,1.1z" style="display:none"></path>
-                                    <path class="clr-i-solid clr-i-solid-path-1" d="M32.57,15.72l-3.35-1a11.65,11.65,0,0,0-.95-2.33l1.64-3.07a.61.61,0,0,0-.11-.72L27.41,6.2a.61.61,0,0,0-.72-.11L23.64,7.72a11.62,11.62,0,0,0-2.36-1l-1-3.31A.61.61,0,0,0,19.69,3H16.31a.61.61,0,0,0-.58.43l-1,3.3a11.63,11.63,0,0,0-2.38,1l-3-1.62a.61.61,0,0,0-.72.11L6.2,8.59a.61.61,0,0,0-.11.72l1.62,3a11.63,11.63,0,0,0-1,2.37l-3.31,1a.61.61,0,0,0-.43.58v3.38a.61.61,0,0,0,.43.58l3.33,1a11.62,11.62,0,0,0,1,2.33L6.09,26.69a.61.61,0,0,0,.11.72L8.59,29.8a.61.61,0,0,0,.72.11l3.09-1.65a11.65,11.65,0,0,0,2.3.94l1,3.37a.61.61,0,0,0,.58.43h3.38a.61.61,0,0,0,.58-.43l1-3.38a11.63,11.63,0,0,0,2.28-.94l3.11,1.66a.61.61,0,0,0,.72-.11l2.39-2.39a.61.61,0,0,0,.11-.72l-1.66-3.1a11.63,11.63,0,0,0,.95-2.29l3.37-1a.61.61,0,0,0,.43-.58V16.31A.61.61,0,0,0,32.57,15.72ZM18,23.5A5.5,5.5,0,1,1,23.5,18,5.5,5.5,0,0,1,18,23.5Z" style="display:none"></path>
-                                    <path class="clr-i-solid--badged clr-i-solid-path-1--badged" d="M32.57,15.72l-3.35-1a12.12,12.12,0,0,0-.47-1.32,7.49,7.49,0,0,1-6.14-6.16,11.82,11.82,0,0,0-1.33-.48l-1-3.31A.61.61,0,0,0,19.69,3H16.31a.61.61,0,0,0-.58.43l-1,3.3a11.63,11.63,0,0,0-2.38,1l-3-1.62a.61.61,0,0,0-.72.11L6.2,8.59a.61.61,0,0,0-.11.72l1.62,3a11.63,11.63,0,0,0-1,2.37l-3.31,1a.61.61,0,0,0-.43.58v3.38a.61.61,0,0,0,.43.58l3.33,1a11.62,11.62,0,0,0,1,2.33L6.09,26.69a.61.61,0,0,0,.11.72L8.59,29.8a.61.61,0,0,0,.72.11l3.09-1.65a11.65,11.65,0,0,0,2.3.94l1,3.37a.61.61,0,0,0,.58.43h3.38a.61.61,0,0,0,.58-.43l1-3.38a11.63,11.63,0,0,0,2.28-.94l3.11,1.66a.61.61,0,0,0,.72-.11l2.39-2.39a.61.61,0,0,0,.11-.72l-1.66-3.1a11.63,11.63,0,0,0,.95-2.29l3.37-1a.61.61,0,0,0,.43-.58V16.31A.61.61,0,0,0,32.57,15.72ZM18,23.5A5.5,5.5,0,1,1,23.5,18,5.5,5.5,0,0,1,18,23.5Z" style="display:none"></path>
-                                    <path class="clr-i-solid--alerted clr-i-solid-path-1--alerted" d="M32.57,15.72,31.5,15.4H22.85A5.5,5.5,0,1,1,18,12.5a5.53,5.53,0,0,1,.65,0A3.68,3.68,0,0,1,19,9.89l2.09-3.62-.86-2.83A.61.61,0,0,0,19.69,3H16.31a.61.61,0,0,0-.58.43l-1,3.3a11.63,11.63,0,0,0-2.38,1l-3-1.62a.61.61,0,0,0-.72.11L6.2,8.59a.61.61,0,0,0-.11.72l1.62,3a11.63,11.63,0,0,0-1,2.37l-3.31,1a.61.61,0,0,0-.43.58v3.38a.61.61,0,0,0,.43.58l3.33,1a11.62,11.62,0,0,0,1,2.33L6.09,26.69a.61.61,0,0,0,.11.72L8.59,29.8a.61.61,0,0,0,.72.11l3.09-1.65a11.65,11.65,0,0,0,2.3.94l1,3.37a.61.61,0,0,0,.58.43h3.38a.61.61,0,0,0,.58-.43l1-3.38a11.63,11.63,0,0,0,2.28-.94l3.11,1.66a.61.61,0,0,0,.72-.11l2.39-2.39a.61.61,0,0,0,.11-.72l-1.66-3.1a11.63,11.63,0,0,0,.95-2.29l3.37-1a.61.61,0,0,0,.43-.58V16.31A.61.61,0,0,0,32.57,15.72Z" style="display:none"></path><path class="clr-i-solid--alerted clr-i-solid-path-2--alerted clr-i-alert" d="M26.85,1.14,21.13,11A1.28,1.28,0,0,0,22.23,13H33.68A1.28,1.28,0,0,0,34.78,11L29.06,1.14A1.28,1.28,0,0,0,26.85,1.14Z" style="display:none"></path><circle class="clr-i-outline--badged clr-i-outline-path-3--badged clr-i-badge" cx="30" cy="6" r="5" style="display:none"></circle>
-                                    <circle class="clr-i-solid--badged clr-i-solid-path-2--badged clr-i-badge" cx="30" cy="6" r="5" style="display:none"></circle>
-                                </svg>
-                                <span>تنظیمات صفحه</span>
-                            </div>
-                            <span class="chevron text-gray-400 text-sm">▼</span>
-                        </div>
-                        <ul class="dropdown-menu hidden mr-6 mt-1 space-y-1">
-                        <li><a href="{{ route('story.create') }}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">ایجاد استوری جدید</a></li>
-                        <li><a href="{{ route('story.list') }}" class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">لیست استوری ها </a></li>
-                        </ul>
-                    </div>
-                    @endcan
-                    <!-- <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 transition-all">
-                        <span class="w-5 text-center">⚙️</span>
-                        <span>تنظیمات</span>
-                    </a> -->
+                            <span class="text-sm">پروفایل</span>
+
+                            @if(Route::is('user.profile'))
+                                <span class="mr-auto size-2 rounded-full bg-[#504591]"></span>
+                            @endif
+                        </a>
+
+                    @endif
+
+                    <a href="" class="flex items-center gap-3 px-4 py-3.5rounded-2xl transition-all {{ Route::is('aboutUs.clientList')? 'bg-orange-50 text-[#342d64] font-bold': 'text-[#142033] hover:bg-slate-50' }}">
+
+                        <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 11v5m0-8h.01" />
+                        </svg>
+
+                        <span class="text-sm">درباره ما</span>
+
+                        @if(Route::is('aboutUs.clientList'))
+                            <span class="mr-auto size-2 rounded-full bg-[#504591]"></span>
+                        @endif
+                    </a>
+
+                    <a href="" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all {{ Route::is('contactUs.create')? 'bg-orange-50 text-[#342d64] font-bold': 'text-[#142033] hover:bg-slate-50' }}">
+
+                        <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <rect x="3" y="5" width="18" height="14" rx="3" />
+                            <path d="m3 7 9 6 9-6" />
+                        </svg>
+
+                        <span class="text-sm">ارتباط با ما</span>
+
+                        @if(Route::is('contactUs.create'))
+                            <span class="mr-auto size-2 rounded-full bg-[#342d64]"></span>
+                        @endif
+                    </a>
+
+
+                    @if(Auth::check())
+
                     @endif
                 </nav>
+
+
+                {{-- بخش حساب کاربری --}}
+                <div class="mt-9">
+
+
+                    @if(Auth::check())
+                        <div class="px-4 py-2 lg:p-4 rounded-2xl bg-[#F5F7FA]">
+                            <div class="flex flex-col gap-1">
+                                <a href="" class="px-3 py-2.5 rounded-xl text-sm text-rose-500
+                                                    hover:bg-white transition-colors">
+                                    خروج از حساب کاربری
+                                </a>
+                            </div>
+                        </div>
+                    @else
+
+                        <a href="{{route('login')}}" class="flex items-center justify-center gap-2 w-full py-3.5 rounded-2xl bg-[#142033] text-white hover:bg-[#504591] transition-all">
+
+                            <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <circle cx="12" cy="8" r="4" />
+                                <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
+                            </svg>
+
+                            <span class="text-sm font-bold">
+                                ورود | ثبت نام
+                            </span>
+
+                        </a>
+
+                    @endif
+
+                </div>
+
             </div>
+
+        </div>
+    </div>
+
+
+
+
+
+
+
+    <header dir="rtl" class="sticky top-0 z-[1000] w-full backdrop-blur-xl border-b border-slate-100">
+
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+
+            <div class="w-full min-h-[78px] flex items-center justify-between md:gap-4">
+
+                {{-- سمت راست: لوگو و منو --}}
+                <div class="max-md:w-2/3 flex items-center gap-3 lg:gap-9 shrink-0 ">
+
+                    {{-- همبرگر موبایل --}}
+                    <div class="max-md:w-1/2 lg:hidden">
+
+                        <button type="button" onclick="menu('open')" id="menuBlockliet" aria-label="باز کردن منو" class="size-10 rounded-xl flex flex-col
+                               items-center justify-center gap-[5px]
+                               border border-slate-200
+                               hover:border-[#564c97] hover:bg-orange-50
+                               transition-all duration-200">
+                            <span class="w-[19px] h-[2px] rounded-full bg-[#142033]
+                                     transition-all duration-300"></span>
+                            <span class="w-[19px] h-[2px] rounded-full bg-[#142033]
+                                     transition-all duration-300"></span>
+                            <span class="w-[19px] h-[2px] rounded-full bg-[#142033]
+                                     transition-all duration-300"></span>
+                        </button>
+                    </div>
+
+                    <!-- {{-- <a href="{{ route('home') }}" class="flex lg:hidden items-center shrink-0">
+                    <img src="{{ asset('logo/rinso.png') }}" alt="رینسو"
+                        class="w-[105px] sm:w-[120px] max-h-[55px] object-contain">
+                </a> --}} -->
+
+                    <a href="{{ route('home') }}" class="flex items-center shrink-0 max-md:w-1/2 max-md:justify-center">
+                        <img src="{{ asset('assets/image/logo.webp') }}" alt="رینسو"
+                            class="w-[105px] sm:w-[120px] max-h-[55px] object-contain">
+                    </a>
+
+                    {{-- منوی دسکتاپ --}}
+
+                </div>
+
+
+                {{-- وسط: جستجوی دسکتاپ --}}
+
+
+
+                {{-- سمت چپ: حساب کاربری و جستجوی موبایل --}}
+                <div class="flex items-center gap-2 shrink-0 max-md:w-1/3 max-md:justify-end">
+
+                    {{-- جستجوی موبایل --}}
+                    <!-- <button type="button" onclick="searchPopup('open')" aria-label="جستجو"
+                    class="md:hidden size-10 rounded-xl flex items-center
+                        justify-center bg-slate-50 border border-slate-100
+                        hover:border-orange-200 hover:bg-orange-50
+                        transition-all duration-200">
+
+                    <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="#142033" stroke-width="1.8"
+                        stroke-linecap="round">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m16 16 4 4" />
+                    </svg>
+
+                </button> -->
+
+
+                    @if (Auth::check())
+
+                        {{-- پروفایل کاربر --}}
+                        <div class="relative group">
+
+                            <button type="button" class="flex items-center gap-2 p-1.5
+                                    rounded-xl border border-transparent
+                                    hover:border-slate-200 hover:bg-slate-50
+                                    transition-all duration-200">
+
+                                @if (!Auth::user()->main_image)
+                                    <img src="{{ asset('assets/img/user.png') }}" class="size-9 rounded-xl object-cover"
+                                        alt="پروفایل">
+                                @else
+                                    <img src="{{ asset('storage/' . Auth::user()->main_image) }}"
+                                        class="size-9 rounded-xl object-cover" alt="پروفایل">
+                                @endif
+
+                                <div class="hidden sm:block text-right">
+                                    <span class="block text-xs font-bold text-[#142033]">
+                                        {{ Auth::user()->name }}
+                                        {{ Auth::user()?->family }}
+                                    </span>
+                                    <span class="block text-[10px] text-slate-400 mt-1">
+                                        حساب کاربری من
+                                    </span>
+                                </div>
+
+                                <svg viewBox="0 0 24 24" class="hidden sm:block size-4 text-slate-400
+                                        transition-transform duration-200
+                                        group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="m7 10 5 5 5-5" />
+                                </svg>
+
+                            </button>
+
+
+                            {{-- منوی کشویی پروفایل --}}
+                            <div class="invisible opacity-0 translate-y-2
+                                pointer-events-none
+                                group-hover:visible group-hover:opacity-100
+                                group-hover:translate-y-0 group-hover:pointer-events-auto
+                                group-focus-within:visible
+                                group-focus-within:opacity-100
+                                group-focus-within:translate-y-0
+                                group-focus-within:pointer-events-auto
+                                transition-all duration-200
+                                absolute left-0 top-full pt-3
+                                w-[250px] z-50">
+
+                                <div class="bg-white rounded-2xl
+                                    border border-slate-100
+                                    shadow-[0_15px_45px_rgba(20,32,51,0.12)]
+                                    p-3">
+
+                                    <div class="px-3 py-3 border-b border-slate-100">
+                                        <p class="text-sm font-bold text-[#142033]">
+
+                                            {{ Auth::user()->name || Auth::user()->family ? Auth::user()?->name . ' ' . Auth::user()?->family : Auth::user()->phoneNumber }}
+
+                                        </p>
+                                        <p class="text-xs text-slate-400 mt-1">
+                                            خوش آمدی!
+                                        </p>
+                                    </div>
+
+                                    <a href="" class="flex items-center gap-3 p-3 mt-2
+                                            rounded-xl text-sm
+                                            hover:bg-orange-50 hover:text-[#FF9018]
+                                            transition-colors">
+                                        پروفایل من
+                                    </a>
+                                    <a href="" class="flex items-center gap-3 p-3 mt-2
+                                            rounded-xl text-sm
+                                            hover:bg-orange-50 hover:text-[#FF9018]
+                                            transition-colors">
+                                        داشبورد
+                                    </a>
+
+                                    <div class="border-t border-slate-100 mt-2 pt-2">
+                                        <a href="{{ route('user.logout') }}" class="block p-3 rounded-xl text-sm
+                                                text-rose-500 hover:bg-rose-50
+                                                transition-colors">
+                                            خروج از حساب کاربری
+                                        </a>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    @else
+                        {{-- ورود و ثبت نام --}}
+                        <a href="{{ route('login') }}"
+                            class="size-10 focus:bg-slate-300 rounded-lg flex justify-center items-center gap-2 transition-colors">
+                            <!-- <svg viewBox="0 0 24 24" class="size-5"
+                            fill="none" stroke="currentColor" stroke-width="1.8">
+                            <circle cx="12" cy="8" r="4" />
+                            <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
+                        </svg> -->
+
+                            <!-- <span class="text-sm font-bold">
+                            ورود | ثبت نام
+                        </span> -->
+                            <svg class="lg:size-8 size-7 text-[#94A3B8]" aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-width="1.5"
+                                    d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0a8.949 8.949 0 0 0 4.951-1.488A3.987 3.987 0 0 0 13 16h-2a3.987 3.987 0 0 0-3.951 3.512A8.948 8.948 0 0 0 12 21Zm3-11a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                            </svg>
+                        </a>
+
+                    @endif
+
+                </div>
+
+            </div>
+        </div>
+
+
+        {{-- پاپ آپ جستجوی موبایل؛ شناسه‌ها و توابع حفظ شده‌اند --}}
+
+
+
     </header>
     <script>
-        let blackpage=document.getElementById('blackpage')
-        let sidebar=document.getElementById('sidebar')
-        function menu(dor){
-            if(dor=='open'){
+        let blackpage = document.getElementById('blackpage')
+        let sidebar = document.getElementById('sidebar')
+        function menu(dor) {
+            if (dor == 'open') {
                 blackpage.classList.remove('invisible')
                 blackpage.classList.remove('opacity-0')
-                sidebar.classList.remove('translate-x-full')
-                sidebar.classList.add('translate-x-0')
+                sidebar.classList.remove('translate-x-300')
+                sidebar.classList.add('translate-x-')
             }
-            if(dor=="close"){
+            if (dor == "close") {
                 blackpage.classList.add('invisible')
                 blackpage.classList.add('opacity-0')
                 sidebar.classList.remove('translate-x-0')
-                sidebar.classList.add('translate-x-full')
+                sidebar.classList.add('translate-x-300')
             }
         }
         // منوی کشویی پروفایل
