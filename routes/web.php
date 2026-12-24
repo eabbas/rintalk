@@ -13,6 +13,7 @@ use App\Http\Controllers\CourseController;
 use App\Http\Controllers\GeneralcourseController;
 use App\Http\Controllers\CourseMediaController;
 use App\Http\Controllers\CourseStepsController;
+use App\Http\Controllers\PartCourseStepController;
 //chapter
 use App\Http\Controllers\ChapterController;
 use App\Http\Controllers\ChapterAtachmentController;
@@ -156,7 +157,18 @@ Route::group([
     Route::get('/singleGeneralCourse', 'singleGeneralCourse')->name('singleGeneralCourse')->withoutMiddleware([UserMiddleware::class]);
 
 });
-
+Route::group([
+    'prefix'=>'corseStepPart',
+    'controller' => PartCourseStepController::class,
+    "middleware"=> [UserMiddleware::class],
+    'as'=>'corseStepPart.'
+] , function(){
+    Route::get('/create/{id}' , 'create')->name('create');
+    Route::post('/store' , 'store')->name('store');
+    Route::get('/list/{part}' , 'index')->name('list');
+    Route::get('/edit/{part}' , 'edit')->name('edit');
+    Route::post('/update' , 'update')->name('update');
+});
 
 ///CourseAtachment
 
