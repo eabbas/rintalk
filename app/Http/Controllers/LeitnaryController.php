@@ -45,7 +45,7 @@ class LeitnaryController extends Controller
             ];
         }
     }
-    return view("admin.leitnary.userLeitnar" , ['words'=>$words , 'today'=>$varta]);
+    return view("admin.leitnary.userLeitnar" , ['words'=>$words , 'today'=>$varta , 'userLeitnary'=>$userLeitnary]);
     }
     public function getWords(Request $request){
         // return response()->json($request->all());
