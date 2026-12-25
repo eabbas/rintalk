@@ -192,7 +192,7 @@
 
 
 
-    <header dir="rtl" class="sticky top-0 z-[1000] w-full backdrop-blur-xl border-b border-slate-100">
+    <header dir="rtl" class="sticky top-0 z-[1000] w-full bg-white/95 backdrop-blur-xl border-b border-slate-100">
 
         <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
 
@@ -207,7 +207,7 @@
                         <button type="button" onclick="menu('open')" id="menuBlockliet" aria-label="باز کردن منو" class="size-10 rounded-xl flex flex-col
                                items-center justify-center gap-[5px]
                                border border-slate-200
-                               hover:border-[#564c97] hover:bg-orange-50
+                               hover:bg-[#f8f8f8]
                                transition-all duration-200">
                             <span class="w-[19px] h-[2px] rounded-full bg-[#142033]
                                      transition-all duration-300"></span>
@@ -266,12 +266,13 @@
                                     hover:border-slate-200 hover:bg-slate-50
                                     transition-all duration-200">
 
-                                <svg class="lg:size-8 size-7 text-[#342d64] group-hover:text-[#7064ba] transition-all duration-300" aria-hidden="true"
-                                    xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                                        stroke-width="1.5"
-                                        d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0a8.949 8.949 0 0 0 4.951-1.488A3.987 3.987 0 0 0 13 16h-2a3.987 3.987 0 0 0-3.951 3.512A8.948 8.948 0 0 0 12 21Zm3-11a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                                </svg>
+                            <svg viewBox="0 0 24 24"
+                                class="hidden sm:block size-4 text-slate-400
+                                    transition-transform duration-200
+                                    group-hover:rotate-180"
+                                fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="m7 10 5 5 5-5" />
+                            </svg>
 
                                 <div class="hidden sm:block text-right">
                                     <span class="block text-xs font-bold text-[#142033]">
@@ -283,11 +284,13 @@
                                     </span>
                                 </div>
 
-                                <svg viewBox="0 0 24 24" class="hidden sm:block size-4 text-[#342d64]
-                                        transition-transform duration-200
-                                        group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="1.8">
-                                    <path d="m7 10 5 5 5-5" />
-                                </svg>
+                            <svg viewBox="0 0 24 24"
+                                class="hidden sm:block size-4 text-slate-400
+                                    transition-transform duration-200
+                                    group-hover:rotate-180"
+                                fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="m7 10 5 5 5-5" />
+                            </svg>
 
                             </button>
 
@@ -349,7 +352,7 @@
                     @else
                         {{-- ورود و ثبت نام --}}
                         <a href="{{ route('login') }}"
-                            class="size-10 focus:bg-slate-300 rounded-lg flex justify-center items-center gap-2 transition-colors group">
+                            class="size-10 bg-slate-50 focus:bg-slate-300 rounded-lg flex justify-center items-center gap-2 transition-colors">
                             <!-- <svg viewBox="0 0 24 24" class="size-5"
                             fill="none" stroke="currentColor" stroke-width="1.8">
                             <circle cx="12" cy="8" r="4" />
@@ -359,12 +362,9 @@
                             <!-- <span class="text-sm font-bold">
                             ورود | ثبت نام
                         </span> -->
-                            <svg class="lg:size-8 size-7 text-[#342d64] group-hover:text-[#7064ba] transition-all duration-300" aria-hidden="true"
-                                xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                                    stroke-width="1.5"
-                                    d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0a8.949 8.949 0 0 0 4.951-1.488A3.987 3.987 0 0 0 13 16h-2a3.987 3.987 0 0 0-3.951 3.512A8.948 8.948 0 0 0 12 21Zm3-11a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                            </svg>
+                        <svg class="lg:size-8 size-7 text-[#94A3B8]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0a8.949 8.949 0 0 0 4.951-1.488A3.987 3.987 0 0 0 13 16h-2a3.987 3.987 0 0 0-3.951 3.512A8.948 8.948 0 0 0 12 21Zm3-11a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+                        </svg>
                         </a>
 
                     @endif
