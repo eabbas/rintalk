@@ -114,49 +114,49 @@
     @endphp
     <section class="w-11/12 flex items-center mt-7 gap-1 flex-row-reverse justify-center" id="box-leitnary">
         <div class="borderbox flex flex-col items-center min-w-[50px] max-w-[50px] gap-1 box_shado4 rounded-2xl bg-white border-[#f6911e] cursor-pointer relative hover:scale-110 transtion-all duration-300" onclick="boxWordes(1)" >
-            <span class="text-lg text-center font-bold text-[#fb5302]">1</span>
+            <span class="text-lg text-center font-bold text-[#fb5302]"> @php $i=0; foreach($userLeitnary as $leitnary){ if($leitnary->step==1){ $i++; } } @endphp {{$i}} </span>
             <img src="{{asset('storage/hossein/ad7612b6-6ce0-4d38-b694-45c56696b2cf (2) (1).webp')}}" alt="" >
             <span class="text-[#8f95a5] text-center text-[.85rem]">استاد</span>
             <span class="text-center font-bold text-[#fb5302]">1</span>
             <div class="@if(in_array(1,$beforeday)) absolute @else hidden @endif w-2 h-2 rounded-full bg-red-600 -top-1.5 -left-1"></div>
         </div>
         <div class="borderbox flex flex-col items-center min-w-[50px] max-w-[50px] gap-1 box_shado4 rounded-2xl bg-white border-[#f6911e] cursor-pointer relative hover:scale-110 transtion-all duration-300" onclick="boxWordes(2)" @if(2>$step) @endif>
-            <span class="text-lg text-center font-bold text-[#fb5302]">2</span>
+            <span class="text-lg text-center font-bold text-[#fb5302]">@php $i=0; foreach($userLeitnary as $leitnary){ if($leitnary->step==2){ $i++; } } @endphp {{$i}}</span>
             <img src="{{asset('storage/hossein/b9676c60-fca2-480f-abb6-6d590b1efbe9 (2) (1).webp')}}" alt="">
             <span class="text-[#8f95a5] text-center text-[.85rem] text-nowrap">رشد</span>
             <span class="text-center font-bold text-[#fb5302]">2</span>
             <div class="@if(in_array(2,$beforeday)) absolute @else hidden @endif w-2 h-2 rounded-full bg-[#fb5302] -top-1.5 -left-1"></div>
         </div>
         <div class="borderbox flex flex-col items-center min-w-[49px] max-w-[49px] gap-1 box_shado4 rounded-2xl bg-white border-[#f6911e] cursor-pointer relative hover:scale-110 transtion-all duration-300" onclick="boxWordes(3)" >
-            <span class="text-lg text-center font-bold text-[#5bd64e]">3</span>
+            <span class="text-lg text-center font-bold text-[#5bd64e]">@php $i=0; foreach($userLeitnary as $leitnary){ if($leitnary->step==3){ $i++; } } @endphp {{$i}}</span>
             <img src="{{asset('storage/hossein/1eb5f1d8-a1c8-4000-93c4-f4926daf0820 (2) (1).webp')}}" alt="">
             <span class="text-[#8f95a5] text-center text-[.85rem]">رشد</span>
             <span class="text-center font-bold text-[#5bd64e]">4</span>
             <div class="@if(in_array(3,$beforeday)) absolute @else hidden @endif w-2 h-2 rounded-full bg-[#5bd64e] -top-1.5 -left-1"></div>
         </div>
         <div class="borderbox flex flex-col items-center min-w-[49px] max-w-[49px] gap-1 box_shado4 rounded-2xl bg-white border-[#f6911e] cursor-pointer relative hover:scale-110 transtion-all duration-300" onclick="boxWordes(4)">
-            <span class="text-lg text-center font-bold text-[#0296fe]">4</span>
+            <span class="text-lg text-center font-bold text-[#0296fe]">@php $i=0; foreach($userLeitnary as $leitnary){ if($leitnary->step==4){ $i++; } } @endphp {{$i}}</span>
             <img src="{{asset('storage/hossein/c2c34bcf-c5c2-4e0c-84de-a1885fb36775 (2) (1).webp')}}" alt="">
             <span class="text-[#8f95a5] text-center text-[.85rem]">تثبیت</span>
             <span class="text-center font-bold text-[#0296fe]">8</span>
             <div class="@if(in_array(4,$beforeday)) absolute @else hidden @endif w-2 h-2 rounded-full bg-[#0296fe] -top-1.5 -left-1"></div>
         </div>
         <div class="borderbox flex flex-col items-center min-w-[48px] max-w-[48px] gap-1 box_shado4 rounded-2xl bg-white border-[#f6911e] cursor-pointer relative hover:scale-110 transtion-all duration-300" onclick="boxWordes(5)">
-            <span class="text-lg text-center font-bold text-[#0296fe]">5</span>
+            <span class="text-lg text-center font-bold text-[#0296fe]">@php $i=0; foreach($userLeitnary as $leitnary){ if($leitnary->step==5){ $i++; } } @endphp {{$i}}</span>
             <img src="{{asset('storage/hossein/47b6f6fd-6783-4781-960d-3f856e5bfc27 (2) (1).webp')}}" alt="">
             <span class="text-[#8f95a5] text-center text-[.85rem]">تمرین</span>
             <span class="text-center font-bold text-[#0296fe]">16</span>
             <div class="@if(in_array(5,$beforeday)) absolute @else hidden @endif w-2 h-2 rounded-full bg-[#0296fe] -top-1.5 -left-1"></div>
         </div>
         <div class="borderbox flex flex-col items-center min-w-[46px] max-w-[46px] gap-1 box_shado4 rounded-2xl bg-white border-[#f6911e] cursor-pointer relative hover:scale-110 transtion-all duration-300" onclick="boxWordes(6)">
-            <span class="text-lg text-center font-bold text-[#5c27e4]">6</span>
+            <span class="text-lg text-center font-bold text-[#5c27e4]">@php $i=0; foreach($userLeitnary as $leitnary){ if($leitnary->step==6){ $i++; } } @endphp {{$i}}</span>
             <img src="{{asset('storage/hossein/13555134-fd82-4e94-92eb-7dd04ce35271 (2) (1).webp')}}" alt="">
             <span class="text-[#8f95a5] text-center text-[.9rem]">اشنا </span>
             <span class="text-center font-bold text-[#5c27e4]">32</span>
             <div class="@if(in_array(6,$beforeday)) absolute @else hidden @endif w-2 h-2 rounded-full bg-[#5c27e4] -top-1.5 -left-1"></div>
         </div>
         <div class="borderbox flex flex-col items-center min-w-[49px] max-w-[49px] gap-1 box_shado4 rounded-2xl bg-white border-[#f6911e] cursor-pointer relative hover:scale-110 transtion-all duration-300" onclick="boxWordes(7)">
-            <span class="text-lg text-center font-bold">7</span>
+            <span class="text-lg text-center font-bold">@php $i=0; foreach($userLeitnary as $leitnary){ if($leitnary->step==7){ $i++; } } @endphp {{$i}}</span>
             <img src="{{asset('storage/hossein/64f5c2ec-a59a-4b68-8c70-fc4d3357362f (2) (1).webp')}}" alt="">
             <span class="text-[#8f95a5] text-center text-[.85rem]">جدید</span>
             <span class="text-center font-bold">64</span>
