@@ -1,13 +1,9 @@
-<!doctype html>
-<html lang="fa" dir="rtl">
-
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}" type="text/css">
-    <title>ثبت نام | رین تاک</title>
-    <script src="{{ asset('assets/jquery.js') }}"></script>
-    <script src="{{ asset('assets/tailwind.js') }}"></script>
+@extends('welcome')
+@section('title')
+ثبت نام | رین تاک
+@endsection
+@section('content')
+</head>
     <style>
         input:focus {
             border-color: #8b5cf6 !important;
@@ -84,13 +80,12 @@
             fill: #8b5cf6 !important;
         }
     </style>
-</head>
 
-<body class="bg-gradient-to-br from-purple-50 to-white">
+<div class="bg-gradient-to-br from-purple-50 to-white">
     <div class="absolute -top-5 invisible opacity-0 right-1/2 translate-x-1/2 w-2/3 z-999999 transition-all duration-500 ease-in-out" id="message"></div>
     <div class="w-full h-dvh flex flex-col justify-start items-center md:flex-row-reverse">
         <!-- بخش راست با تم بنفش -->
-                <div class="flex justify-center max-sm:h-30 max-md:h-35 md:h-dvh bg-[#342d64] relative overflow-hidden w-full lg:w-1/2">
+                <div class="flex justify-center max-sm:h-30 max-md:h-35 md:h-dvh bg-[#342d64] relative overflow-hidden w-full rounded-t-xl lg:w-1/2">
             <!-- المان‌های تزئینی -->
             <div class="absolute inset-0 opacity-10">
                 <div class="absolute top-10 left-10 w-40 h-40 bg-white rounded-full blur-3xl"></div>
@@ -238,7 +233,7 @@
     </div>
 
     <!-- فوتر موبایل -->
-    <footer class="md:hidden">
+    <!-- <footer class="md:hidden">
         <div class="bg-[#443a83] w-full h-12 absolute bottom-0 flex flex-row gap-4 justify-center items-center text-white shadow-lg">
             <div class="flex items-center gap-2">
                 <span class="text-sm">آکادمی فائوس</span>
@@ -250,7 +245,7 @@
                 <b>09147794595</b>
             </a>
         </div>
-    </footer>
+    </footer> -->
 
     <!-- فوتر دسکتاپ -->
     <div class="hidden md:block fixed bottom-4 left-4">
@@ -447,6 +442,5 @@
         }
     </script>
     <script src="{{ asset('assets/rules.js') }}"></script>
-</body>
-
-</html>
+</div>
+@endsection

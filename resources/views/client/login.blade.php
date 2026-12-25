@@ -1,92 +1,85 @@
-<!doctype html>
-<html lang="fa" dir="rtl">
+@extends('welcome')
+@section('title')
+   ورود |  آموزش زبان
+@endsection
 
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
-    {{-- <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> --}}
-    <script src="{{ asset('assets/jquery.js') }}"></script>
-    <script src="{{asset('assets/tailwind.js')}}"></script>
+@section('content')
 
-    <title>ورود |  آموزش زبان</title>
-   <style>
-    input {
-        transition: all 0.3s ease;
-        color: #374151 !important;
-    }
-    input::placeholder {
-        color: #9ca3af !important; 
-        opacity: 1;
-    }
+<div class="bg-gradient-to-br from-purple-50 to-white">
+    <style>
+     input {
+         transition: all 0.3s ease;
+         color: #374151 !important;
+     }
+     input::placeholder {
+         color: #9ca3af !important; 
+         opacity: 1;
+     }
+     
+     /* حالت focus */
+     input:focus {
+         border-color: #8b5cf6 !important;
+         box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1) !important;
+         color: #8b5cf6 !important;
+         outline: none !important;
+     }
+     
     
-    /* حالت focus */
-    input:focus {
-        border-color: #8b5cf6 !important;
-        box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1) !important;
-        color: #8b5cf6 !important;
-        outline: none !important;
-    }
+     input:focus::placeholder {
+         color: #c4b5fd !important; 
+         opacity: 0.8;
+     }
+     
     
-   
-    input:focus::placeholder {
-        color: #c4b5fd !important; 
-        opacity: 0.8;
-    }
-    
-   
-    input:focus + span svg,
-    .group:focus-within span svg {
-        color: #8b5cf6 !important;
-    }
-    
-    input:-webkit-autofill,
-    input:-webkit-autofill:hover, 
-    input:-webkit-autofill:focus, 
-    input:-webkit-autofill:active {
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: #374151 !important;
-        transition: background-color 5000s ease-in-out 0s;
-        box-shadow: inset 0 0 20px 20px #f5f3ff !important;
-    }
-    
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-    
-    .animate-fadeIn {
-        animation: fadeIn 0.8s ease-out;
-    }
-    
-    .bg-purple-gradient {
-        background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 50%, #7c3aed 100%);
-    }
-    
-    .btn-purple {
-        background: linear-gradient(to left, #8b5cf6, #a78bfa);
-        transition: all 0.3s ease;
-    }
-    
-    .btn-purple:hover {
-        background: linear-gradient(to left, #7c3aed, #8b5cf6);
-        transform: translateY(-2px);
-        box-shadow: 0 10px 20px -5px rgba(139, 92, 246, 0.3);
-    }
-    
-    .footer-purple {
-        background: linear-gradient(to right, #8b5cf6, #a78bfa, #8b5cf6);
-    }
-</style>
-</head>
-
-<body class="bg-gradient-to-br from-purple-50 to-white">
+     input:focus + span svg,
+     .group:focus-within span svg {
+         color: #8b5cf6 !important;
+     }
+     
+     input:-webkit-autofill,
+     input:-webkit-autofill:hover, 
+     input:-webkit-autofill:focus, 
+     input:-webkit-autofill:active {
+         -webkit-background-clip: text;
+         -webkit-text-fill-color: #374151 !important;
+         transition: background-color 5000s ease-in-out 0s;
+         box-shadow: inset 0 0 20px 20px #f5f3ff !important;
+     }
+     
+     @keyframes fadeIn {
+         from { opacity: 0; transform: translateY(20px); }
+         to { opacity: 1; transform: translateY(0); }
+     }
+     
+     .animate-fadeIn {
+         animation: fadeIn 0.8s ease-out;
+     }
+     
+     .bg-purple-gradient {
+         background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 50%, #7c3aed 100%);
+     }
+     
+     .btn-purple {
+         background: linear-gradient(to left, #8b5cf6, #a78bfa);
+         transition: all 0.3s ease;
+     }
+     
+     .btn-purple:hover {
+         background: linear-gradient(to left, #7c3aed, #8b5cf6);
+         transform: translateY(-2px);
+         box-shadow: 0 10px 20px -5px rgba(139, 92, 246, 0.3);
+     }
+     
+     .footer-purple {
+         background: linear-gradient(to right, #8b5cf6, #a78bfa, #8b5cf6);
+     }
+ </style>
 
     <div class="absolute -top-5 invisible opacity-0 right-1/2 translate-x-1/2 w-2/3 z-999999 transition-all duration-500 ease-in-out" id="message"></div>
 
     <div class="w-full flex flex-col justify-start items-center md:flex-row-reverse">
     
-        <div class="flex justify-center max-sm:h-30 max-md:h-35 md:h-dvh bg-[#342d64] relative overflow-hidden w-full lg:w-1/2">
+        <div class="flex justify-center max-sm:h-30 max-md:h-35 md:h-dvh bg-[#342d64] relative overflow-hidden w-full rounded-t-xl lg:w-1/2">
            
             <div class="absolute inset-0 opacity-10">
                 <div class="absolute top-10 left-10 w-40 h-40 bg-white rounded-full blur-3xl"></div>
@@ -202,7 +195,7 @@
     </div>
     
     <!-- فوتر موبایل -->
-   <footer class="md:hidden">
+   <!-- <footer class="md:hidden">
         <div class="bg-[#443a83] w-full h-12 absolute bottom-0 flex flex-row gap-4 justify-center items-center text-white shadow-lg">
             <div class="flex items-center gap-2">
                 <span class="text-sm">آکادمی فائوس</span>
@@ -214,7 +207,7 @@
                 <b>09147794595</b>
             </a>
         </div>
-    </footer>
+    </footer> -->
 
     <!-- فوتر دسکتاپ (اختیاری) -->
     <div class="hidden md:block fixed bottom-4 right-4">
@@ -477,6 +470,5 @@
             message.classList.add('opacity-0')
         }
     </script>
-</body>
-
-</html>
+</div>
+@endsection
