@@ -141,204 +141,253 @@
 
 
 
-<div id="coursepopup" data-modal role="dialog" aria-modal="true" aria-labelledby="mTitle-1" aria-hidden="true"
-    class="invisible opacity-0 fixed inset-0 z-50 flex items-end justify-center  transition-[opacity,visibility] duration-300 md:items-center md:p-8">
 
-    <div data-close class="absolute inset-0 bg-[#1b2559]/40 backdrop-blur-[3px]" onclick="course('close')"></div>
+<div id="coursepopup" data-modal role="dialog" aria-modal="true"
+    aria-labelledby="mTitle-1" aria-hidden="true"
+    class="invisible fixed inset-0 z-50 flex items-end justify-center opacity-0 transition-[opacity,visibility] duration-300 md:items-center md:p-8">
 
+    <!-- Backdrop -->
+    <div data-close onclick="course('close')"
+        class="absolute inset-0 bg-[#1b2559]/45 backdrop-blur-[4px]">
+    </div>
+
+    <!-- Main Panel -->
     <div data-panel
-        class="relative max-h-[75vh] min-h-[75vh] w-full max-w-[460px] translate-y-10 scale-[.98] overflow-y-auto rounded-t-[32px] bg-white p-4 pb-23 shadow-[0_-20px_60px_rgba(40,50,140,.25)] transition-all duration-300 ease-out md:max-w-[560px] md:rounded-[36px] md:p-8">
+        class="relative flex max-h-[82vh] min-h-[75vh] w-full max-w-[460px] translate-y-10 pb-20 scale-[.98] flex-col overflow-hidden rounded-t-[32px] bg-[#f8f9fd] shadow-[0_-20px_60px_rgba(40,50,140,.25)] transition-all duration-300 ease-out md:max-w-[560px] md:rounded-[32px]">
 
         <!-- Drag Handle -->
-        <div class="mx-auto mb-5 h-1.5 w-12 rounded-full bg-[#dfe2ef] md:hidden"></div>
+        <div class="absolute left-1/2 top-3 z-20 h-1.5 w-12 -translate-x-1/2 rounded-full bg-[#dfe2ef] md:hidden">
+        </div>
 
         <!-- Close Button -->
-        <button type="button" data-close onclick="course('close')" aria-label="بستن"
-            class="absolute left-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full bg-[#f1f3fb] text-[#4d5580] transition duration-300 hover:rotate-90 hover:bg-[#e6e9f6] active:scale-90 md:left-6 md:top-6 md:h-11 md:w-11">
+        <button type="button" data-close onclick="course('close')"
+            aria-label="بستن"
+            class="absolute left-4 top-5 z-30 grid h-9 w-9 place-items-center rounded-full bg-white text-[#4d5580] shadow-sm transition duration-300 hover:rotate-90 hover:bg-[#eef0fa] active:scale-90 md:left-6 md:top-6 md:h-11 md:w-11">
 
-            <svg class="h-4 w-4 md:h-5 md:w-5" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
-                <path d="M6 6l12 12M18 6 6 18" />
+            <svg class="h-4 w-4 md:h-5 md:w-5"
+                viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round">
+                <path d="M6 6l12 12M18 6 6 18"/>
             </svg>
         </button>
 
+
         <!-- Header -->
-        <div class="mb-6 pe-12">
-            <p class="mb-2 text-xs font-bold text-[#858db0] md:text-sm">
-                مسیر یادگیری شما
-            </p>
+        <div class="relative shrink-0 overflow-hidden bg-white px-5 pb-5 pt-12 md:px-7 md:pt-9">
 
-            <h3 id="mTitle-1" class="text-[22px] font-black text-[#1d2757] md:text-[26px]">
-                دوره‌های آموزشی
-            </h3>
-
-            <p class="mt-2 text-sm leading-7 text-[#7d85a5]">
-                دوره مورد علاقه خود را انتخاب کنید و یادگیری را شروع کنید.
-            </p>
-        </div>
-
-        <!-- Courses List -->
-        <div class="space-y-4">
-
-            <!-- Course 1 -->
-            <div class="group overflow-hidden rounded-[22px] border border-[#edf0f8] bg-white transition-all duration-300 hover:border-[#cdd4f2] hover:shadow-[0_8px_25px_rgba(40,50,100,.07)]">
-
-                <div class="relative h-40 overflow-hidden">
-                    <img
-                        src="{{asset('assets/image/_pkDK6Ihx55LPgX0E0Fl5QLEivAUvGroVwKG9DNrXNfoEscqiG_zI4SZYobR6HA3ANkxieGvBKo8Hl3fhickqWYqAZIzDnyZOKUjmELjAazcy20qa3l4so0mZVyN4xu7w02mz1Gd9OOiXSf8fnbSkejgpW9zgdsePMWK_7XiSJU.jfif')}}"
-                        alt="آموزش زبان انگلیسی"
-                        class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
-
-                    <span class="absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-bold text-[#303b70] backdrop-blur">
-                        زبان انگلیسی
-                    </span>
-                </div>
-
-                <div class="p-4">
-                    <h4 class="text-[16px] font-black text-[#1d2757]">
-                        آموزش مکالمه انگلیسی
-                    </h4>
-
-                    <p class="mt-2 text-[13px] leading-7 text-[#747d9d]">
-                        مهارت مکالمه خود را تقویت کنید و یاد بگیرید در موقعیت‌های روزمره به زبان انگلیسی صحبت کنید.
-                    </p>
-
-                    <div class="mt-4 flex items-center justify-between border-t border-[#f0f1f7] pt-3">
-                        <span class="text-xs font-medium text-[#8b92ad]">
-                            ۲۴ جلسه آموزشی
-                        </span>
-
-                        <span class="flex items-center gap-1 text-xs font-bold text-[#344078]">
-                            مشاهده دوره
-                            <svg class="h-4 w-4 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="m9 18 6-6-6-6"/>
-                            </svg>
-                        </span>
-                    </div>
-                </div>
+            <!-- Decorative Background -->
+            <div class="absolute -left-12 -top-16 h-40 w-40 rounded-full bg-[#eef0ff] blur-2xl">
             </div>
 
-            <!-- Course 2 -->
-            <div class="group overflow-hidden rounded-[22px] border border-[#edf0f8] bg-white transition-all duration-300 hover:border-[#cdd4f2] hover:shadow-[0_8px_25px_rgba(40,50,100,.07)]">
+            <div class="relative flex items-center gap-4">
 
-                <div class="relative h-40 overflow-hidden">
-                    <img
-                        src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=900&q=85"
-                        alt="آموزش گرامر"
-                        class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                <!-- Icon -->
+                <div class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[#eef0ff] text-[#344078] md:h-16 md:w-16">
 
-                    <span class="absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-bold text-[#303b70] backdrop-blur">
-                        گرامر
-                    </span>
+                    <svg class="h-7 w-7 md:h-8 md:w-8"
+                        viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.7"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3 3 8l9 5 9-5-9-5Z"/>
+                        <path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>
+                    </svg>
+
                 </div>
 
-                <div class="p-4">
-                    <h4 class="text-[16px] font-black text-[#1d2757]">
-                        گرامر کاربردی انگلیسی
-                    </h4>
-
-                    <p class="mt-2 text-[13px] leading-7 text-[#747d9d]">
-                        با قواعد مهم زبان انگلیسی آشنا شوید و ساختار جملات را به شکل اصولی یاد بگیرید.
-                    </p>
-
-                    <div class="mt-4 flex items-center justify-between border-t border-[#f0f1f7] pt-3">
-                        <span class="text-xs font-medium text-[#8b92ad]">
-                            ۱۸ جلسه آموزشی
-                        </span>
-
-                        <span class="flex items-center gap-1 text-xs font-bold text-[#344078]">
-                            مشاهده دوره
-                            <svg class="h-4 w-4 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="m9 18 6-6-6-6"/>
-                            </svg>
-                        </span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Course 3 -->
-            <div class="group overflow-hidden rounded-[22px] border border-[#edf0f8] bg-white transition-all duration-300 hover:border-[#cdd4f2] hover:shadow-[0_8px_25px_rgba(40,50,100,.07)]">
-
-                <div class="relative h-40 overflow-hidden">
-                    <img
-                        src="{{asset('assets/image/ff1vt_tHDV0JtgaRKmi9U5b6L9BV_PMj3uWNDPP4Dk0gTgB2xlodqFwvtsCnEjzQ3Xx8pLUu0KU3xlbxxAAQkmQPjrvowVnAL8wb6_nTmiQKInvSAHz6OET0Ch3UShWdfYXc2MH0UFrjzX8gLo2uxUMwEx0gUgsTOhHWbrAD-FY.jfif')}}"
-                        alt="آموزش شنیداری"
-                        class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
-
-                    <span class="absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-bold text-[#303b70] backdrop-blur">
-                        Listening
-                    </span>
+                <!-- Title -->
+                <div class="min-w-0 flex-1">
+                    <h3 id="mTitle-1"
+                        class="text-[20px] font-black text-[#1d2757] md:text-[24px]">
+                        دوره‌های آموزشی
+                    </h3>
                 </div>
 
-                <div class="p-4">
-                    <h4 class="text-[16px] font-black text-[#1d2757]">
-                        تقویت مهارت شنیداری
-                    </h4>
-
-                    <p class="mt-2 text-[13px] leading-7 text-[#747d9d]">
-                        درک شنیداری خود را با تمرین‌ها، مکالمات واقعی و فایل‌های صوتی تقویت کنید.
-                    </p>
-
-                    <div class="mt-4 flex items-center justify-between border-t border-[#f0f1f7] pt-3">
-                        <span class="text-xs font-medium text-[#8b92ad]">
-                            ۱۵ جلسه آموزشی
-                        </span>
-
-                        <span class="flex items-center gap-1 text-xs font-bold text-[#344078]">
-                            مشاهده دوره
-                            <svg class="h-4 w-4 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="m9 18 6-6-6-6"/>
-                            </svg>
-                        </span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Course 4 -->
-            <div class="group overflow-hidden rounded-[22px] border border-[#edf0f8] bg-white transition-all duration-300 hover:border-[#cdd4f2] hover:shadow-[0_8px_25px_rgba(40,50,100,.07)]">
-
-                <div class="relative h-40 overflow-hidden">
-                    <img
-                        src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=900&q=85"
-                        alt="آموزش واژگان"
-                        class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
-
-                    <span class="absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-bold text-[#303b70] backdrop-blur">
-                        Vocabulary
-                    </span>
-                </div>
-
-                <div class="p-4">
-                    <h4 class="text-[16px] font-black text-[#1d2757]">
-                        افزایش دایره لغات انگلیسی
-                    </h4>
-
-                    <p class="mt-2 text-[13px] leading-7 text-[#747d9d]">
-                        لغات پرکاربرد و ضروری زبان انگلیسی را یاد بگیرید و در مکالمات روزمره استفاده کنید.
-                    </p>
-
-                    <div class="mt-4 flex items-center justify-between border-t border-[#f0f1f7] pt-3">
-                        <span class="text-xs font-medium text-[#8b92ad]">
-                            ۲۰ جلسه آموزشی
-                        </span>
-
-                        <span class="flex items-center gap-1 text-xs font-bold text-[#344078]">
-                            مشاهده دوره
-                            <svg class="h-4 w-4 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="m9 18 6-6-6-6"/>
-                            </svg>
-                        </span>
-                    </div>
-                </div>
             </div>
 
         </div>
 
-        <!-- Bottom Spacing -->
-        <div class="h-5"></div>
+        <!-- Scrollable Courses -->
+        <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-6 md:px-7">
+
+            <div class="space-y-3">
+
+
+                <!-- Course 1 -->
+                <div class="group flex items-stretch gap-3 rounded-[20px] border border-[#edf0f8] bg-white p-3 shadow-[0_3px_12px_rgba(30,40,100,.03)] transition duration-300 hover:border-[#cbd3f3] hover:shadow-[0_8px_20px_rgba(30,40,100,.07)]">
+
+                    <!-- Image -->
+                    <div class="h-[112px] w-[112px] shrink-0 overflow-hidden rounded-[15px] bg-[#eef0f8]">
+                        <img
+                            src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&q=85"
+                            alt="مکالمه انگلیسی"
+                            class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                    </div>
+
+                    <!-- Content -->
+                    <div class="flex min-w-0 flex-1 flex-col items-start justify-between py-1 text-right">
+
+                        <div class="w-full">
+                            <span class="text-[10px] font-bold text-[#8c94b2]">
+                                زبان انگلیسی
+                            </span>
+
+                            <h5 class="mt-1 text-[14px] font-black leading-6 text-[#1d2757]">
+                                آموزش مکالمه انگلیسی
+                            </h5>
+
+                            <p class="mt-1 line-clamp-2 text-[11px] leading-5 text-[#858da9]">
+                                تقویت مهارت صحبت کردن و یادگیری مکالمات روزمره انگلیسی.
+                            </p>
+                        </div>
+
+                        <div class="w-full flex justify-end">
+                            <a href="#"
+                                class="mt-2 flex items-center gap-1 text-[11px] font-extrabold text-[#344078] transition hover:text-[#22b455]">
+                                مشاهده همه
+                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m9 18 6-6-6-6"/>
+                                </svg>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- Course 2 -->
+                <div class="group flex items-stretch gap-3 rounded-[20px] border border-[#edf0f8] bg-white p-3 shadow-[0_3px_12px_rgba(30,40,100,.03)] transition duration-300 hover:border-[#cbd3f3] hover:shadow-[0_8px_20px_rgba(30,40,100,.07)]">
+
+                    <div class="h-[112px] w-[112px] shrink-0 overflow-hidden rounded-[15px] bg-[#eef0f8]">
+                        <img
+                            src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&q=85"
+                            alt="گرامر انگلیسی"
+                            class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                    </div>
+
+                    <div class="flex min-w-0 flex-1 flex-col items-start justify-between py-1 text-right">
+
+                        <div class="w-full">
+                            <span class="text-[10px] font-bold text-[#8c94b2]">
+                                آموزش تخصصی
+                            </span>
+
+                            <h5 class="mt-1 text-[14px] font-black leading-6 text-[#1d2757]">
+                                گرامر کاربردی انگلیسی
+                            </h5>
+
+                            <p class="mt-1 line-clamp-2 text-[11px] leading-5 text-[#858da9]">
+                                یادگیری قواعد زبان و ساخت جملات صحیح به روشی ساده.
+                            </p>
+                        </div>
+
+                        <div class="w-full flex justify-end">
+                            <a href="#"
+                                class="mt-2 flex items-center gap-1 text-[11px] font-extrabold text-[#344078] transition hover:text-[#22b455]">
+                                مشاهده همه
+                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m9 18 6-6-6-6"/>
+                                </svg>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- Course 3 -->
+                <div class="group flex items-stretch gap-3 rounded-[20px] border border-[#edf0f8] bg-white p-3 shadow-[0_3px_12px_rgba(30,40,100,.03)] transition duration-300 hover:border-[#cbd3f3] hover:shadow-[0_8px_20px_rgba(30,40,100,.07)]">
+
+                    <div class="h-[112px] w-[112px] shrink-0 overflow-hidden rounded-[15px] bg-[#eef0f8]">
+                        <img
+                            src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=400&q=85"
+                            alt="مهارت شنیداری"
+                            class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                    </div>
+
+                    <div class="flex min-w-0 flex-1 flex-col items-start justify-between py-1 text-right">
+
+                        <div class="w-full">
+                            <span class="text-[10px] font-bold text-[#8c94b2]">
+                                Listening
+                            </span>
+
+                            <h5 class="mt-1 text-[14px] font-black leading-6 text-[#1d2757]">
+                                تقویت مهارت شنیداری
+                            </h5>
+
+                            <p class="mt-1 line-clamp-2 text-[11px] leading-5 text-[#858da9]">
+                                تمرین درک مکالمات انگلیسی با فایل‌های صوتی و محتوای واقعی.
+                            </p>
+                        </div>
+
+                        <div class="w-full flex justify-end">
+                            <a href="#"
+                                class="mt-2 flex items-center gap-1 text-[11px] font-extrabold text-[#344078] transition hover:text-[#22b455]">
+                                مشاهده همه
+                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m9 18 6-6-6-6"/>
+                                </svg>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- Course 4 -->
+                <div class="group flex items-stretch gap-3 rounded-[20px] border border-[#edf0f8] bg-white p-3 shadow-[0_3px_12px_rgba(30,40,100,.03)] transition duration-300 hover:border-[#cbd3f3] hover:shadow-[0_8px_20px_rgba(30,40,100,.07)]">
+
+                    <div class="h-[112px] w-[112px] shrink-0 overflow-hidden rounded-[15px] bg-[#eef0f8]">
+                        <img
+                            src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&q=85"
+                            alt="آموزش واژگان"
+                            class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                    </div>
+
+                    <div class="flex min-w-0 flex-1 flex-col items-start justify-between py-1 text-right">
+
+                        <div class="w-full">
+                            <span class="text-[10px] font-bold text-[#8c94b2]">
+                                Vocabulary
+                            </span>
+
+                            <h5 class="mt-1 text-[14px] font-black leading-6 text-[#1d2757]">
+                                افزایش دایره لغات انگلیسی
+                            </h5>
+
+                            <p class="mt-1 line-clamp-2 text-[11px] leading-5 text-[#858da9]">
+                                یادگیری لغات پرکاربرد و استفاده از آن‌ها در مکالمات روزانه.
+                            </p>
+                        </div>
+
+                        <div class="w-full flex justify-end">
+                            <a href="#"
+                                class="mt-2 flex items-center gap-1 text-[11px] font-extrabold text-[#344078] transition hover:text-[#22b455]">
+                                مشاهده همه
+                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m9 18 6-6-6-6"/>
+                                </svg>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+
+            </div>
+
+            <div class="h-3"></div>
+
+        </div>
 
     </div>
 </div>
+
 <script>
     let coursepopup=document.getElementById('coursepopup')
     function course(door){
