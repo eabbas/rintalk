@@ -1,3 +1,11 @@
+<style>
+    .popup-list {
+        touch-action: pan-y;
+        transform: translateY(0);
+        transition: transform 0.3s ease;
+        will-change: transform;
+    }
+</style>
 <footer dir="rtl"
     class="mobile-bottom-nav fixed -bottom-1 left-0 w-full z-[999]
            px-3 pb-[calc(10px+env(safe-area-inset-bottom))]">
@@ -144,7 +152,7 @@
 
 <div id="coursepopup" data-modal role="dialog" aria-modal="true"
     aria-labelledby="mTitle-1" aria-hidden="true"
-    class="invisible fixed inset-0 z-50 flex items-end justify-center opacity-0 transition-[opacity,visibility] duration-300 md:items-center md:p-8">
+    class="invisible fixed inset-0 z-50 flex items-end justify-center opacity-0 transition-[opacity,visibility] duration-300 md:items-center md:p-8 ">
 
     <!-- Backdrop -->
     <div data-close onclick="course('close')"
@@ -153,7 +161,7 @@
 
     <!-- Main Panel -->
     <div data-panel
-        class="relative flex max-h-[82vh] min-h-[75vh] w-full max-w-[460px] translate-y-10 pb-20 scale-[.98] flex-col overflow-hidden rounded-t-[32px] bg-[#f8f9fd] shadow-[0_-20px_60px_rgba(40,50,140,.25)] transition-all duration-300 ease-out md:max-w-[560px] md:rounded-[32px]">
+        class="relative flex max-h-[82vh] popup-list min-h-[75vh] w-full max-w-[460px] translate-y-10 pb-20 scale-[.98] flex-col overflow-hidden rounded-t-[32px] bg-[#f8f9fd] shadow-[0_-20px_60px_rgba(40,50,140,.25)] transition-all duration-300 ease-out md:max-w-[560px] md:rounded-[32px]">
 
         <!-- Drag Handle -->
         <div class="absolute left-1/2 top-3 z-20 h-1.5 w-12 -translate-x-1/2 rounded-full bg-[#dfe2ef] md:hidden">
@@ -208,7 +216,7 @@
         </div>
 
         <!-- Scrollable Courses -->
-        <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-6 md:px-7">
+        <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-6 md:px-7 mt-3">
 
             <div class="space-y-3">
 
@@ -219,7 +227,7 @@
                     <!-- Image -->
                     <div class="h-[112px] w-[112px] shrink-0 overflow-hidden rounded-[15px] bg-[#eef0f8]">
                         <img
-                            src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&q=85"
+                            src="{{asset('assets/image/_pkDK6Ihx55LPgX0E0Fl5QLEivAUvGroVwKG9DNrXNfoEscqiG_zI4SZYobR6HA3ANkxieGvBKo8Hl3fhickqWYqAZIzDnyZOKUjmELjAazcy20qa3l4so0mZVyN4xu7w02mz1Gd9OOiXSf8fnbSkejgpW9zgdsePMWK_7XiSJU.jfif')}}"
                             alt="مکالمه انگلیسی"
                             class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
                     </div>
@@ -228,9 +236,6 @@
                     <div class="flex min-w-0 flex-1 flex-col items-start justify-between py-1 text-right">
 
                         <div class="w-full">
-                            <span class="text-[10px] font-bold text-[#8c94b2]">
-                                زبان انگلیسی
-                            </span>
 
                             <h5 class="mt-1 text-[14px] font-black leading-6 text-[#1d2757]">
                                 آموزش مکالمه انگلیسی
@@ -243,11 +248,10 @@
 
                         <div class="w-full flex justify-end">
                             <a href="#"
-                                class="mt-2 flex items-center gap-1 text-[11px] font-extrabold text-[#344078] transition hover:text-[#22b455]">
-                                مشاهده همه
-                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="m9 18 6-6-6-6"/>
+                               class="mt-2 flex items-center gap-1 text-[17px] font-extrabold text-[#344078] transition hover:text-[#22b455]">
+                                مشاهده
+                                <svg xmlns="http://www.w3.org/2000/svg" stroke="currentColor" viewBox="0 0 320 512" class="size-5">
+                                    <path d="M47 239c-9.4 9.4-9.4 24.6 0 33.9L207 433c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L97.9 256 241 113c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L47 239z"/>
                                 </svg>
                             </a>
                         </div>
@@ -261,7 +265,7 @@
 
                     <div class="h-[112px] w-[112px] shrink-0 overflow-hidden rounded-[15px] bg-[#eef0f8]">
                         <img
-                            src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&q=85"
+                            src="{{asset('assets/image/ff1vt_tHDV0JtgaRKmi9U5b6L9BV_PMj3uWNDPP4Dk0gTgB2xlodqFwvtsCnEjzQ3Xx8pLUu0KU3xlbxxAAQkmQPjrvowVnAL8wb6_nTmiQKInvSAHz6OET0Ch3UShWdfYXc2MH0UFrjzX8gLo2uxUMwEx0gUgsTOhHWbrAD-FY.jfif')}}"
                             alt="گرامر انگلیسی"
                             class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
                     </div>
@@ -269,9 +273,6 @@
                     <div class="flex min-w-0 flex-1 flex-col items-start justify-between py-1 text-right">
 
                         <div class="w-full">
-                            <span class="text-[10px] font-bold text-[#8c94b2]">
-                                آموزش تخصصی
-                            </span>
 
                             <h5 class="mt-1 text-[14px] font-black leading-6 text-[#1d2757]">
                                 گرامر کاربردی انگلیسی
@@ -284,11 +285,10 @@
 
                         <div class="w-full flex justify-end">
                             <a href="#"
-                                class="mt-2 flex items-center gap-1 text-[11px] font-extrabold text-[#344078] transition hover:text-[#22b455]">
-                                مشاهده همه
-                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="m9 18 6-6-6-6"/>
+                               class="mt-2 flex items-center gap-1 text-[17px] font-extrabold text-[#344078] transition hover:text-[#22b455]">
+                                مشاهده
+                                <svg xmlns="http://www.w3.org/2000/svg" stroke="currentColor" viewBox="0 0 320 512" class="size-5">
+                                    <path d="M47 239c-9.4 9.4-9.4 24.6 0 33.9L207 433c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L97.9 256 241 113c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L47 239z"/>
                                 </svg>
                             </a>
                         </div>
@@ -302,7 +302,7 @@
 
                     <div class="h-[112px] w-[112px] shrink-0 overflow-hidden rounded-[15px] bg-[#eef0f8]">
                         <img
-                            src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=400&q=85"
+                            src="{{asset('assets/image/2L6sRarqu6nnDOeUCo0p3zUw9mw7-X3RpsdrfW2ZXH9p8ANMUIy6QgJOAGxSXRbi9msEi7i2LkJl3lv_NNxG29uO_EZBpW2bPdDNkquiXlEkLQBLrRPc4SfJcooEYfzQYIGMLY1bwwa1R54OwuotMofsdrgBhSh_h1YFgYFxijk.jfif')}}"
                             alt="مهارت شنیداری"
                             class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
                     </div>
@@ -310,9 +310,6 @@
                     <div class="flex min-w-0 flex-1 flex-col items-start justify-between py-1 text-right">
 
                         <div class="w-full">
-                            <span class="text-[10px] font-bold text-[#8c94b2]">
-                                Listening
-                            </span>
 
                             <h5 class="mt-1 text-[14px] font-black leading-6 text-[#1d2757]">
                                 تقویت مهارت شنیداری
@@ -325,11 +322,10 @@
 
                         <div class="w-full flex justify-end">
                             <a href="#"
-                                class="mt-2 flex items-center gap-1 text-[11px] font-extrabold text-[#344078] transition hover:text-[#22b455]">
-                                مشاهده همه
-                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="m9 18 6-6-6-6"/>
+                                class="mt-2 flex items-center gap-1 text-[17px] font-extrabold text-[#344078] transition hover:text-[#22b455]">
+                                مشاهده
+                                <svg xmlns="http://www.w3.org/2000/svg" stroke="currentColor" viewBox="0 0 320 512" class="size-5">
+                                    <path d="M47 239c-9.4 9.4-9.4 24.6 0 33.9L207 433c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L97.9 256 241 113c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L47 239z"/>
                                 </svg>
                             </a>
                         </div>
@@ -343,7 +339,7 @@
 
                     <div class="h-[112px] w-[112px] shrink-0 overflow-hidden rounded-[15px] bg-[#eef0f8]">
                         <img
-                            src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&q=85"
+                            src="{{asset('assets/image/ff1vt_tHDV0JtgaRKmi9U5b6L9BV_PMj3uWNDPP4Dk0gTgB2xlodqFwvtsCnEjzQ3Xx8pLUu0KU3xlbxxAAQkmQPjrvowVnAL8wb6_nTmiQKInvSAHz6OET0Ch3UShWdfYXc2MH0UFrjzX8gLo2uxUMwEx0gUgsTOhHWbrAD-FY.jfif')}}"
                             alt="آموزش واژگان"
                             class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
                     </div>
@@ -351,9 +347,6 @@
                     <div class="flex min-w-0 flex-1 flex-col items-start justify-between py-1 text-right">
 
                         <div class="w-full">
-                            <span class="text-[10px] font-bold text-[#8c94b2]">
-                                Vocabulary
-                            </span>
 
                             <h5 class="mt-1 text-[14px] font-black leading-6 text-[#1d2757]">
                                 افزایش دایره لغات انگلیسی
@@ -366,11 +359,10 @@
 
                         <div class="w-full flex justify-end">
                             <a href="#"
-                                class="mt-2 flex items-center gap-1 text-[11px] font-extrabold text-[#344078] transition hover:text-[#22b455]">
-                                مشاهده همه
-                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="m9 18 6-6-6-6"/>
+                               class="mt-2 flex items-center gap-1 text-[17px] font-extrabold text-[#344078] transition hover:text-[#22b455]">
+                                مشاهده
+                                <svg xmlns="http://www.w3.org/2000/svg" stroke="currentColor" viewBox="0 0 320 512" class="size-5">
+                                    <path d="M47 239c-9.4 9.4-9.4 24.6 0 33.9L207 433c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L97.9 256 241 113c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L47 239z"/>
                                 </svg>
                             </a>
                         </div>
@@ -389,17 +381,106 @@
 </div>
 
 <script>
-    let coursepopup=document.getElementById('coursepopup')
-    function course(door){
-        if(door=='open'){
-            coursepopup.classList.remove('invisible')
-            coursepopup.classList.remove('opacity-0')
+
+    const coursepopup = document.getElementById('coursepopup');
+    const popup = document.querySelector('.popup-list');
+
+    let startY = 0;
+    let currentY = 0;
+    let isDragging = false;
+
+    // باز و بسته کردن پاپ آپ
+    function course(door) {
+
+        if (door === 'open') {
+
+            popup.style.transition = 'none';
+            popup.style.transform = 'translateY(0)';
+
+            coursepopup.classList.remove('invisible');
+            coursepopup.classList.remove('opacity-0');
+
+            requestAnimationFrame(() => {
+                popup.style.transition = 'transform 0.3s ease';
+            });
         }
-        if(door=='close'){
-            coursepopup.classList.add('invisible')
-            coursepopup.classList.add('opacity-0')
+
+        if (door === 'close') {
+
+            popup.style.transition = 'transform 0.3s ease';
+            popup.style.transform = 'translateY(100%)';
+
+            setTimeout(() => {
+                coursepopup.classList.add('opacity-0');
+                coursepopup.classList.add('invisible');
+            }, 300);
         }
     }
+
+
+    // شروع کشیدن با انگشت
+    popup.addEventListener('touchstart', (e) => {
+
+        startY = e.touches[0].clientY;
+        currentY = 0;
+        isDragging = true;
+
+        popup.style.transition = 'none';
+
+    }, { passive: true });
+
+
+    // حرکت انگشت
+    popup.addEventListener('touchmove', (e) => {
+
+        if (!isDragging) return;
+
+        const moveY = e.touches[0].clientY - startY;
+
+        if (moveY > 0) {
+
+            currentY = moveY;
+
+            popup.style.transform = `translateY(${moveY}px)`;
+        }
+
+    }, { passive: true });
+
+
+    // رها کردن انگشت
+    popup.addEventListener('touchend', () => {
+
+        if (!isDragging) return;
+
+        isDragging = false;
+
+        popup.style.transition = 'transform 0.3s ease';
+
+        if (currentY > 120) {
+
+            course('close');
+
+        } else {
+
+            popup.style.transform = 'translateY(0)';
+        }
+
+        currentY = 0;
+
+    });
+
+
+    // بازگشت به حالت اولیه در صورت لغو لمس
+    popup.addEventListener('touchcancel', () => {
+
+        isDragging = false;
+        currentY = 0;
+
+        popup.style.transition = 'transform 0.3s ease';
+        popup.style.transform = 'translateY(0)';
+
+    });
+
 
 
     (function() {
