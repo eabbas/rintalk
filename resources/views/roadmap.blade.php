@@ -485,14 +485,14 @@
     <div class="relative max-w-[520px] mx-auto">
 
         <div
-            class="relative h-[70px] bg-white rounded-[24px]
+            class="relative h-[60px] bg-white rounded-[24px]
                    border border-slate-100
                    shadow-[0_-5px_35px_rgba(20,32,51,0.12)]
                    flex items-center justify-around px-2">
 
             {{-- خانه --}}
             <a href="{{ route('home') }}" id="homeIcon"
-                class="flex-1 h-[58px] flex flex-col items-center justify-center gap-1
+                class="flex-1 h-[58px] flex flex-col items-center justify-center gap-[2px]
                        rounded-2xl transition-all duration-200 ease-out
                        focus:bg-slate-300 focus:scale-95 group">
 
@@ -528,7 +528,7 @@
             {{-- اسکنر مرکزی --}}
             <a href="{{route('leitnary.userLeitnary')}}" class="flex-1 h-[58px] flex justify-center items-center relative cursor-pointer
                         rounded-full transition-all duration-200 ease-out
-                        focus:bg-slate-300 focus:scale-95 group flex-col gap-1"
+                        focus:bg-slate-300 focus:scale-95 group flex-col gap-[2px]"
                 onclick="scanQr('open')">
 
 {{--                <div id="qrIcon"--}}
@@ -571,7 +571,7 @@
 
 
             {{-- سفارشات --}}
-            <div class="flex-1 h-[58px] flex flex-col items-center justify-center gap-1
+            <div class="flex-1 h-[58px] flex flex-col items-center justify-center gap-[2px]
                         cursor-pointer relative rounded-2xl
                         transition-all duration-200 ease-out
                         focus:bg-slate-300 focus:scale-95"
@@ -589,7 +589,7 @@
             {{-- داشبورد --}}
             <a href="{{route('user.profile')}}"
                 id="userIcon"
-                class="flex-1 h-[58px] flex flex-col items-center justify-center gap-1
+                class="flex-1 h-[58px] flex flex-col items-center justify-center gap-[2px]
                        relative cursor-pointer rounded-2xl
                        transition-all duration-200 ease-out
                        focus:bg-slate-300 focus:scale-95 group">
