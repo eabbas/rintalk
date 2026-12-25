@@ -79,7 +79,7 @@
 
     <div class="w-full flex flex-col justify-start items-center md:flex-row-reverse">
     
-        <div class="flex justify-center max-sm:h-30 max-md:h-35 md:h-dvh bg-[#342d64] relative overflow-hidden w-full rounded-t-xl lg:w-1/2">
+        <!-- <div class="flex justify-center max-sm:h-30 max-md:h-35 md:h-dvh bg-[#342d64] relative overflow-hidden w-full rounded-t-xl lg:w-1/2">
            
             <div class="absolute inset-0 opacity-10">
                 <div class="absolute top-10 left-10 w-40 h-40 bg-white rounded-full blur-3xl"></div>
@@ -96,7 +96,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> -->
         <!-- بخش فرم ورود -->
         <div class="w-full md:w-8/12 bg-white h-full flex flex-col max-md:justify-start justify-center mt-5 items-center px-4 lg:w-1/2">
             <div class="w-full flex flex-col items-center justify-center md:justify-center lg:w-115 md:w-10/12 px-4 animate-fadeIn">

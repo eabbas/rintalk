@@ -85,8 +85,7 @@
     <div class="absolute -top-5 invisible opacity-0 right-1/2 translate-x-1/2 w-2/3 z-999999 transition-all duration-500 ease-in-out" id="message"></div>
     <div class="w-full h-dvh flex flex-col justify-start items-center md:flex-row-reverse">
         <!-- بخش راست با تم بنفش -->
-                <div class="flex justify-center max-sm:h-30 max-md:h-35 md:h-dvh bg-[#342d64] relative overflow-hidden w-full rounded-t-xl lg:w-1/2">
-            <!-- المان‌های تزئینی -->
+        <!-- <div class="flex justify-center max-sm:h-30 max-md:h-35 md:h-dvh bg-[#342d64] relative overflow-hidden w-full rounded-t-xl lg:w-1/2">
             <div class="absolute inset-0 opacity-10">
                 <div class="absolute top-10 left-10 w-40 h-40 bg-white rounded-full blur-3xl"></div>
                 <div class="absolute bottom-10 right-10 w-60 h-60 bg-purple-300 rounded-full blur-3xl"></div>
@@ -100,7 +99,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> -->
         <!-- بخش فرم ثبت نام -->
         <div class="w-full bg-white flex justify-center md:px-5 mt-5 lg:w-1/2">
             <div class="flex flex-col items-center justify-center w-full animate-fadeIn">
