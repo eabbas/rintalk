@@ -196,10 +196,10 @@
 
         <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
 
-            <div class="w-full min-h-[78px] flex items-center justify-between md:gap-4">
+            <div class="w-full min-h-16 flex items-center justify-between md:gap-4">
 
                 {{-- سمت راست: لوگو و منو --}}
-                <div class="max-md:w-2/3 flex items-center gap-3 lg:gap-9 shrink-0 ">
+                <div class="max-md:w-2/3 flex items-center gap-3 lg:gap-9 shrink-0">
 
                     {{-- همبرگر موبایل --}}
                     <div class="max-md:w-1/2 lg:hidden">
@@ -224,7 +224,7 @@
                 </a> --}} -->
 
                     <a href="{{ route('home') }}" class="flex items-center shrink-0 max-md:w-1/2 max-md:justify-center">
-                        <img src="{{ asset('assets/image/logo.webp') }}" alt="رینسو"
+                        <img src="{{ asset('assets/image/logo.webp') }}" alt="رینتاک"
                             class="w-[105px] sm:w-[120px] max-h-[55px] object-contain">
                     </a>
 
@@ -266,13 +266,12 @@
                                     hover:border-slate-200 hover:bg-slate-50
                                     transition-all duration-200">
 
-                                @if (!Auth::user()->main_image)
-                                    <img src="{{ asset('assets/img/user.png') }}" class="size-9 rounded-xl object-cover"
-                                        alt="پروفایل">
-                                @else
-                                    <img src="{{ asset('storage/' . Auth::user()->main_image) }}"
-                                        class="size-9 rounded-xl object-cover" alt="پروفایل">
-                                @endif
+                                <svg class="lg:size-8 size-7 text-[#342d64] group-hover:text-[#7064ba] transition-all duration-300" aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                        stroke-width="1.5"
+                                        d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0a8.949 8.949 0 0 0 4.951-1.488A3.987 3.987 0 0 0 13 16h-2a3.987 3.987 0 0 0-3.951 3.512A8.948 8.948 0 0 0 12 21Zm3-11a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                </svg>
 
                                 <div class="hidden sm:block text-right">
                                     <span class="block text-xs font-bold text-[#142033]">
@@ -284,7 +283,7 @@
                                     </span>
                                 </div>
 
-                                <svg viewBox="0 0 24 24" class="hidden sm:block size-4 text-slate-400
+                                <svg viewBox="0 0 24 24" class="hidden sm:block size-4 text-[#342d64]
                                         transition-transform duration-200
                                         group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="1.8">
                                     <path d="m7 10 5 5 5-5" />
@@ -324,13 +323,13 @@
 
                                     <a href="" class="flex items-center gap-3 p-3 mt-2
                                             rounded-xl text-sm
-                                            hover:bg-orange-50 hover:text-[#FF9018]
+                                            hover:bg-orange-50 hover:text-[#7064ba]
                                             transition-colors">
                                         پروفایل من
                                     </a>
                                     <a href="" class="flex items-center gap-3 p-3 mt-2
                                             rounded-xl text-sm
-                                            hover:bg-orange-50 hover:text-[#FF9018]
+                                            hover:bg-orange-50 hover:text-[#7064ba]
                                             transition-colors">
                                         داشبورد
                                     </a>
@@ -350,7 +349,7 @@
                     @else
                         {{-- ورود و ثبت نام --}}
                         <a href="{{ route('login') }}"
-                            class="size-10 focus:bg-slate-300 rounded-lg flex justify-center items-center gap-2 transition-colors">
+                            class="size-10 focus:bg-slate-300 rounded-lg flex justify-center items-center gap-2 transition-colors group">
                             <!-- <svg viewBox="0 0 24 24" class="size-5"
                             fill="none" stroke="currentColor" stroke-width="1.8">
                             <circle cx="12" cy="8" r="4" />
@@ -360,7 +359,7 @@
                             <!-- <span class="text-sm font-bold">
                             ورود | ثبت نام
                         </span> -->
-                            <svg class="lg:size-8 size-7 text-[#94A3B8]" aria-hidden="true"
+                            <svg class="lg:size-8 size-7 text-[#342d64] group-hover:text-[#7064ba] transition-all duration-300" aria-hidden="true"
                                 xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
                                     stroke-width="1.5"
