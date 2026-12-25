@@ -41,7 +41,7 @@
         </section> -->
         <!-- ===================== Today's activities ===================== -->
         <section data-reveal aria-labelledby="today-title"
-            class="relative mx-4 translate-y-4 rounded-[28px] bg-white/90 p-3 pb-3 opacity-0 shadow-[0_14px_44px_rgba(90,100,200,.14)] ring-1 ring-white transition-all duration-700 ease-out md:mx-9 md:rounded-[38px] md:p-7 md:pb-5">
+            class="relative mx-4 mt-2 translate-y-4 rounded-[28px] bg-white/90 p-3 pb-3 opacity-0 shadow-[0_14px_44px_rgba(90,100,200,.14)] ring-1 ring-white transition-all duration-700 ease-out md:mx-9 md:rounded-[38px] md:p-7 md:pb-5">
 
             <!-- Clipboard illustration -->
             <div
