@@ -98,7 +98,7 @@
             </div>
         </div>
         <!-- بخش فرم ورود -->
-        <div class="w-full md:w-8/12 bg-white h-full flex flex-col max-md:justify-start justify-center mt-5 items-center px-4 lg:w-1/2">
+        <div class="w-full md:w-8/12 bg-white h-full flex flex-col max-md:justify-start pt-5 justify-center items-center px-4 lg:w-1/2">
             <div class="w-full flex flex-col items-center justify-center md:justify-center lg:w-115 md:w-10/12 px-4 animate-fadeIn">
                 <h1 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2">ورود به حساب کاربری</h1>
                 <p class="text-gray-500 text-sm mb-8">برای ورود اطلاعات خود را وارد کنید</p>

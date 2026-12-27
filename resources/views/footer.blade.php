@@ -5,7 +5,26 @@
         transition: transform 0.3s ease;
         will-change: transform;
     }
+    .popup-logincourse {
+        touch-action: pan-y;
+        transform: translateY(0);
+        transition: transform 0.3s ease;
+        will-change: transform;
+    }
 </style>
+<div class="fixed -top-3 invisible opacity-0 right-1/2 translate-x-1/2 w-2/3 z-999999 transition-all duration-500 ease-in-out" id="message"></div>
+@if(session('message'))
+<div class="fixed top-10 right-1/2 translate-x-1/2 w-2/3 z-999999 transition-all duration-500 ease-in-out">
+    <div class="bg-white rounded-md flex items-center justify-center shadow-md">
+        <div class="p-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-4 fill-gray-800 cursor-pointer" onclick="closeMessage()" viewBox="0 0 384 512">
+                <path d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+            </svg>
+        </div>
+        <span class="text-sm text-red-500 py-3 pl-3 pr-0 inline-block">{{ session('message') }}</span>
+    </div>
+</div>
+@endif
 <footer dir="rtl"
     class="mobile-bottom-nav fixed -bottom-1 left-0 w-full z-[999]
            px-3 pb-[calc(10px+env(safe-area-inset-bottom))]">
@@ -161,7 +180,7 @@
 
     <!-- Main Panel -->
     <div data-panel
-        class="relative flex max-h-[82vh] popup-list min-h-[75vh] w-full max-w-[460px] translate-y-10 pb-20 scale-[.98] flex-col overflow-hidden rounded-t-[32px] bg-[#f8f9fd] shadow-[0_-20px_60px_rgba(40,50,140,.25)] transition-all duration-300 ease-out md:max-w-[560px] md:rounded-[32px]">
+        class="relative flex max-h-[76vh] popup-list min-h-[75vh] w-full max-w-[460px] translate-y-10 pb-20 scale-[.98] flex-col overflow-hidden rounded-t-[32px] bg-[#f8f9fd] shadow-[0_-20px_60px_rgba(40,50,140,.25)] transition-all duration-300 ease-out md:max-w-[560px] md:rounded-[32px]">
 
         <!-- Drag Handle -->
         <div class="absolute left-1/2 top-3 z-20 h-1.5 w-12 -translate-x-1/2 rounded-full bg-[#dfe2ef] md:hidden">
@@ -218,162 +237,164 @@
         <!-- Scrollable Courses -->
         <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-6 md:px-7 mt-3">
 
-            <div class="space-y-3">
-
-
+            <div class="space-y-3" id="courseList">
                 <!-- Course 1 -->
-                <div class="group flex items-stretch gap-3 rounded-[20px] border border-[#edf0f8] bg-white p-3 shadow-[0_3px_12px_rgba(30,40,100,.03)] transition duration-300 hover:border-[#cbd3f3] hover:shadow-[0_8px_20px_rgba(30,40,100,.07)]">
+            </div>
+        </div>
 
-                    <!-- Image -->
-                    <div class="h-[112px] w-[112px] shrink-0 overflow-hidden rounded-[15px] bg-[#eef0f8]">
-                        <img
-                            src="{{asset('assets/image/_pkDK6Ihx55LPgX0E0Fl5QLEivAUvGroVwKG9DNrXNfoEscqiG_zI4SZYobR6HA3ANkxieGvBKo8Hl3fhickqWYqAZIzDnyZOKUjmELjAazcy20qa3l4so0mZVyN4xu7w02mz1Gd9OOiXSf8fnbSkejgpW9zgdsePMWK_7XiSJU.jfif')}}"
-                            alt="مکالمه انگلیسی"
-                            class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
-                    </div>
+    </div>
+</div>
 
-                    <!-- Content -->
-                    <div class="flex min-w-0 flex-1 flex-col items-start justify-between py-1 text-right">
+<div id="courselogin" data-modal role="dialog" aria-modal="true"
+    aria-labelledby="mTitle-1" aria-hidden="true"
+    class="invisible opacity-0 fixed inset-0 z-50 flex items-end justify-center transition-[opacity,visibility] duration-300 md:items-center md:p-8 ">
 
-                        <div class="w-full">
+    <!-- Backdrop -->
+    <div data-close onclick="logincourse('close')"
+        class="absolute inset-0 bg-[#1b2559]/45 backdrop-blur-[4px]">
+    </div>
 
-                            <h5 class="mt-1 text-[14px] font-black leading-6 text-[#1d2757]">
-                                آموزش مکالمه انگلیسی
-                            </h5>
+    <!-- Main Panel -->
+    <div data-panel
+        class="relative flex max-h-[76vh] popup-logincourse mb-5 min-h-[75vh] overflow-y-auto w-full max-w-[460px] translate-y-10 pb-20 scale-[.98] flex-col overflow-hidden rounded-t-[32px] bg-[#f8f9fd] shadow-[0_-20px_60px_rgba(40,50,140,.25)] transition-all duration-300 ease-out md:max-w-[560px] md:rounded-[32px]">
 
-                            <p class="mt-1 line-clamp-2 text-[11px] leading-5 text-[#858da9]">
-                                تقویت مهارت صحبت کردن و یادگیری مکالمات روزمره انگلیسی.
-                            </p>
-                        </div>
+        <!-- Drag Handle -->
+        <div class="absolute left-1/2 top-3 z-20 h-1.5 w-12 -translate-x-1/2 rounded-full bg-[#dfe2ef] md:hidden">
+        </div>
 
-                        <div class="w-full flex justify-end">
-                            <a href="#"
-                               class="mt-2 flex items-center gap-1 text-[17px] font-extrabold text-[#344078] transition hover:text-[#22b455]">
-                                مشاهده
-                                <svg xmlns="http://www.w3.org/2000/svg" stroke="currentColor" viewBox="0 0 320 512" class="size-5">
-                                    <path d="M47 239c-9.4 9.4-9.4 24.6 0 33.9L207 433c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L97.9 256 241 113c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L47 239z"/>
-                                </svg>
-                            </a>
-                        </div>
+        <!-- Close Button -->
+        <button type="button" data-close onclick="logincourse('close')"
+            aria-label="بستن"
+            class="absolute left-4 top-5 z-30 grid h-9 w-9 place-items-center rounded-full bg-white text-[#4d5580] shadow-sm transition duration-300 hover:rotate-90 hover:bg-[#eef0fa] active:scale-90 md:left-6 md:top-6 md:h-11 md:w-11">
 
-                    </div>
+            <svg class="h-4 w-4 md:h-5 md:w-5"
+                viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round">
+                <path d="M6 6l12 12M18 6 6 18"/>
+            </svg>
+        </button>
+
+
+        <!-- Header -->
+        <div class="relative shrink-0 overflow-hidden bg-white px-5 pb-5 pt-12 md:px-7 md:pt-9">
+
+            <!-- Decorative Background -->
+            <div class="absolute -left-12 -top-16 h-40 w-40 rounded-full bg-[#eef0ff] blur-2xl">
+            </div>
+        </div>
+
+        <!-- Scrollable Courses -->
+                <div class="max-w-4xl mx-auto space-y-6">
+
+            <!-- عنوان صفحه -->
+            <div class="text-center mb-3 mt-3">
+                <h1 class="text-2xl md:text-3xl font-extrabold text-gray-800">
+                    ثبت‌نام در دوره جامع
+                </h1>
+            </div>
+            <!-- توضیحات دوره -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 md:p-6 flex flex-col">
+                <div class="flex items-center gap-3 mb-4">
+                    <h2 class="font-bold text-gray-800 text-lg">توضیحات ثبت‌نام</h2>
                 </div>
-
-
-                <!-- Course 2 -->
-                <div class="group flex items-stretch gap-3 rounded-[20px] border border-[#edf0f8] bg-white p-3 shadow-[0_3px_12px_rgba(30,40,100,.03)] transition duration-300 hover:border-[#cbd3f3] hover:shadow-[0_8px_20px_rgba(30,40,100,.07)]">
-
-                    <div class="h-[112px] w-[112px] shrink-0 overflow-hidden rounded-[15px] bg-[#eef0f8]">
-                        <img
-                            src="{{asset('assets/image/ff1vt_tHDV0JtgaRKmi9U5b6L9BV_PMj3uWNDPP4Dk0gTgB2xlodqFwvtsCnEjzQ3Xx8pLUu0KU3xlbxxAAQkmQPjrvowVnAL8wb6_nTmiQKInvSAHz6OET0Ch3UShWdfYXc2MH0UFrjzX8gLo2uxUMwEx0gUgsTOhHWbrAD-FY.jfif')}}"
-                            alt="گرامر انگلیسی"
-                            class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
-                    </div>
-
-                    <div class="flex min-w-0 flex-1 flex-col items-start justify-between py-1 text-right">
-
-                        <div class="w-full">
-
-                            <h5 class="mt-1 text-[14px] font-black leading-6 text-[#1d2757]">
-                                گرامر کاربردی انگلیسی
-                            </h5>
-
-                            <p class="mt-1 line-clamp-2 text-[11px] leading-5 text-[#858da9]">
-                                یادگیری قواعد زبان و ساخت جملات صحیح به روشی ساده.
-                            </p>
-                        </div>
-
-                        <div class="w-full flex justify-end">
-                            <a href="#"
-                               class="mt-2 flex items-center gap-1 text-[17px] font-extrabold text-[#344078] transition hover:text-[#22b455]">
-                                مشاهده
-                                <svg xmlns="http://www.w3.org/2000/svg" stroke="currentColor" viewBox="0 0 320 512" class="size-5">
-                                    <path d="M47 239c-9.4 9.4-9.4 24.6 0 33.9L207 433c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L97.9 256 241 113c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L47 239z"/>
-                                </svg>
-                            </a>
-                        </div>
-
-                    </div>
+                <div class="text-gray-600 text-sm leading-8 flex flex-col">
+                    <span>
+                    ما اینجا با یه روش کاملا متفاوت از اونچیزی که تا حالا دیدین میریم جلو
+                    </span>
                 </div>
-
-
-                <!-- Course 3 -->
-                <div class="group flex items-stretch gap-3 rounded-[20px] border border-[#edf0f8] bg-white p-3 shadow-[0_3px_12px_rgba(30,40,100,.03)] transition duration-300 hover:border-[#cbd3f3] hover:shadow-[0_8px_20px_rgba(30,40,100,.07)]">
-
-                    <div class="h-[112px] w-[112px] shrink-0 overflow-hidden rounded-[15px] bg-[#eef0f8]">
-                        <img
-                            src="{{asset('assets/image/2L6sRarqu6nnDOeUCo0p3zUw9mw7-X3RpsdrfW2ZXH9p8ANMUIy6QgJOAGxSXRbi9msEi7i2LkJl3lv_NNxG29uO_EZBpW2bPdDNkquiXlEkLQBLrRPc4SfJcooEYfzQYIGMLY1bwwa1R54OwuotMofsdrgBhSh_h1YFgYFxijk.jfif')}}"
-                            alt="مهارت شنیداری"
-                            class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
-                    </div>
-
-                    <div class="flex min-w-0 flex-1 flex-col items-start justify-between py-1 text-right">
-
-                        <div class="w-full">
-
-                            <h5 class="mt-1 text-[14px] font-black leading-6 text-[#1d2757]">
-                                تقویت مهارت شنیداری
-                            </h5>
-
-                            <p class="mt-1 line-clamp-2 text-[11px] leading-5 text-[#858da9]">
-                                تمرین درک مکالمات انگلیسی با فایل‌های صوتی و محتوای واقعی.
-                            </p>
-                        </div>
-
-                        <div class="w-full flex justify-end">
-                            <a href="#"
-                                class="mt-2 flex items-center gap-1 text-[17px] font-extrabold text-[#344078] transition hover:text-[#22b455]">
-                                مشاهده
-                                <svg xmlns="http://www.w3.org/2000/svg" stroke="currentColor" viewBox="0 0 320 512" class="size-5">
-                                    <path d="M47 239c-9.4 9.4-9.4 24.6 0 33.9L207 433c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L97.9 256 241 113c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L47 239z"/>
-                                </svg>
-                            </a>
-                        </div>
-
-                    </div>
-                </div>
-
-
-                <!-- Course 4 -->
-                <div class="group flex items-stretch gap-3 rounded-[20px] border border-[#edf0f8] bg-white p-3 shadow-[0_3px_12px_rgba(30,40,100,.03)] transition duration-300 hover:border-[#cbd3f3] hover:shadow-[0_8px_20px_rgba(30,40,100,.07)]">
-
-                    <div class="h-[112px] w-[112px] shrink-0 overflow-hidden rounded-[15px] bg-[#eef0f8]">
-                        <img
-                            src="{{asset('assets/image/ff1vt_tHDV0JtgaRKmi9U5b6L9BV_PMj3uWNDPP4Dk0gTgB2xlodqFwvtsCnEjzQ3Xx8pLUu0KU3xlbxxAAQkmQPjrvowVnAL8wb6_nTmiQKInvSAHz6OET0Ch3UShWdfYXc2MH0UFrjzX8gLo2uxUMwEx0gUgsTOhHWbrAD-FY.jfif')}}"
-                            alt="آموزش واژگان"
-                            class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
-                    </div>
-
-                    <div class="flex min-w-0 flex-1 flex-col items-start justify-between py-1 text-right">
-
-                        <div class="w-full">
-
-                            <h5 class="mt-1 text-[14px] font-black leading-6 text-[#1d2757]">
-                                افزایش دایره لغات انگلیسی
-                            </h5>
-
-                            <p class="mt-1 line-clamp-2 text-[11px] leading-5 text-[#858da9]">
-                                یادگیری لغات پرکاربرد و استفاده از آن‌ها در مکالمات روزانه.
-                            </p>
-                        </div>
-
-                        <div class="w-full flex justify-end">
-                            <a href="#"
-                               class="mt-2 flex items-center gap-1 text-[17px] font-extrabold text-[#344078] transition hover:text-[#22b455]">
-                                مشاهده
-                                <svg xmlns="http://www.w3.org/2000/svg" stroke="currentColor" viewBox="0 0 320 512" class="size-5">
-                                    <path d="M47 239c-9.4 9.4-9.4 24.6 0 33.9L207 433c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L97.9 256 241 113c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L47 239z"/>
-                                </svg>
-                            </a>
-                        </div>
-
-                    </div>
-                </div>
-
-
+                <audio controls class="w-full h-12 mt-3">
+                    <source src="{{asset('assets/image/voisce/Mobile Ringtones 01 [SevilMusic].mp3')}}" type="audio/mpeg">
+                    مرورگر شما از پخش صوت پشتیبانی نمی‌کند.
+                </audio>
             </div>
 
-            <div class="h-3"></div>
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 md:p-7">
+
+                    <div class="flex items-center gap-3 mb-6">
+                        <div>
+                            <h2 class="font-bold text-gray-800 text-lg">فرم ثبت‌نام</h2>
+                            <p class="text-xs text-gray-400 mt-1">اطلاعات خود را وارد کنید.</p>
+                        </div>
+                    </div>
+
+                    <form action="{{ route('transaction.store') }}" method="POST" enctype="multipart/form-data" class="space-y-5">
+                        <!-- شماره موبایل -->
+                        @csrf
+                        <input type="hidden" name="course_id" id="generalcourse_id" value="">
+                        <div class="relative w-full flex flex-col gap-3 @if(Auth::check()) hidden @endif">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                    شماره موبایل
+                                </label>
+                                <div class="flex gap-3">
+                                    <input type="tel" @if(Auth::check()) disabled @endif name="mobile" id="phoneNumber"
+                                        placeholder="مثلاً 09123456789" required dir="ltr"
+                                        class="flex-1 w-8/12 text-end rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition focus:border-[#603bb1] focus:ring-2 focus:ring-purple-100" />
+                                    <button type="button" @if(Auth::check()) disabled @endif onclick="sendActivationCode(this)" id="countDown"
+                                        class="bg-[#513bb1] w-3/12 hover:bg-[#4b298f] text-white font-semibold text-sm px-6 py-3 rounded-xl transition duration-200 shadow-md shadow-purple-100 whitespace-nowrap">
+                                        ارسال کد 
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- کد تایید -->
+                            <div class="hidden" id="password">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                    رمز عبور  
+                                </label>
+                                <input type="password" name="password" placeholder="پس ورد خود را وارد کنید"
+                                    dir="ltr" id="code"
+                                    class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-end outline-none transition focus:border-[#603bb1] focus:ring-2 focus:ring-purple-100" />
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                    کد ارسال شده
+                                </label>
+
+                                <input type="text" name="verification_code" placeholder="کد تأیید پیامک شده را وارد کنید"
+                                    @if(Auth::check()) disabled @endif required dir="ltr" id="code"
+                                    class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-end outline-none transition focus:border-[#603bb1] focus:ring-2 focus:ring-purple-100" />
+                            </div>
+                        </div>
+                        <!-- آپلود فیش -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                بارگذاری فیش واریزی
+                            </label>
+
+                            <label
+                                class="flex flex-col items-center justify-center w-full min-h-40 border-2 border-dashed border-purple-200 rounded-2xl bg-purple-50/40 hover:bg-purple-50 hover:border-[#603bb1] transition cursor-pointer p-6">
+
+                                <span class="text-sm font-semibold text-gray-700">
+                                    برای انتخاب فیش واریزی کلیک کنید
+                                </span>
+
+                                <span class="text-xs text-gray-400 mt-2">
+                                    فرمت‌های مجاز: JPG، PNG و PDF
+                                </span>
+
+                                <input type="file" name="image" accept=".jpg,.jpeg,.png,.pdf" required
+                                    class="hidden" />
+                            </label>
+                        </div>
+
+                        <!-- دکمه ثبت -->
+                        <button type="submit"
+                            class="w-full bg-[#603bb1] hover:bg-[#4b298f] text-white font-bold rounded-xl py-4 transition duration-200 shadow-lg shadow-purple-100">
+                            ثبت درخواست عضویت
+                        </button>
+
+                        <p class="text-center text-xs text-gray-400">
+                            پس از ارسال درخواست، اطلاعات شما بررسی خواهد شد.
+                        </p>
+
+                    </form>
+                </div>
+
+            <!-- <div class="w-full flex justify-center">
+                <div class="w-3/10 h-40 rounded-2xl text-center">منتظر تایید فیش واریز باشید</div>
+            </div> -->
+
 
         </div>
 
@@ -381,19 +402,200 @@
 </div>
 
 <script>
-
+    let message = document.getElementById('message')
+    let phoneNumber = document.getElementById('phoneNumber')
+    let code = document.getElementById('code')
+    let countDown = document.getElementById('countDown')
+    let password = document.getElementById('password')
+    let courselogin =document.getElementById('courselogin')
     const coursepopup = document.getElementById('coursepopup');
     const popup = document.querySelector('.popup-list');
-
+    const popuplogincourse = document.querySelector('.popup-logincourse');
+    let courseList=document.getElementById('courseList')
+    let generalcourse=document.getElementById('generalcourse_id')
+    let linkapi = "{{ url('/') }}/"
     let startY = 0;
     let currentY = 0;
     let isDragging = false;
+            function sendActivationCode(el){
+            el.innerHTML = "<div class='size-8 mx-auto border-2 border-white border-t-[#eb3153]/0 rounded-full animate-spin'></div>"
+            if(phoneNumber.value == ''){
+                openMessage('پر کردن همه فیلد ها الزامی است')
+                setTimeout(function(){
+                    closeMessage()
+                }, 2000)
+                el.innerHTML = 'ارسال کد'
+            } else {
+                
+                $.ajax({
+                    url: link+"api/sendActivationCode",
+                    type: "POST",
+                    dataType: "json",
+                    data: {
+                        'phoneNumber': phoneNumber.value
+                    },
+                    success: function(response){
+                        if(!response){
+                            el.innerHTML = 'ارسال کد'
+                            openMessage('کاربر قبلا با این شماره ثبت نام نکرده است برای ثبت‌نام پسورد خود رو وارد کنید')
+                            setTimeout(function(){
+                                closeMessage()
+                            }, 5000)
+                            password.classList.remove('hidden')
+                            countDown.setAttribute('onclick' , 'sendCode(this)')
+                        } else {
+                            counter()
+                        }
+                    },
+                    error: function(){
+                        openMessage('خطا در دریافت داده!')
+                        setTimeout(function(){
+                            closeMessage()
+                        }, 5000)
+                    }
+                })
+            }
+        }
+        
+        function sendCode(el){
+            el.innerHTML = "<div class='size-8 mx-auto border-2 border-white border-t-[#eb3153]/0 rounded-full animate-spin'></div>"
+            if(phoneNumber.value == ''){
+                openMessage('پر کردن همه فیلد ها الزامی است')
+                setTimeout(function(){
+                    closeMessage()
+                }, 2000)
+                el.innerHTML = 'ارسال کد'
+            } else {
+                
+                $.ajax({
+                    url: link+"api/sendCode",
+                    type: "POST",
+                    dataType: "json",
+                    data: {
+                        'phoneNumber': phoneNumber.value
+                    },
+                    success: function(response){
+                        if(!response){
+                            el.innerHTML = 'ارسال کد'
+                            openMessage('کاربر قبلا با این شماره ثبت نام کرده است')
+                            setTimeout(function(){
+                                closeMessage()
+                            }, 4000)
+                        } else {
+                            counter()
+                        }
+                    },
+                    error: function(){
+                        openMessage('خطا در دریافت داده!')
+                        setTimeout(function(){
+                            closeMessage()
+                        }, 4000)
+                    }
+                })
+            }
+        }
 
     // باز و بسته کردن پاپ آپ
+    function logincourse(door){
+        if(door=='open'){
+            popuplogincourse.style.transition = 'none';
+            popuplogincourse.style.transform = 'translateY(0)';
+
+            courselogin.classList.remove('invisible');
+            courselogin.classList.remove('opacity-0');
+            requestAnimationFrame(() => {
+                popup.style.transition = 'transform 0.3s ease';
+            });
+        }
+        if(door== 'close'){
+            popuplogincourse.style.transition = 'transform 0.3s ease';
+            popuplogincourse.style.transform = 'translateY(100%)';
+
+            setTimeout(() => {
+                courselogin.classList.add('opacity-0');
+                courselogin.classList.add('invisible');
+            }, 300);
+        }
+    }
     function course(door) {
-
         if (door === 'open') {
+            $.ajax({
+                url: linkapi+"api/courselit",
+                type: "GET",
+                dataType: "json",
+                success: function(data){
+                    generalcourse.value=data.generalcourse['id']
+                    courseList.innerHTML=""
+                    let div=document.createElement('div')
+                    div.setAttribute('onclick' , 'logincourse("open")')
+                    div.classList="group cursor-pointer flex items-stretch gap-3 rounded-[20px] border border-[#edf0f8] bg-white p-3 shadow-[0_3px_12px_rgba(30,40,100,.03)] transition duration-300 hover:border-[#cbd3f3] hover:shadow-[0_8px_20px_rgba(30,40,100,.07)]"
+                    div.innerHTML=`
+                    <div class="h-[112px] w-[112px] shrink-0 overflow-hidden rounded-[15px] bg-[#eef0f8]">
+                        <img
+                            src="${'{{ asset('storage/') }}/' + data.generalcourse['img']}"
+                            alt="مکالمه انگلیسی"
+                            class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                    </div>
+                    <div class="flex min-w-0 flex-1 flex-col items-start justify-between py-1 text-right">
+                        <div class="w-full">
+                            <h5 class="mt-1 text-[14px] font-black leading-6 text-[#1d2757]">
+                                ${data.generalcourse['title']}
+                            </h5>
 
+                            <p class="mt-1 line-clamp-2 text-[11px] leading-5 text-[#858da9]">
+                                ${data.generalcourse['description']}
+                            </p>
+                        </div>
+                        <div class="w-full flex justify-end">
+                            <a href="#"
+                               class="mt-2 flex items-center gap-1 text-[17px] font-extrabold text-[#344078] transition hover:text-[#22b455]">
+                                مشاهده
+                                <svg xmlns="http://www.w3.org/2000/svg" stroke="currentColor" viewBox="0 0 320 512" class="size-5">
+                                    <path d="M47 239c-9.4 9.4-9.4 24.6 0 33.9L207 433c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L97.9 256 241 113c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L47 239z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    `
+                    generalcourse.value=data.generalcourse['id']
+                    courseList.appendChild(div)
+                    if(data.course.length!=0){
+                        data.course.forEach((course)=>{
+                            let coursea=document.createElement('a')
+                            coursea.setAttribute('href', "{{ url('/course/single') }}/" + course['id']);
+                            coursea.classList="group flex items-stretch gap-3 rounded-[20px] border border-[#edf0f8] bg-white p-3 shadow-[0_3px_12px_rgba(30,40,100,.03)] transition duration-300 hover:border-[#cbd3f3] hover:shadow-[0_8px_20px_rgba(30,40,100,.07)]"
+                            coursea.innerHTML=`
+                            <div class="h-[112px] w-[112px] shrink-0 overflow-hidden rounded-[15px] bg-[#eef0f8]">
+                                <img
+                                    src="${'{{ asset('storage/') }}/' + course['image']}"
+                                    alt="مکالمه انگلیسی"
+                                    class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                            </div>
+                            <div class="flex min-w-0 flex-1 flex-col items-start justify-between py-1 text-right">
+                                <div class="w-full">
+                                    <h5 class="mt-1 text-[14px] font-black leading-6 text-[#1d2757]">
+                                        ${course['title']}
+                                    </h5>
+                                    <p class="mt-1 line-clamp-2 text-[11px] leading-5 text-[#858da9]">
+                                        ${course['description']}
+                                    </p>
+                                </div>
+                                <div class="w-full flex justify-end">
+                                    <a href="#"
+                                    class="mt-2 flex items-center gap-1 text-[17px] font-extrabold text-[#344078] transition hover:text-[#22b455]">
+                                        مشاهده
+                                        <svg xmlns="http://www.w3.org/2000/svg" stroke="currentColor" viewBox="0 0 320 512" class="size-5">
+                                            <path d="M47 239c-9.4 9.4-9.4 24.6 0 33.9L207 433c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L97.9 256 241 113c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L47 239z"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                            `
+                            courseList.appendChild(coursea)
+                        })
+                    }
+                },
+            })
             popup.style.transition = 'none';
             popup.style.transform = 'translateY(0)';
 
@@ -551,4 +753,81 @@
             });
         });
     })();
+            function openMessage(content){
+            message.innerHTML = ''
+            let element = document.createElement('div')
+            element.classList = 'bg-white rounded-md flex items-center justify-center shadow-md'
+            element.innerHTML = `
+            <div class="p-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="size-4 fill-gray-800 cursor-pointer" onclick="closeMessage()" viewBox="0 0 384 512">
+                    <path d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                </svg>
+            </div>
+            <span class="text-sm text-red-500 py-3 pl-3 pr-0 inline-block">${content}</span>`
+            message.appendChild(element)
+            message.classList.remove('-top-3')
+            message.classList.remove('invisible')
+            message.classList.remove('opacity-0')
+            message.classList.add('top-10')
+        }
+        function closeMessage(){
+            message.classList.remove('top-10')
+            message.classList.add('-top-5')
+            message.classList.add('invisible')
+            message.classList.add('opacity-0')
+        }
+                function counter() {
+            let phoneNumber = document.getElementById('phoneNumber')
+            countDown.classList.add('cursor-no-drop')
+            countDown.classList.remove('cursor-pointer')
+            countDown.classList.remove('hover:bg-purple-500')
+            countDown.classList.add('hover:bg-purple-500/50')
+            countDown.classList.remove('bg-purple-500')
+            countDown.classList.add('bg-purple-500/50')
+            countDown.setAttribute('disabled', true)
+            countDown.setAttribute('dir', 'ltr')
+            let count = 120
+            let result = setInterval(() => {
+                let minute = Math.floor(count / 60)
+                let seconds = count % 60
+                count -= 1
+                if (count < 0) {
+
+                    $.ajaxSetup({
+                        headers: {
+                            'X-CSRF-TOKEN': "{{ csrf_token() }}"
+                        }
+                    })
+                    $.ajax({
+                        url: link+'api/removeActivationCode',
+                        type: "POST",
+                        dataType: "json",
+                        data: {
+                            'phoneNumber': phoneNumber.value
+                        },
+                        success: function(data) {
+                            // console.log(data)
+                            countDown.classList.remove('cursor-no-drop')
+                            countDown.classList.add('bg-purple-500')
+                            countDown.classList.remove('bg-purple-500/50')
+                            countDown.classList.add('cursor-pointer')
+                            countDown.classList.add('hover:bg-purple-500')
+                            countDown.classList.remove('hover:bg-purple-500/50')
+                            countDown.removeAttribute('disabled')
+                            countDown.removeAttribute('dir')
+                            countDown.innerText = "ارسال مجدد"
+                        },
+                        error: function() {
+                            openMessage('خطا در دریافت اطلاعات')
+                            setTimeout(function(){
+                                closeMessage()
+                            }, 2000)
+                        }
+                    })
+                    clearInterval(result)
+                }
+                countDown.innerText = minute.toString().padStart(2, "0") + " : " + seconds.toString().padStart(2,
+                    "0");
+            }, 1000)
+        }
 </script>

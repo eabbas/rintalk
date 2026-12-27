@@ -297,4 +297,10 @@ class CourseController extends Controller
         }
         return view('admin.course.singleGeneralcourse' , ['generalcourse'=>$generalcourse , 'transaction'=>$transaction]);
     }
+    public function courselit(){
+        // return response()->json('ok');
+        $course=course::all();
+        $generalcourse=generalcourse::first();
+        return response()->json(['course'=>$course , 'generalcourse'=>$generalcourse]);
+    }
 }

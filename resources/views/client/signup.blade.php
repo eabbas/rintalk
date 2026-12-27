@@ -101,7 +101,7 @@
             </div>
         </div>
         <!-- بخش فرم ثبت نام -->
-        <div class="w-full bg-white flex justify-center md:px-5 mt-5 lg:w-1/2">
+        <div class="w-full bg-white flex justify-center md:px-5 pt-5 lg:w-1/2">
             <div class="flex flex-col items-center justify-center w-full animate-fadeIn">
         
                 <h1 class="md:text-2xl font-bold text-gray-800 text-base">ثبت نام  </h1>
