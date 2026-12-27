@@ -76,7 +76,7 @@
 
                 <nav class="flex flex-col gap-2">
 
-                    <a href="" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all {{ Route::is('home')? 'bg-orange-50 text-[#504591] font-bold': 'text-[#142033] hover:bg-slate-50' }}">
+                    <a href="{{route('home')}}" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all {{ Route::is('home')? 'bg-orange-50 text-[#504591] font-bold': 'text-[#142033] hover:bg-slate-50' }}">
 
                         <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor"
                             stroke-width="1.8">
@@ -317,13 +317,13 @@
                                         </p>
                                     </div>
 
-                                    <a href="" class="flex items-center gap-3 p-3 mt-2
+                                    <a href="{{route('user.profile' , Auth::id())}}" class="flex items-center gap-3 p-3 mt-2
                                             rounded-xl text-sm
                                             hover:bg-orange-50 hover:text-[#7064ba]
                                             transition-colors">
                                         پروفایل من
                                     </a>
-                                    <a href="" class="flex items-center gap-3 p-3 mt-2
+                                    <a href="{{route('user.dashboard')}}" class="flex items-center gap-3 p-3 mt-2
                                             rounded-xl text-sm
                                             hover:bg-orange-50 hover:text-[#7064ba]
                                             transition-colors">

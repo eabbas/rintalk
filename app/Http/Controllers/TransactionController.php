@@ -59,7 +59,7 @@ class TransactionController extends Controller{
             'isGeneralcourse'=>1,
             'image'=>$img_path
         ]);
-        return to_route('course.singleGeneralCourse');
+        return to_route('home');
     }
     public function index(){
         $transaction=transaction::all()->load('user')->load('course');

@@ -3,6 +3,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PartCourseStepController;
+use App\Http\Controllers\CourseController;
 
 use App\Http\Controllers\UserController;
 
@@ -16,3 +17,4 @@ Route::post('/checkCode', [UserController::class, 'checkCode']);
 Route::post('/checkPassKey', [UserController::class, 'checkPassKey']);
 Route::post('/sendActivationCode', [UserController::class, 'sendActivationCode']);
 Route::post('/corseStepPartshow' , [PartCourseStepController::class , 'corseStepPartshow']);
+Route::get('/courselit' , [CourseController::class , 'courselit']);
