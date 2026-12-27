@@ -295,12 +295,9 @@
             </div>
             <!-- توضیحات دوره -->
             <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 md:p-6 flex flex-col">
-                <div class="flex items-center gap-3 mb-4">
-                    <h2 class="font-bold text-gray-800 text-lg">توضیحات ثبت‌نام</h2>
-                </div>
                 <div class="text-gray-600 text-sm leading-8 flex flex-col">
                     <span>
-                    ما اینجا با یه روش کاملا متفاوت از اونچیزی که تا حالا دیدین میریم جلو
+                    ما اینجا با یه روش کاملا متفاوت از اونچیزی که تا حالا دیدین میریم جلو 
                     </span>
                 </div>
                 <audio controls class="w-full h-12 mt-3">
@@ -311,9 +308,9 @@
 
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 md:p-7">
 
-                    <div class="flex items-center gap-3 mb-6">
+                    <div class="flex items-center justify-center gap-3 mb-6 w-full">
                         <div>
-                            <h2 class="font-bold text-gray-800 text-lg">فرم ثبت‌نام</h2>
+                            <h2 class="font-bold text-gray-800 text-lg text-center">فرم ثبت‌نام</h2>
                             <p class="text-xs text-gray-400 mt-1">اطلاعات خود را وارد کنید.</p>
                         </div>
                     </div>
@@ -506,6 +503,13 @@
             requestAnimationFrame(() => {
                 popup.style.transition = 'transform 0.3s ease';
             });
+            popup.style.transition = 'transform 0.3s ease';
+            popup.style.transform = 'translateY(100%)';
+
+            setTimeout(() => {
+                coursepopup.classList.add('opacity-0');
+                coursepopup.classList.add('invisible');
+            }, 300);
         }
         if(door== 'close'){
             popuplogincourse.style.transition = 'transform 0.3s ease';
