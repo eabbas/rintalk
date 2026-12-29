@@ -297,7 +297,7 @@
             <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 md:p-6 flex flex-col">
                 <div class="text-gray-600 text-sm leading-8 flex flex-col">
                     <span>
-                    ما اینجا با یه روش کاملا متفاوت از اونچیزی که تا حالا دیدین میریم جلو 
+                    ما اینجا با یه روش کاملا متفاوت از اونچیزی که تا حالا دیدین میریم جلو، ویس زیر رو گوش کنید 
                     </span>
                 </div>
                 <audio controls class="w-full h-12 mt-3">
@@ -684,6 +684,69 @@
 
         popup.style.transition = 'transform 0.3s ease';
         popup.style.transform = 'translateY(0)';
+
+    });
+
+    // شروع کشیدن با انگشت
+    popuplogincourse.addEventListener('touchstart', (e) => {
+
+        startY = e.touches[0].clientY;
+        currentY = 0;
+        isDragging = true;
+
+        popup.style.transition = 'none';
+
+    }, { passive: true });
+
+
+    // حرکت انگشت
+    popuplogincourse.addEventListener('touchmove', (e) => {
+
+        if (!isDragging) return;
+
+        const moveY = e.touches[0].clientY - startY;
+
+        if (moveY > 0) {
+
+            currentY = moveY;
+
+            popuplogincourse.style.transform = `translateY(${moveY}px)`;
+        }
+
+    }, { passive: true });
+
+
+    // رها کردن انگشت
+    popuplogincourse.addEventListener('touchend', () => {
+
+        if (!isDragging) return;
+
+        isDragging = false;
+
+        popuplogincourse.style.transition = 'transform 0.3s ease';
+
+        if (currentY > 120) {
+
+            course('close');
+
+        } else {
+
+            popuplogincourse.style.transform = 'translateY(0)';
+        }
+
+        currentY = 0;
+
+    });
+
+
+    // بازگشت به حالت اولیه در صورت لغو لمس
+    popuplogincourse.addEventListener('touchcancel', () => {
+
+        isDragging = false;
+        currentY = 0;
+
+        popuplogincourse.style.transition = 'transform 0.3s ease';
+        popuplogincourse.style.transform = 'translateY(0)';
 
     });
 
