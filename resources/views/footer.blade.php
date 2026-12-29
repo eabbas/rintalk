@@ -12,7 +12,7 @@
         will-change: transform;
     }
 </style>
-<div class="fixed -top-3 invisible opacity-0 right-1/2 translate-x-1/2 w-2/3 z-999999 transition-all duration-500 ease-in-out" id="message"></div>
+<div class="fixed -top-3 invisible opacity-0 right-1/2 translate-x-1/2 w-2/3 z-999999 transition-all duration-500 ease-in-out" id="footermessage"></div>
 @if(session('message'))
 <div class="fixed top-10 right-1/2 translate-x-1/2 w-2/3 z-999999 transition-all duration-500 ease-in-out">
     <div class="bg-white rounded-md flex items-center justify-center shadow-md">
@@ -297,7 +297,7 @@
             <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 md:p-6 flex flex-col">
                 <div class="text-gray-600 text-sm leading-8 flex flex-col">
                     <span>
-                    ما اینجا با یه روش کاملا متفاوت از اونچیزی که تا حالا دیدین میریم جلو، ویس زیر رو گوش کنید 
+                    ما اینجا با یه روش کاملا متفاوت از اون چیزی که تا حالا دیدین میریم جلو، ویس زیر رو گوش کنید 
                     </span>
                 </div>
                 <audio controls class="w-full h-12 mt-3">
@@ -325,17 +325,17 @@
                                     شماره موبایل
                                 </label>
                                 <div class="flex gap-3">
-                                    <input type="tel" @if(Auth::check()) disabled @endif name="mobile" id="phoneNumber"
+                                    <input type="tel" @if(Auth::check()) disabled @endif name="mobile" id="footerphoneNumber"
                                         placeholder="مثلاً 09123456789" required dir="ltr"
                                         class="flex-1 w-8/12 text-end rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition focus:border-[#603bb1] focus:ring-2 focus:ring-purple-100" />
-                                    <button type="button" @if(Auth::check()) disabled @endif onclick="sendActivationCode(this)" id="countDown"
+                                    <button type="button" @if(Auth::check()) disabled @endif onclick="footersendActivationCode(this)" id="countDown"
                                         class="bg-[#513bb1] w-3/12 hover:bg-[#4b298f] text-white font-semibold text-sm px-6 py-3 rounded-xl transition duration-200 shadow-md shadow-purple-100 whitespace-nowrap">
                                         ارسال کد 
                                     </button>
                                 </div>
                             </div>
                             <!-- کد تایید -->
-                            <div class="hidden" id="password">
+                            <div class="hidden" id="footerpassword">
                                 <label class="block text-sm font-semibold text-gray-700 mb-2">
                                     رمز عبور  
                                 </label>
@@ -399,24 +399,24 @@
 </div>
 
 <script>
-    let message = document.getElementById('message')
-    let phoneNumber = document.getElementById('phoneNumber')
-    let code = document.getElementById('code')
-    let countDown = document.getElementById('countDown')
-    let password = document.getElementById('password')
+    let footermessage = document.getElementById('message')
+    let footerphoneNumber = document.getElementById('footerphoneNumber')
+    let footercode = document.getElementById('footercode')
+    let footercountDown = document.getElementById('footercountDown')
+    let footerpassword = document.getElementById('footerpassword')
     let courselogin =document.getElementById('courselogin')
-    const coursepopup = document.getElementById('coursepopup');
-    const popup = document.querySelector('.popup-list');
-    const popuplogincourse = document.querySelector('.popup-logincourse');
+    let coursepopup = document.getElementById('coursepopup');
+    let popup = document.querySelector('.popup-list');
+    let popuplogincourse = document.querySelector('.popup-logincourse');
     let courseList=document.getElementById('courseList')
     let generalcourse=document.getElementById('generalcourse_id')
     let linkapi = "{{ url('/') }}/"
     let startY = 0;
     let currentY = 0;
     let isDragging = false;
-            function sendActivationCode(el){
+            function footersendActivationCode(el){
             el.innerHTML = "<div class='size-8 mx-auto border-2 border-white border-t-[#eb3153]/0 rounded-full animate-spin'></div>"
-            if(phoneNumber.value == ''){
+            if(footerphoneNumber.value == ''){
                 openMessage('پر کردن همه فیلد ها الزامی است')
                 setTimeout(function(){
                     closeMessage()
@@ -429,7 +429,7 @@
                     type: "POST",
                     dataType: "json",
                     data: {
-                        'phoneNumber': phoneNumber.value
+                        'footerphoneNumber': footerphoneNumber.value
                     },
                     success: function(response){
                         if(!response){
@@ -438,8 +438,8 @@
                             setTimeout(function(){
                                 closeMessage()
                             }, 5000)
-                            password.classList.remove('hidden')
-                            countDown.setAttribute('onclick' , 'sendCode(this)')
+                            footerpassword.classList.remove('hidden')
+                            footercountDown.setAttribute('onclick' , 'footersendCode(this)')
                         } else {
                             counter()
                         }
@@ -454,9 +454,9 @@
             }
         }
         
-        function sendCode(el){
+        function footersendCode(el){
             el.innerHTML = "<div class='size-8 mx-auto border-2 border-white border-t-[#eb3153]/0 rounded-full animate-spin'></div>"
-            if(phoneNumber.value == ''){
+            if(footerphoneNumber.value == ''){
                 openMessage('پر کردن همه فیلد ها الزامی است')
                 setTimeout(function(){
                     closeMessage()
@@ -469,7 +469,7 @@
                     type: "POST",
                     dataType: "json",
                     data: {
-                        'phoneNumber': phoneNumber.value
+                        'footerphoneNumber': footerphoneNumber.value
                     },
                     success: function(response){
                         if(!response){
@@ -479,7 +479,7 @@
                                 closeMessage()
                             }, 4000)
                         } else {
-                            counter()
+                            footercounter()
                         }
                     },
                     error: function(){
@@ -821,7 +821,7 @@
         });
     })();
             function openMessage(content){
-            message.innerHTML = ''
+            footermessage.innerHTML = ''
             let element = document.createElement('div')
             element.classList = 'bg-white rounded-md flex items-center justify-center shadow-md'
             element.innerHTML = `
@@ -831,28 +831,28 @@
                 </svg>
             </div>
             <span class="text-sm text-red-500 py-3 pl-3 pr-0 inline-block">${content}</span>`
-            message.appendChild(element)
-            message.classList.remove('-top-3')
-            message.classList.remove('invisible')
-            message.classList.remove('opacity-0')
-            message.classList.add('top-10')
+            footermessage.appendChild(element)
+            footermessage.classList.remove('-top-3')
+            footermessage.classList.remove('invisible')
+            footermessage.classList.remove('opacity-0')
+            footermessage.classList.add('top-10')
         }
         function closeMessage(){
-            message.classList.remove('top-10')
-            message.classList.add('-top-5')
-            message.classList.add('invisible')
-            message.classList.add('opacity-0')
+            footermessage.classList.remove('top-10')
+            footermessage.classList.add('-top-5')
+            footermessage.classList.add('invisible')
+            footermessage.classList.add('opacity-0')
         }
-                function counter() {
-            let phoneNumber = document.getElementById('phoneNumber')
-            countDown.classList.add('cursor-no-drop')
-            countDown.classList.remove('cursor-pointer')
-            countDown.classList.remove('hover:bg-purple-500')
-            countDown.classList.add('hover:bg-purple-500/50')
-            countDown.classList.remove('bg-purple-500')
-            countDown.classList.add('bg-purple-500/50')
-            countDown.setAttribute('disabled', true)
-            countDown.setAttribute('dir', 'ltr')
+            function footercounter() {
+            let footerphoneNumber = document.getElementById('footerphoneNumber')
+            footercountDown.classList.add('cursor-no-drop')
+            footercountDown.classList.remove('cursor-pointer')
+            footercountDown.classList.remove('hover:bg-purple-500')
+            footercountDown.classList.add('hover:bg-purple-500/50')
+            footercountDown.classList.remove('bg-purple-500')
+            footercountDown.classList.add('bg-purple-500/50')
+            footercountDown.setAttribute('disabled', true)
+            footercountDown.setAttribute('dir', 'ltr')
             let count = 120
             let result = setInterval(() => {
                 let minute = Math.floor(count / 60)
@@ -870,19 +870,19 @@
                         type: "POST",
                         dataType: "json",
                         data: {
-                            'phoneNumber': phoneNumber.value
+                            'footerphoneNumber': footerphoneNumber.value
                         },
                         success: function(data) {
                             // console.log(data)
-                            countDown.classList.remove('cursor-no-drop')
-                            countDown.classList.add('bg-purple-500')
-                            countDown.classList.remove('bg-purple-500/50')
-                            countDown.classList.add('cursor-pointer')
-                            countDown.classList.add('hover:bg-purple-500')
-                            countDown.classList.remove('hover:bg-purple-500/50')
-                            countDown.removeAttribute('disabled')
-                            countDown.removeAttribute('dir')
-                            countDown.innerText = "ارسال مجدد"
+                            footercountDown.classList.remove('cursor-no-drop')
+                            footercountDown.classList.add('bg-purple-500')
+                            footercountDown.classList.remove('bg-purple-500/50')
+                            footercountDown.classList.add('cursor-pointer')
+                            footercountDown.classList.add('hover:bg-purple-500')
+                            footercountDown.classList.remove('hover:bg-purple-500/50')
+                            footercountDown.removeAttribute('disabled')
+                            footercountDown.removeAttribute('dir')
+                            footercountDown.innerText = "ارسال مجدد"
                         },
                         error: function() {
                             openMessage('خطا در دریافت اطلاعات')
@@ -893,7 +893,7 @@
                     })
                     clearInterval(result)
                 }
-                countDown.innerText = minute.toString().padStart(2, "0") + " : " + seconds.toString().padStart(2,
+                footercountDown.innerText = minute.toString().padStart(2, "0") + " : " + seconds.toString().padStart(2,
                     "0");
             }, 1000)
         }
