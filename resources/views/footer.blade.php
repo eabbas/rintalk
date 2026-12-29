@@ -4,12 +4,14 @@
         transform: translateY(0);
         transition: transform 0.3s ease;
         will-change: transform;
+        overscroll-behavior: contain;
     }
     .popup-logincourse {
         touch-action: pan-y;
         transform: translateY(0);
         transition: transform 0.3s ease;
         will-change: transform;
+        overscroll-behavior: contain;
     }
 </style>
 <div class="fixed -top-3 invisible opacity-0 right-1/2 translate-x-1/2 w-2/3 z-999999 transition-all duration-500 ease-in-out" id="footermessage"></div>
@@ -180,7 +182,7 @@
 
     <!-- Main Panel -->
     <div data-panel
-        class="relative flex max-h-[76vh] popup-list min-h-[75vh] w-full max-w-[460px] translate-y-10 pb-20 scale-[.98] flex-col overflow-hidden rounded-t-[32px] bg-[#f8f9fd] shadow-[0_-20px_60px_rgba(40,50,140,.25)] transition-all duration-300 ease-out md:max-w-[560px] md:rounded-[32px]">
+        class="relative flex popup-list max-h-[76vh] min-h-[75vh] w-full max-w-[460px] translate-y-10 pb-20 scale-[.98] flex-col overflow-hidden rounded-t-[32px] bg-[#f8f9fd] shadow-[0_-20px_60px_rgba(40,50,140,.25)] transition-all duration-300 ease-out md:max-w-[560px] md:rounded-[32px]">
 
         <!-- Drag Handle -->
         <div class="absolute left-1/2 top-3 z-20 h-1.5 w-12 -translate-x-1/2 rounded-full bg-[#dfe2ef] md:hidden">
@@ -626,7 +628,7 @@
 
     // شروع کشیدن با انگشت
     popup.addEventListener('touchstart', (e) => {
-
+        e.preventDefault();
         startY = e.touches[0].clientY;
         currentY = 0;
         isDragging = true;
@@ -638,6 +640,8 @@
 
     // حرکت انگشت
     popup.addEventListener('touchmove', (e) => {
+
+        e.preventDefault();
 
         if (!isDragging) return;
 
@@ -656,13 +660,15 @@
     // رها کردن انگشت
     popup.addEventListener('touchend', () => {
 
+        // e.preventDefault()
+
+
         if (!isDragging) return;
 
         isDragging = false;
 
         popup.style.transition = 'transform 0.3s ease';
-
-        if (currentY > 120) {
+        if (currentY > 500) {
 
             course('close');
 
@@ -690,6 +696,8 @@
     // شروع کشیدن با انگشت
     popuplogincourse.addEventListener('touchstart', (e) => {
 
+        e.preventDefault();
+
         startY = e.touches[0].clientY;
         currentY = 0;
         isDragging = true;
@@ -701,6 +709,8 @@
 
     // حرکت انگشت
     popuplogincourse.addEventListener('touchmove', (e) => {
+
+        e.preventDefault();
 
         if (!isDragging) return;
 
@@ -718,6 +728,8 @@
 
     // رها کردن انگشت
     popuplogincourse.addEventListener('touchend', () => {
+
+        e.preventDefault();
 
         if (!isDragging) return;
 
