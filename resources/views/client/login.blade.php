@@ -228,12 +228,17 @@
         let password = document.getElementById('password')
         let loginWay = document.getElementById('loginWay')
         let code = document.getElementById('code')
+        let countDown = document.getElementById('countDown')
         let link = "{{ url('/') }}/"
         function loginToAccount(e, way){
+            phoneNumber = document.getElementById('phoneNumber')
             password = document.getElementById('password')
             code = document.getElementById('code')
+            console.log(phoneNumber.value)
+            console.log(password.value)
+            console.log(code)
             e.preventDefault()
-            if(phoneNumber.value == '' || (password && password.value == '') || (code && code.value == '')){
+            if(phoneNumber.value == '' || (password && password.value == '')){
                 if(phoneNumber.value == ''){
                     openMessage('وارد کردن شماره تلفن الزامی میباشد')
                 }
@@ -248,6 +253,12 @@
                 }, 2000)
             } else {
                 if(way == 'code'){
+                    if(code && code.value == ''){
+                    openMessage('وارد کردن کد الزامی میباشد')
+                    setTimeout(function(){
+                        closeMessage()
+                    }, 2000)
+                }
                     console.log('code')
                     $.ajax({
                         url: link+'api/checkCode',
