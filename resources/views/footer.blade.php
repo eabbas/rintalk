@@ -662,13 +662,12 @@
 
         // e.preventDefault()
 
-
         if (!isDragging) return;
 
         isDragging = false;
 
         popup.style.transition = 'transform 0.3s ease';
-        if (currentY > 500) {
+        if (currentY > 50) {
 
             course('close');
 
@@ -695,9 +694,7 @@
 
     // شروع کشیدن با انگشت
     popuplogincourse.addEventListener('touchstart', (e) => {
-
         e.preventDefault();
-
         startY = e.touches[0].clientY;
         currentY = 0;
         isDragging = true;
@@ -729,7 +726,7 @@
     // رها کردن انگشت
     popuplogincourse.addEventListener('touchend', () => {
 
-        e.preventDefault();
+        // e.preventDefault();
 
         if (!isDragging) return;
 
@@ -737,9 +734,9 @@
 
         popuplogincourse.style.transition = 'transform 0.3s ease';
 
-        if (currentY > 120) {
+        if (currentY > 50) {
 
-            course('close');
+            logincourse('close');
 
         } else {
 
