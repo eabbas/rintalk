@@ -46,14 +46,14 @@
                        focus:bg-slate-300 focus:scale-95 group">
 
                 <svg viewBox="0 0 24 24" class="size-[22px] transition-transform duration-500 ease-in-out
-                    focus:translate-y-1 focus:scale-90 group-hover:stroke-[#342d64] transaition-all" fill="none"
-                    stroke="{{ Route::is('home') ? '#342d64' : '#94A3B8' }}"
+                    focus:translate-y-1 focus:scale-90 group-hover:stroke-[#f6911e] transaition-all" fill="none"
+                    stroke="{{ Route::is('home') ? '#f6911e' : '#94A3B8' }}"
                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" />
                 </svg>
 
-                <span class="text-[10px] font-bold group-hover:text-[#342d64] transaition-all duration-300
-                    {{ Route::is('home') ? 'text-[#342d64]' : 'text-slate-400' }}">
+                <span class="text-[10px] font-bold group-hover:text-[#f6911e] transaition-all duration-300
+                    {{ Route::is('home') ? 'text-[#f6911e]' : 'text-slate-400' }}">
                     خانه
                 </span>
             </a>
@@ -64,11 +64,11 @@
                        cursor-pointer rounded-2xl transition-all duration-200 ease-out
                        focus:bg-slate-300 focus:scale-95 group">
 
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" class="size-6.5 @if(Route::is('course.listcourseuser')) fill-[#342d64] @else fill-[#94A3B8] @endif group-hover:fill-[#342d64] transaition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" class="size-6.5 @if(Route::is('course.listcourseuser')) fill-[#f6911e] @else fill-[#94A3B8] @endif group-hover:fill-[#f6911e] transaition-all duration-300">
                 <path d="M320 80c2.5 0 5 .4 7.4 1.3l218 78.7-218 78.7c-2.4 .9-4.9 1.3-7.4 1.3s-5-.4-7.4-1.3L184.9 192.6l140.8-52.8c8.3-3.1 12.5-12.3 9.4-20.6s-12.3-12.5-20.6-9.4L154.9 169.6c-5.2 2-10.3 4.2-15.3 6.6L94.7 160l218-78.7c2.4-.9 4.9-1.3 7.4-1.3zM15.8 182.6l77.4 27.9c-27.2 28.7-43.7 66.7-45.1 107.7c-.1 .6-.1 1.2-.1 1.8c0 28.4-10.8 57.8-22.3 80.8c-6.5 13-13.9 25.8-22.5 37.6C0 442.7-.9 448.3 .9 453.4s6 8.9 11.2 10.2l64 16c4.2 1.1 8.7 .3 12.4-2s6.3-6.1 7.1-10.4c8.6-42.8 4.3-81.2-2.1-108.7c-3.2-14-7.5-28.3-13.4-41.5c1.9-37 19.2-70.9 46.7-94.2l169.5 61.2c7.6 2.7 15.6 4.1 23.7 4.1s16.1-1.4 23.7-4.1L624.2 182.6c9.5-3.4 15.8-12.5 15.8-22.6s-6.3-19.1-15.8-22.6L343.7 36.1C336.1 33.4 328.1 32 320 32s-16.1 1.4-23.7 4.1L15.8 137.4C6.3 140.9 0 149.9 0 160s6.3 19.1 15.8 22.6zm480.8 80l-46.5 16.8 12.7 120.5c-4.8 3.5-12.8 8-24.6 12.6C410 423.6 368 432 320 432s-90-8.4-118.3-19.4c-11.8-4.6-19.8-9.2-24.6-12.6l12.7-120.5-46.5-16.8L128 408c0 35.3 86 72 192 72s192-36.7 192-72L496.7 262.6zM467.4 396a.7 .7 0 1 0 -1.2-.7 .7 .7 0 1 0 1.2 .7zm-294.8 0a.7 .7 0 1 0 1.2-.6 .7 .7 0 1 0 -1.2 .6z"/>
             </svg>
 
-                <span class="text-[10px] font-medium group-hover:text-[#342d64] transaition-all duration-300 {{ Route::is('listcourseuser') ? 'text-[#342d64]' : 'text-slate-400' }}">
+                <span class="text-[10px] font-medium group-hover:text-[#f6911e] transaition-all duration-300 {{ Route::is('listcourseuser') ? 'text-[#f6911e]' : 'text-slate-400' }}">
                     دوره ها
                 </span>
             </div>
@@ -106,13 +106,13 @@
 {{--                </div>--}}
 
 
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" class="size-6.5 fill-[#94A3B8] group-hover:fill-[#342d64] transaition-all duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" class="size-6.5 fill-[#94A3B8] group-hover:fill-[#f6911e] @if(Route::is('leitnary.userLeitnary')) fill-[#f6911e] @else fill-slate-400 @endif transaition-all duration-300">
                         <g>
                             <path d="M3.179 5.998a1.005 1.005 0 0 0-1.408.132L.494 7.669a1.004 1.004 0 0 0 .131 1.407l7.888 6.542-3.807-8.354-1.527-1.266zm3.834-3.315l-1.82.829a1.005 1.005 0 0 0-.495 1.324l4.25 9.325.213-9.179-.822-1.804c-.23-.5-.826-.723-1.326-.495zm7.198.204a1.003 1.003 0 0 0-.976-1.023l-2-.046a1.003 1.003 0 0 0-1.022.976l-.239 10.243 4.19-8.167.047-1.983zm4.98.95l-1.779-.913a1.005 1.005 0 0 0-1.347.434L9.674 15.814a1.004 1.004 0 0 0 .434 1.347l1.779.913a1.003 1.003 0 0 0 1.346-.433l6.391-12.456a1.005 1.005 0 0 0-.433-1.348zm-6.392 12.456a1 1 0 1 1-1.78-.911 1 1 0 0 1 1.78.911z"></path>
                         </g>
                     </svg>
 
-                <span class="text-[10px] font-bold group-hover:text-[#342d64] transaition-all duration-300 @if(Route::is('leitnary.userLeitnary')) text-[#342d64] @else text-slate-400 @endif">
+                <span class="text-[10px] font-bold group-hover:text-[#f6911e] transaition-all duration-300 @if(Route::is('leitnary.userLeitnary')) text-[#f6911e] @else text-slate-400 @endif">
                         لایتنر
                     </span>
 
@@ -145,7 +145,7 @@
 
                 <svg viewBox="0 0 24 24"
                     class="size-[22px] transition-transform duration-500 ease-in-out
-                    focus:translate-y-1 focus:scale-90 group-hover:stroke-[#342d64] transaition-all {{ Route::is('user.profile') ? 'stroke-[#342d64]' : 'stroke-[#94A3B8]' }}"
+                    focus:translate-y-1 focus:scale-90 group-hover:stroke-[#f6911e] transaition-all {{ Route::is('user.profile') ? 'stroke-[#f6911e]' : 'stroke-[#94A3B8]' }}"
                     fill="none"
                     stroke="black"
                     stroke-width="1.8"
@@ -158,7 +158,7 @@
                     <rect x="3" y="13" width="8" height="8" rx="1.5" />
                 </svg>
 
-                <span class="text-[10px] font-bold group-hover:text-[#342d64] transaition-all duration-300 {{ Route::is('user.profile') ? 'text-[#342d64]' : 'text-slate-400' }}">
+                <span class="text-[10px] font-bold group-hover:text-[#f6911e] transaition-all duration-300 {{ Route::is('user.profile') ? 'text-[#f6911e]' : 'text-slate-400' }}">
                     داشبورد
                 </span>
 
@@ -182,7 +182,7 @@
 
     <!-- Main Panel -->
     <div data-panel
-        class="relative flex popup-list max-h-[76vh] min-h-[75vh] w-full max-w-[460px] translate-y-10 pb-20 scale-[.98] flex-col overflow-hidden rounded-t-[32px] bg-[#f8f9fd] shadow-[0_-20px_60px_rgba(40,50,140,.25)] transition-all duration-300 ease-out md:max-w-[560px] md:rounded-[32px]">
+        class="relative flex popup-list max-h-[85vh] min-h-[75vh] w-full max-w-[460px] translate-y-10 pb-20 scale-[.98] flex-col overflow-hidden rounded-t-[32px] bg-[#f8f9fd] shadow-[0_-20px_60px_rgba(40,50,140,.25)] transition-all duration-300 ease-out md:max-w-[560px] md:rounded-[32px]">
 
         <!-- Drag Handle -->
         <div class="absolute left-1/2 top-3 z-20 h-1.5 w-12 -translate-x-1/2 rounded-full bg-[#dfe2ef] md:hidden">
@@ -258,7 +258,7 @@
 
     <!-- Main Panel -->
     <div data-panel
-        class="relative flex max-h-[76vh] popup-logincourse mb-5 min-h-[75vh] overflow-y-auto w-full max-w-[460px] translate-y-10 pb-20 scale-[.98] flex-col overflow-hidden rounded-t-[32px] bg-[#f8f9fd] shadow-[0_-20px_60px_rgba(40,50,140,.25)] transition-all duration-300 ease-out md:max-w-[560px] md:rounded-[32px]">
+        class="relative flex max-h-[85vh] popup-logincourse mb-5 min-h-[75vh] overflow-y-auto w-full max-w-[460px] translate-y-10 pb-20 scale-[.98] flex-col overflow-hidden rounded-t-[32px] bg-white shadow-[0_-20px_60px_rgba(40,50,140,.25)] transition-all duration-300 ease-out md:max-w-[560px] md:rounded-[32px]">
 
         <!-- Drag Handle -->
         <div class="absolute left-1/2 top-3 z-20 h-1.5 w-12 -translate-x-1/2 rounded-full bg-[#dfe2ef] md:hidden">
@@ -287,19 +287,19 @@
         </div>
 
         <!-- Scrollable Courses -->
-                <div class="max-w-4xl mx-auto space-y-6">
+        <div class="max-w-4xl mx-auto mt-6">
 
             <!-- عنوان صفحه -->
             <div class="text-center mb-3 mt-3">
-                <h1 class="text-2xl md:text-3xl font-extrabold text-gray-800">
+                <h1 class="text-2xl md:text-3xl font-bold text-gray-800">
                     ثبت‌نام در دوره جامع
                 </h1>
             </div>
             <!-- توضیحات دوره -->
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 md:p-6 flex flex-col">
+            <div class="bg-white rounded-2xl p-5 md:p-6 flex flex-col">
                 <div class="text-gray-600 text-sm leading-8 flex flex-col">
                     <span>
-                    ما اینجا با یه روش کاملا متفاوت از اون چیزی که تا حالا دیدین میریم جلو، ویس زیر رو گوش کنید 
+                    ما اینجا با یه روش کاملا متفاوت از اون چیزی که تا حالا دیدین پیش میریم، لطفا ویس زیر رو گوش کنید.
                     </span>
                 </div>
                 <audio controls class="w-full h-12 mt-3">
@@ -308,16 +308,16 @@
                 </audio>
             </div>
 
-                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 md:p-7">
+                <div class="bg-white rounded-2xl p-5 md:p-7">
 
-                    <div class="flex items-center justify-center gap-3 mb-6 w-full">
-                        <div>
-                            <h2 class="font-bold text-gray-800 text-lg text-center">فرم ثبت‌نام</h2>
-                            <p class="text-xs text-gray-400 mt-1">اطلاعات خود را وارد کنید.</p>
-                        </div>
-                    </div>
+{{--                    <div class="flex items-center justify-center gap-3 mb-6 w-full">--}}
+{{--                        <div>--}}
+{{--                            <h2 class="font-bold text-gray-800 text-lg text-center">فرم ثبت‌نام</h2>--}}
+{{--                            <p class="text-xs text-gray-400 mt-1">اطلاعات خود را وارد کنید.</p>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
 
-                    <form action="{{ route('transaction.store') }}" method="POST" enctype="multipart/form-data" class="space-y-5">
+                    <form action="{{ route('transaction.store') }}" method="POST" enctype="multipart/form-data" class="">
                         <!-- شماره موبایل -->
                         @csrf
                         <input type="hidden" name="course_id" id="generalcourse_id" value="">
@@ -329,7 +329,7 @@
                                 <div class="flex gap-3">
                                     <input type="tel" @if(Auth::check()) disabled @endif name="mobile" id="footerphoneNumber"
                                         placeholder="مثلاً 09123456789" required dir="ltr"
-                                        class="flex-1 w-8/12 text-end rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition focus:border-[#603bb1] focus:ring-2 focus:ring-purple-100" />
+                                        class="flex-1 w-8/12 text-end rounded-xl bg-gray-50 px-4 py-3 text-sm outline-none transition focus:border-[#603bb1] focus:ring-2 focus:ring-purple-100" />
                                     <button type="button" @if(Auth::check()) disabled @endif onclick="footersendActivationCode(this)" id="countDown"
                                         class="bg-[#513bb1] w-3/12 hover:bg-[#4b298f] text-white font-semibold text-sm px-6 py-3 rounded-xl transition duration-200 shadow-md shadow-purple-100 whitespace-nowrap">
                                         ارسال کد 
@@ -379,13 +379,9 @@
 
                         <!-- دکمه ثبت -->
                         <button type="submit"
-                            class="w-full bg-[#603bb1] hover:bg-[#4b298f] text-white font-bold rounded-xl py-4 transition duration-200 shadow-lg shadow-purple-100">
+                            class="w-full bg-[#603bb1] hover:bg-[#4b298f] text-white font-bold rounded-xl py-4 transition duration-200 shadow-lg shadow-purple-100 mt-5">
                             ثبت درخواست عضویت
                         </button>
-
-                        <p class="text-center text-xs text-gray-400">
-                            پس از ارسال درخواست، اطلاعات شما بررسی خواهد شد.
-                        </p>
 
                     </form>
                 </div>
